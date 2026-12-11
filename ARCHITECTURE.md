@@ -1,0 +1,67 @@
+# Architecture
+
+[Overview](README.md) · [History](HISTORY.md) · [Changelog](CHANGELOG.md)
+
+Chappy connects an assistant to memory that belongs to one person and survives the end of a conversation. The same approved records are available from different connected clients. The Windows PC holds the authoritative version of each memory document. The assistant still has to decide when to ask for it, interpret it correctly and use it in the answer.
+
+## Where the work happens
+
+| Part | Responsibility | What the next part receives |
+| --- | --- | --- |
+| Conversation and model | Understand the current request, consult shared rules and relevant experience, decide whether a historical source is needed. | A document request, a short recall clue or a proposed save. |
+| Chappy connection | Relay a request to the owner's PC and return a result attributable to that operation. Different models can consume the same interface. | Text and revision for a read, source references for recall, or a receipt for a save. |
+| PC Memory | Preserve versioned originals, current decisions, operating rules, project state, experience and indexes. Check the expected revision on updates. | The current authoritative record or a specific conflict, refusal or pending result. |
+| Private recovery materials | Keep eligible memory documents synchronized and preserve the verified sources, dependencies and instructions for rebuilding the production system. | A recoverable copy and a record of the production configuration it corresponds to. Some records deliberately stay on the PC alone. |
+| Public documentation | Describe the decisions, tested behavior and open questions for readers. | An English history that can be read independently of the private system. |
+
+The relay and PC use an existing persistent connection. Transporting a request, finishing work on the PC, delivering its receipt and synchronizing the recovery copy are distinct events. A timeout observed by a chat supplies no answer on its own about whether the PC has saved a document.
+
+## A conversation that depends on yesterday
+
+Suppose the owner asks how the machine would be restored. A search can find both an old installer plan and the later decision to rebuild from source. Returning whichever text mentions “recovery” most often could revive an abandoned plan.
+
+1. The assistant reads the common rules and shared experience. For a familiar question that the current conversation already resolves, it can answer there.
+2. When the current wording points to earlier work, the assistant can attach the relevant phrase and short context to its existing experience read. The selector consults the cue index and returns up to three references. A response without a clue uses the ordinary read. The system receives the context the assistant submits.
+3. The assistant opens the relevant source, reads enough surrounding history to identify the current decision, and checks for later corrections. A general index may be returned alongside a more specific source. If a cue has no suitable link, ordinary document search remains available.
+4. The answer can now distinguish three facts: an installer was developed, development ended, and verified private sources and instructions became the recovery method. Reading only the first dated record would miss the change.
+
+A new conversation has a broader restoration task. The current rules normally start with about three recent conversation windows and seven days of saved PC logs, combining what each supplies and removing overlap. An explicit request can reach further back. Afterward, ordinary exchanges use selective reads. The 90-day reference horizon guides review. It does not erase older originals. Missing windows and excerpts have to be identified as such.
+
+## Memory functions in engineering terms
+
+| Human-memory idea | Chappy's implementation | How to tell whether it helped |
+| --- | --- | --- |
+| Working context | A short handoff identifies the current task, its last verified state and remaining work. | Can another conversation resume without repeating a completed test? |
+| Episodic recall | Dated records preserve who said what, which proposal preceded an answer and what happened afterward. | Can the assistant trace a decision through a later correction? |
+| Associative recall | A maintained table links familiar wording and context to likely original sources. | Does a fresh chat find the right record? Does an unrelated prompt return no candidates? |
+| Learning from experience | A shared entry describes a recognizable situation, the action taken, the observed outcome and an action to try next time. | Does a later answer under similar conditions actually improve? |
+| Organizing long-term knowledge | A maintained catalog and topic indexes point to sources. Current guidance, historical decisions and unresolved evidence have distinct roles. | Does a stale instruction stay identifiable as historical without losing its original rationale? |
+
+These are functional analogies. Chappy has no anatomical model, simulation of neurons or training process for the connected language models. Its improvement can be inspected as a changed record, cue, rule or program and then tested in another conversation.
+
+## Writing and restoring memory
+
+A save uses the existing document or creates a new one. A normal conversation log retains the flow, quotes available owner remarks and identifies assistant summaries. A request for the full exchange has a different preservation requirement and must disclose any missing material. An independent read checks the saved text and revision. When another session has changed the document, the writer must account for that change. A timeout calls for checking the original operation and the PC record before considering another write.
+
+Synchronization can legitimately create a later revision with identical content. The correction for a false conflict preserved checks on the expected text and permitted revision relationship. A catalog entry can also lag behind the underlying document. Maintaining one editable catalog with derived topic lists makes these failures easier to diagnose without rewriting the original memory.
+
+For a production change, development finishes only after implementation, appropriate isolated and live verification, and reconciliation of the private rebuild materials. A new machine still needs the owner's authorized access and the eligible saved records. Different evidence establishes that source bytes match production, that a component rebuilt in isolation, or that the whole system recovered on replacement hardware. The public repository is outside all three paths.
+
+## What was timed
+
+These are historical observations on the implementations and clients named below. The fixture sizes, sample counts and measurement boundaries matter more than a single headline number.
+
+| Date (2026, Japan time) | Conditions and boundary | Observed result |
+| --- | --- | --- |
+| Oct 13 | Local Python 3.13.5, 8,861-byte decision ledger, 300 runs per measurement after 10 warm-ups. | Median ledger structure check 0.020220 ms. Median handoff generation went from 0.000851 to 0.001092 ms after additional provenance information. No network or model time. |
+| Nov 29 | One production Work read of an 18,562-byte file on the then-current route. | 33.343 s for the tool call, including 32.060 s at the plugin. Polling introduced waits overlapping possible PC work. The file read itself was not timed separately. |
+| Dec 1 | One ordinary Instant conversation save using four required reads. | Chat displayed 45 s, history timestamps were 47 s apart. Creating the PC document took 3.159 s round trip and the separate readback 1.497 s. About 16.5–17.0 s elapsed between identifying the new destination and arrival of the save request. |
+| Dec 1 | Isolated replay with a general job held for about 61.5 s and a separate 18,566-byte rule read. | Before the change, the caller had no confirmed receipt at 59.998 s. Afterward it received the full text at 0.009 s in this fixture. This comparison excludes real network and chat execution. |
+| Dec 6 | One production save before changing acknowledgment order. | Local version created after 2.749 s, recovery synchronization took 43.107 s, caller observed 51.185 s in total. The local interval includes intake and waiting. |
+| Dec 8 | Same connection, overlapping one document read and one outstanding result query. | The read returned in 2.231 s and the query in 29.644 s. Their overlap is observable. Their internal arrival order is unknown. |
+| Dec 11 | Linux isolated selector, 25 runs with an index snapshot and test visibility data. | Median 7.72 ms, p95 13.09 ms. Excludes PC I/O, network, source follow-up and answer generation. |
+| Dec 11–12 | Windows guest selector with an 858-row index and a simulated transport boundary. | Median 20.7346 ms, p95 42.6159 ms. The five cases produced 1, 1, 2, 1 and 0 references. |
+| Dec 12 | Production Work, four clue-bearing reads and three ordinary reads in the recorded comparison. | 4.780–5.326 s with clues, 2.344–3.723 s for ordinary reads. A separate earlier ordinary read took 5.181 s. One subsequent source read took another 3.677 s. |
+| Dec 12 | One unrelated arithmetic turn in a fresh GPT-6 Instant web chat, with two routine reads and no historical source. | The UI displayed 8 s. From submission to observed completion the upper bound was 12.519 s. This is one full conversation turn. |
+
+The recorded cross-model conversations used different questions. They support claims about individual recalls, not a ranking of models. There is no system-wide success percentage, controlled Android-versus-web comparison, or general end-to-end latency distribution in these measurements.
