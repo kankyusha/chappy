@@ -89,6 +89,12 @@ The approved Windows change preserved access checks and revision checks. It also
 
 After the release, two reads that started before a result query averaged about two seconds. Two that overlapped the query in the same session each took over 30 seconds. On two further jobs, both reads finished quickly when the query came later. These observations leave two questions open. How much of the wait carries across separate conversations? How long does an ordinary reply take to reach a phone while other work runs?
 
+## December 12 · Why the owner was still typing
+
+An earlier change had simplified a Windows dialog. The owner still had to type a word on another screen. The reason field lived on the authenticated review page, and the PC installer could ask a second question after it opened.
+
+The review page now records the owner's button choice. For an eligible component update the system builds the request from the verified plan, so the PC can use that decision once. A test exercised the change with temporary files and simulated service controls. The deployment and service checks succeeded. A real update from the owner's phone remains to be observed.
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.

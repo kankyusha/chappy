@@ -47,6 +47,12 @@ Synchronization can legitimately create a later revision with identical content.
 
 For a production change, development finishes only after implementation, appropriate isolated and live verification, and reconciliation of the private rebuild materials. A new machine still needs the owner's authorized access and the eligible saved records. Different evidence establishes that source bytes match production, that a component rebuilt in isolation, or that the whole system recovered on replacement hardware. The public repository is outside all three paths.
 
+### Approving a component update
+
+The PC checks whether the proposed replacement and its starting version are already permitted. For an eligible plan, the relay prepares the exact request for the owner to review. Applying it on the authenticated page binds the decision to that change. The PC checks the decision again before writing, preserves the old version and records the result. A repeated request can recover that result without installing twice.
+
+The owner still controls protected registrations, permission changes, deletion and restricted recovery. An operating system prompt stays under Windows control.
+
 ### When another task is running
 
 A successful document read already returns directly over the shared connection. A second request for the result can arrive while the first request is still running. The PC verifies the caller and receipt, waits for the existing operation within its deadline and reads the durable result. If the wait expires, the caller can continue with the same receipt. The original operation runs once.

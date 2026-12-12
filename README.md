@@ -25,6 +25,8 @@ Human memory offers practical questions. What brings an old episode to mind? How
 | [Changelog](CHANGELOG.md) | Changes, experiments, small adjustments and rejected approaches, with reasons and observed outcomes. |
 | [Everyday experience reports](experience/README.md) | Privacy-filtered daily-use failures, recurrence, corrections, and evidence suitable for support reports. |
 
+For [eligible component updates](ARCHITECTURE.md#approving-a-component-update), the owner reviews the change once on an authenticated page. The PC checks the approved version before it writes and keeps a recovery copy.
+
 ## Feedback
 
 Developers, researchers and other readers are welcome to bring criticism, relevant research or a comparable observation to [GitHub Issues](https://github.com/kankyusha/chappy/issues). When discussing a measurement, identifying what was timed makes comparisons much easier. The owner decides whether to respond or adopt a suggestion.
