@@ -51,6 +51,7 @@ The entries through December 12, 2026 are a retrospective from surviving evidenc
 | Released the Windows read change with owner approval. | Let a short read proceed during unrelated work while preserving consistency. | The running file matched the tested build. All three processes and the connection recovered after restart. Individual and paired reads matched. A recall clue led back to the source. A revision-checked save matched its independent read and the automatic recovery copy. The relay stayed on the same release. |
 | Compared reads before and during job result queries in the same Work session. | Determine whether a second read was slow by itself. | The two reads before the queries averaged 2.015 s. During the queries they averaged 33.197 s. With the query deferred on two other jobs, all four reads took under 1.8 s. [Samples and limits](ARCHITECTURE.md#what-was-timed). |
 | Updated the recovery sources, installation record and rollback instructions. | Keep a verified path back to the previous Windows version. | The four changed files matched their fixed revision. A fresh offline assembly produced 554 files in 25 stages. The three files checked against the running PC matched. |
+| Tested the full result lookup in isolation. | Check whether the relay polling loop alone held up later reads. | Each query contacted the PC three times. All four reads finished within 56 ms while the queries were still running. This test did not reproduce the live delay or identify its location. |
 
 ## December 11, 2026
 
