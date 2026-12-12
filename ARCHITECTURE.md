@@ -20,8 +20,8 @@ The relay and PC use an existing persistent connection. Transporting a request, 
 
 Suppose the owner asks how the machine would be restored. A search can find both an old installer plan and the later decision to rebuild from source. Returning whichever text mentions “recovery” most often could revive an abandoned plan.
 
-1. The assistant reads the common rules and shared experience. For a familiar question that the current conversation already resolves, it can answer there.
-2. When the current wording points to earlier work, the assistant can attach the relevant phrase and short context to its existing experience read. The selector consults the cue index and returns up to three references. A response without a clue uses the ordinary read. The system receives the context the assistant submits.
+1. The assistant requests the current common rules and experience record together. The PC checks access to both sources and rejects a change of snapshot during the read. The reply preserves the full text, path, revision, byte count and content digest of each document under one receipt. The assistant applies the rules first. Clients without the option still read each document separately. For a familiar question that the current conversation already resolves, it can answer there.
+2. When the current wording points to earlier work, the assistant can attach the relevant phrase and short context to the combined request or to an individual experience read. The selector consults the cue index and returns up to three references. A response without a clue uses the ordinary read. The system receives the context the assistant submits.
 3. The assistant opens the relevant source, reads enough surrounding history to identify the current decision, and checks for later corrections. A general index may be returned alongside a more specific source. If a cue has no suitable link, ordinary document search remains available.
 4. The answer can now distinguish three facts: an installer was developed, development ended, and verified private sources and instructions became the recovery method. Reading only the first dated record would miss the change.
 
@@ -47,6 +47,12 @@ Synchronization can legitimately create a later revision with identical content.
 
 For a production change, development finishes only after implementation, appropriate isolated and live verification, and reconciliation of the private rebuild materials. A new machine still needs the owner's authorized access and the eligible saved records. Different evidence establishes that source bytes match production, that a component rebuilt in isolation, or that the whole system recovered on replacement hardware. The public repository is outside all three paths.
 
+### When another task is running
+
+A successful document read already returns directly over the shared connection. A second request for the result can arrive while the first request is still running. The PC verifies the caller and receipt, waits for the existing operation within its deadline and reads the durable result. If the wait expires, the caller can continue with the same receipt. The original operation runs once.
+
+Production still admits extra reads by operation type. An experiment separated callers using their existing authenticated client identity. Two grants with the same client identity both qualified, so the owner kept the existing allocation. A client label alone cannot establish which conversation is making the request.
+
 ## What was timed
 
 These are historical observations on the implementations and clients named below. The fixture sizes, sample counts and measurement boundaries matter more than a single headline number.
@@ -63,5 +69,10 @@ These are historical observations on the implementations and clients named below
 | Dec 11–12 | Windows guest selector with an 858-row index and a simulated transport boundary. | Median 20.7346 ms, p95 42.6159 ms. The five cases produced 1, 1, 2, 1 and 0 references. |
 | Dec 12 | Production Work, four clue-bearing reads and three ordinary reads in the recorded comparison. | 4.780–5.326 s with clues, 2.344–3.723 s for ordinary reads. A separate earlier ordinary read took 5.181 s. One subsequent source read took another 3.677 s. |
 | Dec 12 | One unrelated arithmetic turn in a fresh GPT-6 Instant web chat, with two routine reads and no historical source. | The UI displayed 8 s. From submission to observed completion the upper bound was 12.519 s. This is one full conversation turn. |
+| Dec 12 | Production Work connection. Five alternating comparisons on the same release and revisions, with no injected load or recall clue. Sum of two consecutive tool calls versus one combined call. | Mean / median / slowest in seconds. Separate reads 4.186 / 4.595 / 5.100. Combined 2.534 / 2.514 / 2.750. |
+| Dec 12 | Three more comparisons in a window that included a long development result query. The two modes encountered different loads. | Separate reads 19.678 / 4.987 / 50.980 s. Combined 3.196 / 2.574 / 4.618 s. This window does not estimate a speedup. |
+| Dec 12 | Two additional production observations, one per condition, outside both series. | One combined call started 0.451 s after a result query began and took 30.821 s. Another took 22.954 s after a job submission, before any result query for that job. Both returned the current texts. |
+
+These timings cover the Work caller's wait for the memory tools. They do not isolate the connector, network or queue, or include model generation and phone display. The owner still measures the full conversation separately.
 
 The recorded cross-model conversations used different questions. They support claims about individual recalls, not a ranking of models. There is no system-wide success percentage, controlled Android-versus-web comparison, or general end-to-end latency distribution in these measurements.

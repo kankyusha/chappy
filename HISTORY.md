@@ -73,6 +73,14 @@ After the December 12 PC installation, the first relay deployment still failed t
 
 The owner formally adopted human brain structure and memory functions as a continuing design guide on December 12. The October account had already used everyday recall as an analogy. The formal rule came later. Its practical test is whether the assistant finds and uses an appropriate memory, carries a correction across models and can recover after a PC failure. The December examples establish specific instances. General recall accuracy, spontaneous activation rate, comparative mobile latency and complete fresh-machine recovery of this exact revision remain unmeasured in this record.
 
+## December 12 · Two sources in one request
+
+The owner reported waits of 17 to 43 seconds for answers that had previously taken about six seconds on average. Even a very short source could take several seconds to retrieve. The assistant still needed both the shared rules and the experience record on each turn. The owner chose to remove a round trip while keeping both originals current and independently verifiable.
+
+The new request reached the PC in production. Five comparisons on the same release averaged 2.534 seconds for one request and 4.186 seconds for two. A read that overlapped another task's result query took more than 30 seconds. [The measurements](ARCHITECTURE.md#what-was-timed) explain the different conditions. The phone response target remains open.
+
+The owner deferred a proposed reservation for ordinary chat. Separate test clients could use different slots, but the same client identity could be shared across grants. The deployed change left admission unchanged.
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.
