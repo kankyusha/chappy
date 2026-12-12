@@ -54,6 +54,9 @@ The entries through December 12, 2026 are a retrospective from surviving evidenc
 | Updated the recovery sources, installation record and rollback instructions. | Keep a verified path back to the previous Windows version. | The four changed files matched their fixed revision. A fresh offline assembly produced 554 files in 25 stages. The three files checked against the running PC matched. |
 | Tested the full result lookup in isolation. | Check whether the relay polling loop alone held up later reads. | Each query contacted the PC three times. All four reads finished within 56 ms while the queries were still running. This test did not reproduce the live delay or identify its location. |
 
+| Preserved a fixed recovery launcher with versioned recovery inputs. | Restore a replacement computer from verified private packages and applied patches without rebuilding the launcher for every ordinary program change. | A Windows x64 launcher, base package, first patch, source and verification records were committed to private recovery storage and independently checked. Execution on a replacement Windows computer, device enrollment and automatic restart remain untested. |
+| Made recovery-patch and approved-manifest maintenance part of every relevant future Chappy change. | A program, memory-processing or connection change must not leave the fixed launcher restoring an outdated application. | The current private work instructions now require the responsible AI to update versioned recovery patches, approved manifests and applicable relay recovery sources, then independently read back the fixed revision before reporting completion. Ordinary memory documents continue through the existing private backup mechanism. This rule was saved to the authoritative PC and independently verified; adherence by future changes has not yet been observed. |
+
 ## December 11, 2026
 
 | Change or experiment | Reason | Recorded result |
