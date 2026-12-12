@@ -2,6 +2,14 @@
 
 This is a privacy-filtered public record of selected incidents observed in everyday use. The private original records contain more context. **The dates below are occurrence dates in JST; exact occurrence times and app versions were not independently established.** These are verified observations or owner reports, not an exhaustive count of every failure since October.
 
+## 2026-12-13 (JST) — A browser request stopped before execution
+
+- **Environment and timing.** The owner identified Instant in an ordinary Android conversation. The exact occurrence time, model build and client version are unverified.
+- **Reproduction.** Ask the assistant to open a new browser tab on a connected computer, read the first sentence of a specified page and preserve existing tabs.
+- **Expected and observed behavior.** The assistant should identify the correct window, navigate and check the displayed document. After a displayed 74 seconds, it reported that it was still checking how to start. It had neither opened the tab nor read the text.
+- **Count and evidence.** One failed response reported by the owner. No separate recurrence was confirmed in this case. There was no device trace tying those seconds to a specific operation. The displayed duration cannot establish end-to-end performance.
+- **Follow-up.** A separate inspection found no usable screen-operation example in the initial materials. A result lookup in a different session also took over a minute. The private experience record now includes a short example. Revised guidance has passed scripted tests. Use in a later ordinary conversation remains unverified.
+
 ## 2026-12-12: Repeated explanatory paraphrases after direct correction
 
 - **Model / client:** exact model and client version unverified for the individual replies.
