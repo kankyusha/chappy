@@ -81,6 +81,14 @@ The new request reached the PC in production. Five comparisons on the same relea
 
 The owner deferred a proposed reservation for ordinary chat. Separate test clients could use different slots, but the same client identity could be shared across grants. The deployed change left admission unchanged.
 
+## December 12 · A read that waited even before polling
+
+The next investigation began with the delay that occurred before anyone checked a job’s result. The PC treated the combined request as an experience read. The fast path expected a client signal that the deployed relay never sent. The short read could wait for an unrelated job to finish. The existing reader could handle the full document safely when no write or receipt was pending.
+
+The approved Windows change preserved access checks and revision checks. It also removed a repeated scan of unchanged job history during submission. [The comparison](ARCHITECTURE.md#what-was-timed) separates time spent waiting for the PC from time spent reading. The existing connection advertised the combined option after a refresh. A subsequent Work request used it and returned both current originals.
+
+After the release, two reads that started before a result query averaged about two seconds. Two that overlapped the query in the same session each took over 30 seconds. On two further jobs, both reads finished quickly when the query came later. These observations leave two questions open. How much of the wait carries across separate conversations? How long does an ordinary reply take to reach a phone while other work runs?
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.

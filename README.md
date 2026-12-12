@@ -6,7 +6,7 @@ The owner sets the direction, tries the result in everyday use and decides what 
 
 ## What Chappy can do
 
-- **Read two current sources in one request.** Read the rules first, then the experience record. [Timings](ARCHITECTURE.md#what-was-timed) include delays during other work.
+- **Read two current sources in one request.** The assistant applies the rules first, then the experience record. These reads can proceed during unrelated work. [Measurements](ARCHITECTURE.md#what-was-timed) show where long waits remain.
 - **Continue a conversation.** Connected assistants can consult the same owner-controlled Windows PC. Short handoffs point to decisions, corrections and original records. A new chat can recover what was saved and what its history interface makes available.
 - **Find a source from a clue.** If a phrase depends on an earlier conversation, the assistant can attach the phrase and a little context to a normal read. An index returns up to three source references. The assistant opens the relevant record and checks how the story ended.
 - **Learn from experience.** A shared record connects an observed mistake or success with the circumstances and an action to take next time. A later conversation provides the test of whether the assistant applied it. This learning takes place in external records. Model weights are unchanged.
