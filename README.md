@@ -23,6 +23,7 @@ Human memory offers practical questions. What brings an old episode to mind? How
 | [History](HISTORY.md) | Dated decisions, reversals, owner observations and the original problems behind them. |
 | [Architecture](ARCHITECTURE.md) | How recall, revision checks and recovery work, and exactly what the timing measurements include. |
 | [Changelog](CHANGELOG.md) | Changes, experiments, small adjustments and rejected approaches, with reasons and observed outcomes. |
+| [Everyday experience reports](experience/README.md) | Privacy-filtered daily-use failures, recurrence, corrections, and evidence suitable for support reports. |
 
 ## Feedback
 
