@@ -51,3 +51,11 @@ This is a privacy-filtered public record of selected incidents observed in every
 ## Counting and follow-up
 
 These reports are intentionally selective. They must not be summed into a global failure total: incidents can overlap in failure category, some counts are category-level, and older records were not uniformly counted per failed response. Subsequent verified recurrences should update the appropriate entry with their own occurrence time (when available), model evidence, outcome and counting-unit explanation. Corrections remain visible in Git history.
+
+## 2026-12-12: Unnecessary caveat in casual conversation
+
+- **Context:** A user remarked that ChatGPT felt unusually slow and casually speculated about behind-the-scenes changes.
+- **Expected:** Respond naturally to the observation without turning the exchange into an unsolicited evidence or root-cause disclaimer.
+- **Observed failure:** The assistant appended an unnecessary qualification about lacking proof of internal activity and broadened the reply into speculative diagnosis. The user explicitly identified the caveat and requested that the failure be recorded.
+- **Classification:** Recurrence of an existing failure category: off-target explanations and unsolicited caveats. One independently observed assistant reply was added; user corrections and the subsequent acknowledgment were not counted as separate failures. The category's verified lower-bound count is now six incidents, five recurrences.
+- **Corrective action:** In casual conversation, avoid reflexive disclaimers and unsupported digressions. Retain factual accuracy when verification is actually requested. Whether future responses improve remains unverified.
