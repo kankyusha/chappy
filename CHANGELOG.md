@@ -6,6 +6,12 @@ The continuing record includes **every change to the memory system, at every sca
 
 The entries through December 12, 2026 are a retrospective from surviving evidence. Their dates are Japan time. Different trials used different acceptance criteria. A routine personal memory save is private content. A change to the rule or mechanism for saving it belongs here. Details that would expose people or the private system are generalized while retaining the engineering decision and its outcome.
 
+## December 13, 2026
+
+| Change or experiment | Reason | Recorded result |
+| --- | --- | --- |
+| Extended the isolated review test through the existing PC intake and queue. | The first check had supplied an already prepared review. | Nine groups passed with temporary data, a test identity and simulated service controls. The PC accepted the signed button event once, returned the original receipt on replay and refused a changed job before execution. Separate administrator and record-change reviews stayed distinct. No production code changed in this follow-up. |
+
 ## December 12, 2026
 
 | Change or experiment | Reason | Recorded result |
