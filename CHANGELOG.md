@@ -6,6 +6,10 @@ The continuing record includes **every change to the memory system, at every sca
 
 The entries through December 12, 2026 are a retrospective from surviving evidence. Their dates are Japan time. Different trials used different acceptance criteria. A routine personal memory save is private content. A change to the rule or mechanism for saving it belongs here. Details that would expose people or the private system are generalized while retaining the engineering decision and its outcome.
 
+## December 14, 2026
+
+- Started an isolated candidate to reuse an existing owner-approved decision for protected administrator updates. The earlier one-decision rollout had covered registered component changes and a particular enrollment path, while a legacy installer still requested a second application confirmation. A source-only candidate now binds the original approved job to the exact executable image, intended action and update manifest before considering that extra prompt redundant. It retains operating-system security prompts and the older local-confirmation behavior for operations without matching signed proof. Synthetic approval-boundary and source-binding checks passed. Native Windows compilation, the real owner interaction count, recovery adoption and production deployment have not occurred.
+
 ## December 13, 2026
 
 - Investigated a weekly backup check that stopped at a read-only status request. The previous version reported the same error for invalid input and insufficient access. An authorized request with the expected input returned a count without identifying the records. Both behaviors were reproduced in isolation. The failed request's original input was unavailable.
