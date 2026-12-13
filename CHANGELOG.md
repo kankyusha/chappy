@@ -8,6 +8,10 @@ The entries through December 12, 2026 are a retrospective from surviving evidenc
 
 ## December 13, 2026
 
+- Investigated a weekly backup check that stopped at a read-only status request. The previous version reported the same error for invalid input and insufficient access. An authorized request with the expected input returned a count without identifying the records. Both behaviors were reproduced in isolation. The failed request's original input was unavailable.
+- Prepared a shared weekly and monthly query that accepts an empty request under the existing policy, rejects invalid fields separately and returns bounded pages of pending records with versions. Access checks remain in place. Tests covered refused requests, a change between pages, incomplete reads, ordinary saves and automatic backup to a local test repository. An empty result alone never establishes backup equality.
+- Corrected test assumptions about how the earlier version reported a refusal and about variable timestamps. An initial build selection stopped before compilation. After the target was verified, the Windows build succeeded and its embedded files matched the recovery patch. An interrupted update and a full reversal both restored the original test image. Deployment and the remaining weekly comparison are pending.
+
 - Recorded a repeated unnecessary qualification after an owner had already supplied the relevant live-work status, and a separate failure to autonomously record that correction. Updated the private experience summary and detailed incident log with independently verified revisions. The same class of unnecessary qualifications now has seven confirmed occurrences and six recurrences; unlogged historical errors remain uncounted.
 
 | Change or experiment | Reason | Recorded result |
