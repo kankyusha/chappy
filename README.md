@@ -14,6 +14,8 @@ The owner sets the direction, tries the result in everyday use and decides what 
 
 One December test illustrates both the value and the limit. GPT-6 Instant followed an everyday reference to an earlier project and recovered its later change of direction. Its final answer also added an explanation that conflicted with the source. Reaching the right record and giving a faithful answer are two separate results. [Development history](HISTORY.md)
 
+A [removal and restoration prototype](ARCHITECTURE.md#removing-a-completed-work-file-in-the-prototype) has passed isolated tests. Deployment and live verification are pending.
+
 ## What guides the work
 
 Human memory offers practical questions. What brings an old episode to mind? How does a correction influence the next decision? What belongs in a short reminder, and when should the assistant return to the original account? Chappy borrows those functions as design guides. Its implementation uses documents, indexes and explicit reads. The project pursues continuity for one person, with accuracy, speed, simplicity and recovery taking precedence over adding features.

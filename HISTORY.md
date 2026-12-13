@@ -99,6 +99,10 @@ The review page now records the owner's button choice. For an eligible component
 
 The owner signed a request to enroll two installed desktop components. The registration utility checked the decision against the original request and both installed versions. The change took effect without replacing either component. Automated verification and startup consumed part of the short period available for a Windows check. A successful receipt established what changed on the computer. It could not establish the number of prompts the owner saw or whether there was enough time to respond.
 
+## December 13 · Testing removal and restoration
+
+An attempt to update historical Markdown raised a separate question about when a record may be removed. The documents retained their historical protection. An isolated trial exercised a narrow cleanup operation on copies and synthetic records, including an interruption and a lost response. It preserved earlier versions, removed the current entries from search and prevented a stale import from bringing them back. Deployment and live cleanup remained pending.
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.
