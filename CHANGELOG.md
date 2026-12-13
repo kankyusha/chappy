@@ -8,6 +8,8 @@ The entries through December 12, 2026 are a retrospective from surviving evidenc
 
 ## December 13, 2026
 
+- Recorded a repeated unnecessary qualification after an owner had already supplied the relevant live-work status, and a separate failure to autonomously record that correction. Updated the private experience summary and detailed incident log with independently verified revisions. The same class of unnecessary qualifications now has seven confirmed occurrences and six recurrences; unlogged historical errors remain uncounted.
+
 | Change or experiment | Reason | Recorded result |
 | --- | --- | --- |
 | Revised the active rule-retention policy. | Repeated standalone backups of old rules were accumulating beyond practical rollback needs. | The private policy now prefers version history and limits independent pre-change copies to the three most recent generations per original. Conversation evidence and necessary recovery material are treated separately. The saved text was independently read back. |
