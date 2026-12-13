@@ -39,6 +39,10 @@ A new conversation has a broader restoration task. The current rules normally st
 
 These are functional analogies. Chappy has no anatomical model, simulation of neurons or training process for the connected language models. Its improvement can be inspected as a changed record, cue, rule or program and then tested in another conversation.
 
+### Evaluating a lesson in a later conversation
+
+The proposed [BES evaluation](CHANGELOG.md#december-14-2026) uses the existing experience record. An assistant checks whether the same situation arose again, what it did, and what evidence establishes the result. A visible action can leave the outcome unknown. Silence provides no evidence of success. When a failure recurs, the assistant revises the trigger or action that missed the step. The assistant evaluates evidence available in the conversation or an existing result. The proposal adds no background observer.
+
 ## Writing and restoring memory
 
 A save uses the existing document or creates a new one. A normal conversation log retains the flow, quotes available owner remarks and identifies assistant summaries. A request for the full exchange has a different preservation requirement and must disclose any missing material. An independent read checks the saved text and revision. When another session has changed the document, the writer must account for that change. A timeout calls for checking the original operation and the PC record before considering another write.

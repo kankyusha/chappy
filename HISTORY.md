@@ -103,6 +103,10 @@ The owner signed a request to enroll two installed desktop components. The regis
 
 An attempt to update historical Markdown raised a separate question about when a record may be removed. The documents retained their historical protection. An isolated trial exercised a narrow cleanup operation on copies and synthetic records, including an interruption and a lost response. It preserved earlier versions, removed the current entries from search and prevented a stale import from bringing them back. After the owner approved installation, a live trial restored an updated note and verified its search results. Two redundant copies were then removed. The automatic recovery copy recorded the deletions and the three associated index changes.
 
+## December 14 · Did the next answer improve?
+
+An assistant could save a lesson, verify the saved text and still repeat the mistake in its next answer. The [BES proposal](ARCHITECTURE.md#evaluating-a-lesson-in-a-later-conversation) therefore asks a question that the storage receipt cannot answer. When the same situation arose again, did the owner have to intervene? An isolated trial checked how to record the answer, including cases where it remains unknown. The proposal awaits approval.
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.
