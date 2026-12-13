@@ -14,7 +14,9 @@ The corrective action is to check the current receipt, finish the steps that can
 
 - The owner had requested at least an hour for required interaction. During a maintenance handoff, the assistant reported the link's expiry without first accounting for a shorter deadline on a subsequent desktop step. About a minute remained at the final prompt.
 - The first decision was accepted. A later read confirmed that the protected change had not been applied. The result does not establish whether the owner attempted the local action.
-- Check the time available for each human action before issuing a request. Explain the distinction between a routine update and a change to the set of eligible components up front. One handoff is confirmed. Earlier occurrences have not been counted. The exact client build, model and message time were not verified. A proposed timing change passed isolated checks. Improvement in daily use is unverified.
+- Check the time available for each human action before issuing a request. Explain the distinction between a routine update and a change to the set of eligible components up front. This was the first confirmed handoff in this category. The exact client build, model and message time were not verified. A proposed timing change passed isolated checks. Improvement in daily use is unverified.
+
+- A second incident occurred that afternoon in Work. The assistant knew about the shorter deadline but still asked the owner to handle a possible Windows prompt with roughly three minutes left. The owner reported that even five minutes was impractical. The change took effect. The receipt does not show how many prompts the owner saw. Calculate a person's available time after accounting for automated work. Two occurrences are confirmed, including one recurrence.
 
 ## 2026-12-13 (JST) — A browser request stopped before execution
 

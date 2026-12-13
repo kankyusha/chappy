@@ -53,6 +53,8 @@ The PC checks whether the proposed replacement and its starting version are alre
 
 The owner still controls protected registrations, permission changes, deletion and restricted recovery. An operating system prompt stays under Windows control.
 
+Enrollment sets the list of eligible components. It does not authorize a future replacement. The two newly enrolled desktop components have only their current versions recorded. After a protected enrollment, check the application receipt and the installed definition together. The original request can still show an earlier state.
+
 ### When another task is running
 
 A successful document read already returns directly over the shared connection. A second request for the result can arrive while the first request is still running. The PC verifies the caller and receipt, waits for the existing operation within its deadline and reads the durable result. If the wait expires, the caller can continue with the same receipt. The original operation runs once.

@@ -91,12 +91,16 @@ After the release, two reads that started before a result query averaged about t
 
 ## December 12 · Why the owner was still typing
 
-An earlier change had simplified a Windows dialog. The owner still had to type a word on another screen. The reason field lived on the authenticated review page, and the PC installer could ask a second question after it opened.
+An earlier change had simplified a Windows dialog. The owner still had to type a word on another screen. The authenticated review page required a reason, and the PC installer could ask a second question after it opened. The exact screen that demanded the reported word remains unidentified.
 
 The review page now records the owner's button choice. For an eligible component update the system builds the request from the verified plan, so the PC can use that decision once. A test exercised the change with temporary files and simulated service controls. The deployment and service checks succeeded. A real update from the owner's phone remains to be observed.
+
+## December 13 · One decision across a desktop handoff
+
+The owner signed a request to enroll two installed desktop components. The registration utility checked the decision against the original request and both installed versions. The change took effect without replacing either component. Automated verification and startup consumed part of the short period available for a Windows check. A successful receipt established what changed on the computer. It could not establish the number of prompts the owner saw or whether there was enough time to respond.
 
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.
 
-The reconstruction covers the earliest located precursor through the recorded events of December 12. Some conversations survive as excerpts or later summaries, and historical records do not enumerate every small edit. When further evidence establishes an omitted event or corrects a date, the change belongs in the continuing English record. The underlying private records stay private.
+The reconstruction covers the earliest located precursor through the recorded events of December 13. Some conversations survive as excerpts or later summaries, and historical records do not enumerate every small edit. When further evidence establishes an omitted event or corrects a date, the change belongs in the continuing English record. The underlying private records stay private.
