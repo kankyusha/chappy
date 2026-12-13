@@ -2,6 +2,14 @@
 
 This is a privacy-filtered public record of selected incidents observed in everyday use. The private original records contain more context. **The dates below are occurrence dates in JST; exact occurrence times and app versions were not independently established.** These are verified observations or owner reports, not an exhaustive count of every failure since October.
 
+## 2026-12-13 (JST) — Stopping before explaining what the owner still needed to do
+
+During a protected installation in Work, the assistant stopped an automated launch that could have interacted with an operating system warning. A different route could identify a file in the desktop interface but could not enforce its digest at launch. The assistant ended the task without explaining which part still required the owner. The owner had to ask which installer was involved.
+
+Earlier in the same project, the assistant had made the opposite mistake by asking the owner to run a build that ordinary desktop controls could handle. The assistant subsequently completed the build. At 17:01 JST the protected installation produced a matching receipt and the services recovered. The receipt does not establish the number of prompts or the exact sequence of clicks.
+
+The corrective action is to check the current receipt, finish the steps that can be automated and identify the minimum remaining human action before stopping. The private incident record and summary were updated and independently checked. This is the third verified desktop handoff error in the category, including two recurrences. The exact model and client build were not established. Future behavior remains untested.
+
 ## 2026-12-13 (JST) — An approval deadline left almost no time for the person
 
 - The owner had requested at least an hour for required interaction. During a maintenance handoff, the assistant reported the link's expiry without first accounting for a shorter deadline on a subsequent desktop step. About a minute remained at the final prompt.
