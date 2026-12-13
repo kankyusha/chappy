@@ -10,6 +10,10 @@ The entries through December 12, 2026 are a retrospective from surviving evidenc
 
 - Started an isolated candidate to reuse an existing owner-approved decision for protected administrator updates. The earlier one-decision rollout had covered registered component changes and a particular enrollment path, while a legacy installer still requested a second application confirmation. A source-only candidate now binds the original approved job to the exact executable image, intended action and update manifest before considering that extra prompt redundant. It retains operating-system security prompts and the older local-confirmation behavior for operations without matching signed proof. Synthetic approval-boundary and source-binding checks passed. Native Windows compilation, the real owner interaction count, recovery adoption and production deployment have not occurred.
 
+- Deployed the read-only maintenance query prepared on December 13. One verification request expired. A fresh read of that component succeeded, and all four installed files matched the approved build. The existing access checks and update policy stayed in place.
+- The weekly and monthly workflows share this query. With either the explicit policy or an empty input, it returned the same complete snapshot with no pending entries. The original failed request was unavailable, so its exact input remains unknown. No full monthly audit was run.
+- The weekly review resumed at the last comparison boundary. Independent checks of the originals, backup copies and recorded removals resolved the outstanding discrepancy. The saved checkpoint matched its automatic backup. The recovery manifest and patch were read back independently and matched the installation.
+
 ## December 13, 2026
 
 - Investigated a weekly backup check that stopped at a read-only status request. The previous version reported the same error for invalid input and insufficient access. An authorized request with the expected input returned a count without identifying the records. Both behaviors were reproduced in isolation. The failed request's original input was unavailable.
