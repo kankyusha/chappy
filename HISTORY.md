@@ -105,7 +105,7 @@ An attempt to update historical Markdown raised a separate question about when a
 
 ## December 14 · Did the next answer improve?
 
-An assistant could save a lesson, verify the saved text and still repeat the mistake in its next answer. The [BES proposal](ARCHITECTURE.md#evaluating-a-lesson-in-a-later-conversation) therefore asks a question that the storage receipt cannot answer. When the same situation arose again, did the owner have to intervene? An isolated trial checked how to record the answer, including cases where it remains unknown. The proposal awaits approval.
+An assistant could save a lesson, verify the saved text and still repeat the mistake in its next answer. The [BES guidance](ARCHITECTURE.md#evaluating-a-lesson-in-a-later-conversation) therefore asks a question that the storage receipt cannot answer. When the same situation arose again, did the owner have to intervene? An isolated trial checked how to record the answer, including cases where it remains unknown. After approval, the three edits went into the shared experience guide. An independent read confirmed the text. The next test is how the assistant handles later cases.
 
 ## Evidence and coverage
 

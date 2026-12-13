@@ -41,7 +41,7 @@ These are functional analogies. Chappy has no anatomical model, simulation of ne
 
 ### Evaluating a lesson in a later conversation
 
-The proposed [BES evaluation](CHANGELOG.md#december-14-2026) uses the existing experience record. An assistant checks whether the same situation arose again, what it did, and what evidence establishes the result. A visible action can leave the outcome unknown. Silence provides no evidence of success. When a failure recurs, the assistant revises the trigger or action that missed the step. The assistant evaluates evidence available in the conversation or an existing result. The proposal adds no background observer.
+The [BES evaluation](CHANGELOG.md#december-14-2026) uses the existing experience record. An assistant checks whether the same situation arose again, what it did, and what evidence establishes the result. A visible action can leave the outcome unknown. Silence provides no evidence of success. When a failure recurs, the assistant revises the trigger or action that missed the step. The assistant evaluates evidence available in the conversation or an existing result. The process uses no background observer.
 
 ## Writing and restoring memory
 
