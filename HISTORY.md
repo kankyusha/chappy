@@ -101,7 +101,7 @@ The owner signed a request to enroll two installed desktop components. The regis
 
 ## December 13 · Testing removal and restoration
 
-An attempt to update historical Markdown raised a separate question about when a record may be removed. The documents retained their historical protection. An isolated trial exercised a narrow cleanup operation on copies and synthetic records, including an interruption and a lost response. It preserved earlier versions, removed the current entries from search and prevented a stale import from bringing them back. Deployment and live cleanup remained pending.
+An attempt to update historical Markdown raised a separate question about when a record may be removed. The documents retained their historical protection. An isolated trial exercised a narrow cleanup operation on copies and synthetic records, including an interruption and a lost response. It preserved earlier versions, removed the current entries from search and prevented a stale import from bringing them back. After the owner approved installation, a live trial restored an updated note and verified its search results. Two redundant copies were then removed. The automatic recovery copy recorded the deletions and the three associated index changes.
 
 ## Evidence and coverage
 

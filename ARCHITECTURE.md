@@ -47,11 +47,11 @@ Synchronization can legitimately create a later revision with identical content.
 
 For a production change, development finishes only after implementation, appropriate isolated and live verification, and reconciliation of the private rebuild materials. A new machine still needs the owner's authorized access and the eligible saved records. Different evidence establishes that source bytes match production, that a component rebuilt in isolation, or that the whole system recovered on replacement hardware. The public repository is outside all three paths.
 
-### Removing a completed work file in the prototype
+### Removing a completed work file
 
 The closeout check requires a completed task, an exact file version, a dependency review and a tested recovery copy. A signed request binds the path and expected revision to the authenticated caller. The PC checks the current document and its registration before committing changes to the document list, search and catalog. The earlier version remains in local history.
 
-A local receipt can show a pending mirror. The prototype checks the resulting recovery tree before reporting synchronization, and restoration creates a new current revision. A replica test assembled a new image without bringing back a removed file. Live installation and a live recovery trial are outstanding.
+A local receipt can show a pending mirror. The PC checks the resulting recovery tree before reporting synchronization. To restore a file, the caller supplies the original deletion receipt and the prior revision. The PC checks for conflicts and assigns a new revision. A live trial recovered an updated note with identical contents. The task closeout check leaves incomplete, referenced and uncertain items in place. It runs during the task without a background schedule.
 
 ### Approving a component update
 

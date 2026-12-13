@@ -14,7 +14,7 @@ The owner sets the direction, tries the result in everyday use and decides what 
 
 One December test illustrates both the value and the limit. GPT-6 Instant followed an everyday reference to an earlier project and recovered its later change of direction. Its final answer also added an explanation that conflicted with the source. Reaching the right record and giving a faithful answer are two separate results. [Development history](HISTORY.md)
 
-A [removal and restoration prototype](ARCHITECTURE.md#removing-a-completed-work-file-in-the-prototype) has passed isolated tests. Deployment and live verification are pending.
+[Removal and restoration](ARCHITECTURE.md#removing-a-completed-work-file) are live for reviewed work files. A disposable note was restored from history and two redundant copies were removed after verification.
 
 ## What guides the work
 
