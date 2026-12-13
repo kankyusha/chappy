@@ -2,6 +2,12 @@
 
 This is a privacy-filtered public record of selected incidents observed in everyday use. The private original records contain more context. **The dates below are occurrence dates in JST; exact occurrence times and app versions were not independently established.** These are verified observations or owner reports, not an exhaustive count of every failure since October.
 
+## 2026-12-13 (JST) — An approval deadline left almost no time for the person
+
+- The owner had requested at least an hour for required interaction. During a maintenance handoff, the assistant reported the link's expiry without first accounting for a shorter deadline on a subsequent desktop step. About a minute remained at the final prompt.
+- The first decision was accepted. A later read confirmed that the protected change had not been applied. The result does not establish whether the owner attempted the local action.
+- Check the time available for each human action before issuing a request. Explain the distinction between a routine update and a change to the set of eligible components up front. One handoff is confirmed. Earlier occurrences have not been counted. The exact client build, model and message time were not verified. A proposed timing change passed isolated checks. Improvement in daily use is unverified.
+
 ## 2026-12-13 (JST) — A browser request stopped before execution
 
 - **Environment and timing.** The owner identified Instant in an ordinary Android conversation. The exact occurrence time, model build and client version are unverified.
