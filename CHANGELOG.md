@@ -29,6 +29,8 @@ The entries through December 12, 2026 are a retrospective from surviving evidenc
 - The weekly and monthly workflows share this query. With either the explicit policy or an empty input, it returned the same complete snapshot with no pending entries. The original failed request was unavailable, so its exact input remains unknown. No full monthly audit was run.
 - The weekly review resumed at the last comparison boundary. Independent checks of the originals, backup copies and recorded removals resolved the outstanding discrepancy. The saved checkpoint matched its automatic backup. The recovery manifest and patch were read back independently and matched the installation.
 
+- Inspected the protected delegation updater as well as the ordinary release validator. The signed updater preserves the existing target count, order and identities; it only accepts the previously defined special enrollment or constrained recognition changes for existing targets. It cannot add this new module. Thus no currently evidenced protected route can authorize the candidate without a separately approved policy capability or another established route. The installed PC source remains unverified. No policy, permission, production or relay change was made.
+
 ## December 13, 2026
 
 - Investigated a weekly backup check that stopped at a read-only status request. The previous version reported the same error for invalid input and insufficient access. An authorized request with the expected input returned a count without identifying the records. Both behaviors were reproduced in isolation. The failed request's original input was unavailable.
