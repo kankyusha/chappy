@@ -107,7 +107,7 @@ An attempt to update historical Markdown raised a separate question about when a
 
 A document in a new directory failed a repository path check. An unrelated one-file fix could not reach owner review because the updater required the component to appear on a fixed list. Both cases called for checking the requested operation directly.
 
-After the combined change, a write and an independent read succeeded in the new directory. The first ordinary update then replaced the component that had been blocked. The owner approved the exact change on a phone. The PC verified the installed file again after restarting. The fix concerns how the client reports a refused deletion. Testing that message on a disposable record remains a separate step.
+After the combined change, a write and an independent read succeeded in the new directory. The first ordinary update then replaced the component that had been blocked. The owner approved the exact change on a phone. The PC verified the installed file again after restarting. The fix concerns how the client reports a refused deletion. In the final trial an outdated revision produced a specific conflict and left the current note intact. The current revision was then removed once. The PC indexes and automatic recovery copy agreed, and the earlier version remained recoverable.
 
 ## December 14 · Did the next answer improve?
 
