@@ -63,7 +63,11 @@ The PC checks whether the proposed replacement and its starting version are alre
 
 The owner still controls protected registrations, permission changes, deletion and restricted recovery. An operating system prompt stays under Windows control.
 
-Enrollment sets the list of eligible components. It does not authorize a future replacement. The two newly enrolled desktop components have only their current versions recorded. After a protected enrollment, check the application receipt and the installed definition together. The original request can still show an earlier state.
+An eligible installed application component can now be replaced without enrolling its name first. The signed plan binds the target, its current revision and the exact replacement. The PC checks the installed file again after restarting. This operation cannot create a component or grant a permission. Protected enrollment still has its own checks. Its receipt and installed definition establish the result if the original request shows an earlier state.
+
+### Saving a development document
+
+A repository operation accepts a valid relative path at the root or in a new directory. The caller still needs permission for the repository, branch and action. Writes must match the expected version and respect protected content. Ordinary memory edits continue to go through the PC.
 
 ### When another task is running
 

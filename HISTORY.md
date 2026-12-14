@@ -93,7 +93,7 @@ After the release, two reads that started before a result query averaged about t
 
 An earlier change had simplified a Windows dialog. The owner still had to type a word on another screen. The authenticated review page required a reason, and the PC installer could ask a second question after it opened. The exact screen that demanded the reported word remains unidentified.
 
-The review page now records the owner's button choice. For an eligible component update the system builds the request from the verified plan, so the PC can use that decision once. A test exercised the change with temporary files and simulated service controls. The deployment and service checks succeeded. A real update from the owner's phone remains to be observed.
+The review page now records the owner's button choice. For an eligible component update the system builds the request from the verified plan, so the PC can use that decision once. A test exercised the change with temporary files and simulated service controls. The deployment and service checks succeeded. At that point a real update from the owner's phone remained to be observed.
 
 ## December 13 · One decision across a desktop handoff
 
@@ -102,6 +102,12 @@ The owner signed a request to enroll two installed desktop components. The regis
 ## December 13 · Testing removal and restoration
 
 An attempt to update historical Markdown raised a separate question about when a record may be removed. The documents retained their historical protection. An isolated trial exercised a narrow cleanup operation on copies and synthetic records, including an interruption and a lost response. It preserved earlier versions, removed the current entries from search and prevented a stale import from bringing them back. After the owner approved installation, a live trial restored an updated note and verified its search results. Two redundant copies were then removed. The automatic recovery copy recorded the deletions and the three associated index changes.
+
+## December 14 · Two lists blocked routine work
+
+A document in a new directory failed a repository path check. An unrelated one-file fix could not reach owner review because the updater required the component to appear on a fixed list. Both cases called for checking the requested operation directly.
+
+After the combined change, a write and an independent read succeeded in the new directory. The first ordinary update then replaced the component that had been blocked. The owner approved the exact change on a phone. The PC verified the installed file again after restarting. The fix concerns how the client reports a refused deletion. Testing that message on a disposable record remains a separate step.
 
 ## December 14 · Did the next answer improve?
 
