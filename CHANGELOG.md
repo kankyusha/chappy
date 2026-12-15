@@ -6,6 +6,11 @@ The continuing record includes **every change to the memory system, at every sca
 
 The entries through December 12, 2026 are a retrospective from surviving evidence. Their dates are Japan time. Different trials used different acceptance criteria. A routine personal memory save is private content. A change to the rule or mechanism for saving it belongs here. Details that would expose people or the private system are generalized while retaining the engineering decision and its outcome.
 
+## December 16, 2026
+
+- Improved an existing associative recall cue for a recent conversation that covered multiple subjects. The cue now points directly to the relevant original conversation record and keeps the prior source link. An independent PC readback confirmed the edit; a targeted search surfaced the updated cue. The source conversation itself was preserved. This is improved discoverability, not proof of better model recall.
+- Updated two narrowly scoped parts of the authoritative conversation rule. For short context-dependent follow-ups, the assistant must check the preceding discussion and recent relevant evidence before asking the owner to repeat known context. For normal multi-topic conversation saves, the log now has a topic/keyword guide and clear sections, while retaining the original turns needed to understand corrections and summarizing other assistant messages. Both PC changes were version-controlled and independently read back. No existing transcripts were rewritten, and no application deployment, added infrastructure, recurring call, fee, or permission change occurred. Long-term in-chat accuracy and end-to-end latency remain unmeasured.
+
 ## December 15, 2026
 
 - Designed a small relay presentation step to help an assistant apply experience after receiving memory. It would retain both complete source documents and their existing integrity metadata, then append a bounded set of complete, unchanged experience excerpts with provenance. Candidate selection uses the newly received source, so it needs no second lesson database or persistent derived index. A lexical match identifies a possible lesson; it does not establish current facts, interpret a correction, or grant permission.
