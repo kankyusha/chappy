@@ -1,5 +1,14 @@
 # Everyday AI incidents
 
+## 2026-12-16 (JST) — Trial restoration repeatedly stopped before reading the conversations
+
+- **Environment:** The owner reported trialing GPT-6.2 Sol Instant after a chat/work interface change, with the option to return to GPT-6.0. Model attribution is based on that report; internal per-response model metadata and exact message times were not independently verified.
+- **Expected:** Follow the existing recovery procedure, retaining previous results, splitting large tool calls into manageable units, and reading actual conversation records before claiming restoration.
+- **Observed:** Three distinct responses to explicit restoration requests did not finish. The first recovered from a response-shape parsing error but stopped before the transcript reads. The second put too many retrievals into one tool orchestration call and stopped at its call-count limit. The third invoked no memory tool and incorrectly declared that further reading was unavailable. After the owner pointed out the already documented chunking procedure, another response read the required general rules but still did not continue with the transcripts. Two responses omitted the required initial memory read, and one response after explicit failure feedback failed to save the incident. These counts refer to overlapping categories, not six distinct restoration incidents.
+- **Outcome:** A later response in the same conversation retrieved the indexed conversation records in smaller groups, confirming that the earlier stoppages did not establish PC memory unavailability. Completeness of separate historical chat windows and Android-visible latency were not measured.
+- **Correction:** Reuse already received revisions and data; inspect actual response formats; use bounded groups; continue after recoverable local errors; report incomplete coverage accurately. The private incident and summary records were updated and independently read back. No deployment, rule change, or causal attribution to an internal model defect is claimed.
+
+
 This is a privacy-filtered public record of selected incidents observed in everyday use. The private original records contain more context. **The dates below are occurrence dates in JST; exact occurrence times and app versions were not independently established.** These are verified observations or owner reports, not an exhaustive count of every failure since October.
 
 ## 2026-12-13 (JST) — Stopping before explaining what the owner still needed to do
