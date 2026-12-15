@@ -4,6 +4,27 @@
 
 Chappy connects an assistant to memory that belongs to one person and survives the end of a conversation. The same approved records are available from different connected clients. The Windows PC holds the authoritative version of each memory document. The assistant still has to decide when to ask for it, interpret it correctly and use it in the answer.
 
+## Source coverage and dependencies
+
+### Read and recall
+
+1. [The relay](relay/worker.js) checks the caller and arguments in `fileEndpointCall`. In the paired branch it checks each returned path, byte count, revision format and body digest in order. `readOriginalResult` looks up an accepted job by its original ID.
+2. [The gateway](windows/code/v1/gateway-adapter.js) checks that the same manifest still applies across the paired read. Its `recallModule` scores aliases and catalog terms. A matching phrase can point to several records. A visibility check and a second score cutoff narrow the list. Each returned reference still requires a source read.
+3. If the PC has no selected result, the relay can use `publishedCueReferences` where the caller has the required scope. This fallback reads a cue table and checks the document digest. The PC selector also has a catalog and a manifest. The two paths can therefore return different results.
+4. [Source selection](windows/code/v1/memory-source-integration.js) checks the applied revision before preparing an excerpt. A request by key can skip the search index. [The core queue](windows/code/v1/core.js) shows when a waiting file operation can run during a network wait.
+
+### From a proposed edit to a saved revision
+
+[The local writer](windows/code/v1/memory-local-first.cjs) compares the plan with the current snapshot, checks for conflicts and verifies the revision after writing. [The storage functions](windows/code/v1/memory-local-first-io.cjs) group a new record with its index changes and read back the affected versions. [The ledger](windows/code/v1/memory-adapter.js) records request receipts and reuses index rows only when their identifying fields agree. Its [adapter utilities](windows/code/v1/adapter-utils.js) use [common storage helpers](windows/code/v1/common.js).
+
+A local receipt can report a successful save while remote verification remains pending. [The sync inventory](windows/code/v1/memory-daily-sync.cjs) shows how the PC separates pending documents, local exclusions and reconciliation work. The remote writer is outside this snapshot.
+
+### Reading the boundaries
+
+The common helpers, adapter utilities, memory adapter and local writer retain their full module bodies. The other files contain selected source intervals. Comments mark each interval. Functions taken from an enclosing scope still refer to values supplied by that scope. Names such as `example/private-store` and `memory/cues.md` stand in for private identifiers. They are illustrative literals only.
+
+The snapshot omits the private connector package, session and signing infrastructure, most service initialization, policy and migration dependencies, recovery tools, and third-party bundle code. Some imports and enclosing bindings are therefore absent. The memory adapter can perform isolated ledger operations with the included helpers. Its search path also needs a migration module. The checks for this snapshot cover source identity, syntax and selected behavior on synthetic inputs. Measurements below describe the private system.
+
 ## Where the work happens
 
 | Part | Responsibility | What the next part receives |

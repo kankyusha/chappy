@@ -6,6 +6,12 @@ The continuing record includes **every change to the memory system, at every sca
 
 The entries through December 12, 2026 are a retrospective from surviving evidence. Their dates are Japan time. Different trials used different acceptance criteria. A routine personal memory save is private content. A change to the rule or mechanism for saving it belongs here. Details that would expose people or the private system are generalized while retaining the engineering decision and its outcome.
 
+## Source snapshot · December 16, 2026
+
+The first [implementation snapshot](README.md#follow-a-memory-through-the-code) connects the development record to the deployed code. The [PC writer](windows/code/v1/memory-local-first.cjs) shows how edits are checked. The [gateway](windows/code/v1/gateway-adapter.js) and [relay](relay/worker.js) show how candidate references and receipts return to the caller. The date identifies the source comparison.
+
+The review matched the selected Windows files to installed file hashes and the relay module to the deployed version. Syntax checks and focused comparisons used isolated inputs. Private identifiers were replaced, and [omitted dependencies](ARCHITECTURE.md#source-coverage-and-dependencies) prevent a full service build from this snapshot. Preparing the snapshot changed no running component.
+
 ## December 16, 2026
 
 - **Instruction authoring now requires an explicit owner request:** Updated two related statements in the authoritative PC work guide so that no model may create or revise Work/Pro handoff instructions, or create their associated files or branches, merely because a task might suit Work or the owner asks for an assessment. The owner chooses when to request an instruction and which model prepares it. The changes were saved with revision protection and independently read back from PC Memory. No model behavior improvement has yet been verified.

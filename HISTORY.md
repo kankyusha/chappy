@@ -113,6 +113,12 @@ After the combined change, a write and an independent read succeeded in the new 
 
 An assistant could save a lesson, verify the saved text and still repeat the mistake in its next answer. The [BES guidance](ARCHITECTURE.md#evaluating-a-lesson-in-a-later-conversation) therefore asks a question that the storage receipt cannot answer. When the same situation arose again, did the owner have to intervene? An isolated trial checked how to record the answer, including cases where it remains unknown. After approval, the three edits went into the shared experience guide. An independent read confirmed the text. The next test is how the assistant handles later cases.
 
+## December 16, 2026 · Connecting the record to the code
+
+The earlier entries describe decisions and observations made while the system was private. A reader can now follow the December 11–12 work on recall in the [Windows selector](windows/code/v1/gateway-adapter.js) and the [relay fallback](relay/worker.js). The [ledger](windows/code/v1/memory-adapter.js) also shows why a save can fail after another writer advances the revision.
+
+The snapshot represents the implementation checked on December 16. It does not reconstruct the code that ran on every earlier date. The original measurements, failures and reversals keep their original dates.
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.
