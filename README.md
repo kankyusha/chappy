@@ -39,6 +39,8 @@ flowchart TD
 
 The current system can retrieve shared rules and experience in one request, follow source references, and verify version-checked saves. [Measurements](ARCHITECTURE.md#what-was-timed) record where delays remain; they do not establish universal response speed or perfect model compliance.
 
+**Cross-model conversation continuity.** The owner reports successfully restoring previous conversation context with Muse, Grok, and Claude using the shared Chappy memory system. These are real-world owner observations, not independently benchmarked trials; the depth and accuracy of each restoration were not measured here. They show practical use beyond a single AI provider.
+
 One December test illustrates both the value and the limit. GPT-6 Instant followed an everyday reference to an earlier project and recovered its later change of direction. Its final answer also added an explanation that conflicted with the source. Reaching the right record and giving a faithful answer are two separate results. [Development history](HISTORY.md)
 
 [Removal and restoration](ARCHITECTURE.md#removing-a-completed-work-file) are live for reviewed work files. A disposable note was restored from history and two redundant copies were removed after verification.
