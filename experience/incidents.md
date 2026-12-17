@@ -1,5 +1,12 @@
 # Everyday AI incidents
 
+## 2026-12-17 (JST) — Completed instruction consolidation misreported as a new optimization opportunity
+
+- **Expected:** Before comparing an external prompting guide with the existing memory workflow, consult completed consolidation and evaluation records, distinguish implemented behavior from untested model performance, and recommend only genuinely new changes.
+- **Observed:** The assistant reviewed current instructions but did not first examine relevant historical completion evidence. It proposed strengthening post-consolidation quality comparisons as if that were a new idea. The owner corrected the assistant, pointing to already completed instruction cleanup. This is one additional observed recurrence of failure to apply known completed work, not a new system flaw.
+- **Verified correction:** The authoritative private record documents consolidation of 23 related instructions, a major reduction of the work guide, 97 link/heading checks, selected usage-case checks, independent readbacks, and a separate later memory-quality inspection. These do not establish that all model behavior has been verified, but they do establish that the proposed generic consolidation/verification work was not novel. The assistant withdrew the redundant recommendation.
+- **Outcome:** A targeted private incident and the existing experience category were updated and independently read back. No new production code, permissions, prompts, deployment, or quality trial resulted. Future adherence remains unobserved.
+
 ## 2026-12-16 (JST) — Trial restoration repeatedly stopped before reading the conversations
 
 - **Environment:** The owner reported trialing GPT-6.2 Sol Instant after a chat/work interface change, with the option to return to GPT-6.0. Model attribution is based on that report; internal per-response model metadata and exact message times were not independently verified.
