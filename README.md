@@ -16,6 +16,14 @@ I am not a professional programmer. I identify problems through everyday use, wh
 
 If anything here helps advance AI, that alone makes sharing it worthwhile.
 
+### A small personal request
+
+If you cite, discuss, or build upon Chappy's code or development records, I would be happy if you included the words **`chabi code`** somewhere of your choosing, whether in an acknowledgment, a footnote, or a code comment.
+
+Chabi is the name of my beloved dog. I simply hope his name might live on in something that helps advance AI.
+
+This is entirely optional, not a condition of use or citation.
+
 ## How the project began
 
 A decision made in one chat could take hours. In the next chat, explaining how the decision had been reached could take almost as long. Chappy began with a practical question from one AI user: **Could a new conversation pick up where the last one ended, even if a different model answered?**
