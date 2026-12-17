@@ -4,6 +4,18 @@
 
 This is a working personal project, not a commercial memory service or a downloadable app.
 
+## A Note from the Owner
+
+Chappy was built for my personal use, but I hope its development history, experiments, failures, and source code can help others working on AI memory systems.
+
+I have no intention of monetizing this repository, now or in the future.
+
+If researchers, developers, or AI companies can learn something from this project and use those lessons to improve AI, I would be delighted.
+
+I am not a professional programmer. I identify problems through everyday use, while AI assistants handle the technical implementation.
+
+If anything here helps advance AI, that alone makes sharing it worthwhile.
+
 ## How the project began
 
 A decision made in one chat could take hours. In the next chat, explaining how the decision had been reached could take almost as long. Chappy began with a practical question from one AI user: **Could a new conversation pick up where the last one ended, even if a different model answered?**
