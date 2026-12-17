@@ -125,6 +125,8 @@ An earlier evaluation had succeeded on its small set of known cases. A fresh aud
 
 One ordinary conversation also showed why the first reply needs a separate check. The running system answered only part of a two-part question. The candidate could supply both passages offline. It has yet to be tested in the same conversational setting. [The test conditions and remaining gaps](CHANGELOG.md#december-18-2026) explain why the candidate stays in review.
 
+A follow-up recovered 52 of the 67 missing passages in the development set. Half of those gains depended on reading the third choice. On a separate set of fresh phrasings, only 13 of 24 questions had the required evidence. The revised search also took longer on the local comparison. These results shifted the next decision toward what the assistant actually reads and uses in its first reply. The [follow-up measurements](CHANGELOG.md#december-18-2026) remain isolated results.
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.

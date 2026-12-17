@@ -14,6 +14,29 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 18, 2026
 
+### Checking what a reader would actually see · isolated follow-up
+
+The earlier comparison left 67 questions without a complete passage. The follow-up used the same frozen evidence, including the 18 missing correction cases. It kept the source files, search permissions, save triggers and production installation unchanged.
+
+| Offline measure | Earlier candidate | Revised candidate |
+| --- | ---: | ---: |
+| Target source found, out of 170 | 138 | 158 |
+| Required lines in the first choice | 81 | 97 |
+| Required lines within two choices | 99 | 125 |
+| Required lines within three choices | 103 | 155 |
+| Correction passages within three choices, out of 42 | 24 | 41 |
+| Correction passages in first place | 19 | 22 |
+| Offers on the original 24 controls | 0 | 0 |
+
+- **Where the evidence went.** Some questions matched the right subject in the wrong exchange. Other matches stopped just before a qualification or favored a description of a task over its result. The trial used nearby replies, quotation boundaries, quantities, limited vocabulary variants and correction cues to select a second passage when warranted. The limit stayed at three choices. Of 52 recovered passages, 26 appeared only in third place. Twelve targets remained outside the results, including two outside the searchable view. Three more appeared without the required lines.
+- **Trials that changed the design.** Broad fragments increased work. Some vocabulary and heading adjustments displaced three previously covered passages, then two. Narrowing these signals restored the earlier successes. An intermediate change to correction headings lost one correction while the overall count held steady. Two variable-scope errors also affected intermediate trials. One triggered a fallback that made coverage collapse to 37 of 170. The test harness now surfaces exceptions on that path. The final run preserved the earlier 26 positive regression cases and the previously covered passages on the larger set.
+- **Fresh wording.** On a first set of 24 reworded questions, two gains and two losses left the score at 10. A second extract sometimes displaced a different source. Protecting the distinct subject and rejecting requests with too little context raised the adjusted score to 13 and reduced offers on 12 controls from two to zero. That set then counted as development data.
+- **A separate check after freezing the change.** On another 24 questions about known sources, coverage rose from 7 to 13, including 4 to 6 of 9 correction cases. Only 3 of 10 questions with substantial vocabulary changes succeeded. Neither version offered a memory on six unrelated prompts. On six vague prompts, offers fell from three to two. These small samples deliberately balance easier and harder material. They do not estimate success in everyday conversation.
+- **Corrections and future saves.** A signed local test exposed a later correction appearing in an earlier date's evidence and a quoted remark losing its place when the topic was named. The revision checked explicit dates and the scope of a quoted change, kept unrelated claims separate and left conflicting chains for review. The final local run passed 7 checks after creation, 9 after an update and 9 after a restart. The latter sets included two checks for stale results. Across the 18 missing real correction cases, 17 recovered the target lines and 16 also covered the additional context selected for review. Finding those lines cannot establish that the assistant resolved a correction correctly.
+- **Cost.** Local warm search across the same 203 requests rose from 11.6 to 20.9 ms at the median and from 48.7 to 58.5 ms at the 95th percentile. Reading every suggested passage on the 170 questions would raise the text volume from 1.20 to 1.55 MB. In single local observations, creation took 137 and 193 ms respectively, and an update took 28 and 42 ms. These measurements exclude network and model time.
+- **Growth and recovery.** At 12,000 short synthetic records, the revised cold lookup took 573 ms. Repeated narrow and common queries had medians of 25 and 122 ms. Repeated queries read no unchanged bodies, and a single revision required one changed body. Equally relevant records decades apart stayed available. Startup and common terms still cost more as the collection grows. Isolated forward and reverse changes restored the starting bytes in both test configurations.
+- **Decision.** Keep the change in review. A limited first-answer test was prepared. The ordinary model could not reach the isolated candidate. No new live result or deployment is claimed.
+
 ### Testing recall across the archive · isolated candidate
 
 - **Independent check.** A fresh inventory and complete reads of the accessible saved log files exposed a gap between records on disk, ordinary search results, and direct association links. Some records were tests, repeated passages, or reconstructions. The audit flagged those to avoid counting them as independent testimony. Unsaved conversations and files outside the registered and searchable views could not be enumerated. The question set and baseline assessment were recorded before the earlier engineering reports were opened. Prior summaries were already visible, so this was a separate reconstruction with some prior exposure.
