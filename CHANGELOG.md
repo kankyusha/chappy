@@ -12,6 +12,11 @@ The first [implementation snapshot](README.md#follow-a-memory-through-the-code) 
 
 The review matched the selected Windows files to installed file hashes and the relay module to the deployed version. Syntax checks and focused comparisons used isolated inputs. Private identifiers were replaced, and [omitted dependencies](ARCHITECTURE.md#source-coverage-and-dependencies) prevent a full service build from this snapshot. Preparing the snapshot changed no running component.
 
+## December 17, 2026
+
+- **Scope-limited memory token-efficiency guidance:** Updated the authoritative conversation guidance to prefer a line-range read when the relevant portion of an optional document is known, and a revision-checked unique-match edit instead of resending an entire existing document. The change used an actual minimal edit and was independently read back in targeted ranges. Mandatory full rules and experience reads, initial and explicitly requested conversation restoration, preserved originals, and write-conflict protection were not reduced. No application code or connector behavior was changed. Cross-model token savings and answer-quality equivalence remain unmeasured.
+- **No aggressive deduplication of memory and experience content:** The review did not establish a safe removal that would preserve every context-sensitive action cue. The stored examples and mandatory source content were left intact rather than accepting an unmeasured quality risk.
+
 ## December 16, 2026
 
 - **Instruction authoring now requires an explicit owner request:** Updated two related statements in the authoritative PC work guide so that no model may create or revise Work/Pro handoff instructions, or create their associated files or branches, merely because a task might suit Work or the owner asks for an assessment. The owner chooses when to request an instruction and which model prepares it. The changes were saved with revision protection and independently read back from PC Memory. No model behavior improvement has yet been verified.
