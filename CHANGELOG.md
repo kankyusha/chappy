@@ -14,6 +14,27 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 18, 2026
 
+### When an invented event shares a real topic
+
+**Both isolated changes were rejected.** The previous ranking candidate remains available for comparison. Production, search access and the recovery chain stayed unchanged.
+
+Three invented events had drawn seven references. A partial description, a familiar subject and details scattered across records each looked relevant without establishing the event. Both experiments removed all seven references. On the original 170 questions, both kept 168 complete passages and 138 first choices. All five cases previously hurt by a simple word-count rule kept their ranks.
+
+- Early checks caught parts of unrelated verbs or linked unrelated sentences. Tightening the matching also hid useful paraphrases. An empty result could bring back broad matches through a fallback. The experiment distinguished an explicit decision to withhold evidence from an ordinary search miss.
+- The first frozen version checked participants, actions and speaker cues within a sentence or an explicitly connected turn. On 16 new pairs it kept all 16 genuine passages, but false matches fell only from 15 to 14. On 12 separate examples false matches fell from 10 to 8 and genuine hits fell from 11 to 10. Reversing the viewpoint of a transfer lost a correct answer.
+- A separate version tracked transfer direction and checked the setting of some additional actions. It recovered the missing answer and cleared all 16 invented events in the first set. Those pairs had become development examples. Six false matches remained in the first set of 12 constructed examples.
+
+After the second freeze, independent writers prepared new pairs with the same topic on each side. One writer rephrased existing questions without seeing the answers. Another wrote entirely new short records. A pair passed only when the full supporting passage was returned for the genuine question and no reference was offered for the unsupported one.
+
+| New pairs only | Complete evidence | First choice | False matches | Both sides correct |
+| --- | ---: | ---: | ---: | ---: |
+| 16 pairs based on existing records | 13 → 12 | 12 → 12 | 16 → 12 | 0 → 3 |
+| 12 pairs based on new short records | 10 → 7 | 10 → 7 | 10 → 7 | 0 → 0 |
+
+Many new questions fell outside the action rules. One ordinary change of state was mistaken for a physical loss. In the short examples, every reduction in false matches also suppressed the correct side of that pair. Withholding a reference leaves the event unverified.
+
+Across 406 local searches per version the median was 19.49 ms before and 17.28 ms after. Network time was excluded. Synthetic in-memory index inserts and replacements each added about 0.05 ms to the median. Both changes were rebuilt and reversed on isolated copies. No ordinary first-response test ran against either change.
+
 ### Ranking passages by the fact requested · isolated comparison
 
 A relevant source could rank highly while a passage about the reason, outcome or correction came third. This round kept the same evidence requirements and the same limit of three references. A hit requires the whole marked passage in one range. These are retrieval results. No conversational model was scored against the candidate.

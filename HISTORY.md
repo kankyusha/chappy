@@ -129,6 +129,8 @@ A follow-up recovered 52 of the 67 missing passages in the development set. Half
 
 The next experiment asked how often a reader could stop after the first reference. On the same 170 questions, 138 first choices contained the complete passage, up from 97. On the last set of new phrasings the gain was 11 to 16 out of 24. A different test explained the decision to hold the release. Three of six invented events still attracted memories that shared one detail with the question. A stricter rule also hid genuine evidence, so it was dropped. The [comparison and rejected changes](CHANGELOG.md#december-18-2026) describe the tradeoff. The candidate has yet to be tested in ordinary first replies.
 
+A follow-up paired each genuine question with an invented event on the same topic. One check lost a real answer when a transfer was described from the other person's perspective. A revision handled that example, then failed on fresh wording. In a new set of 12 short records, every avoided false match also cost the matching genuine answer. Both changes were rejected. The [paired results](CHANGELOG.md#when-an-invented-event-shares-a-real-topic) show why the earlier ranking candidate stayed in isolation.
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.
