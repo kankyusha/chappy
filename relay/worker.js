@@ -108,7 +108,7 @@ const selectPublishedCueLinks = (() => {
 // Read-only candidate selector. Caller must supply the actual utterance and context.
 // Does not change PC Memory, execute a retrieved instruction, or certify a candidate as fact.
 const path = cuePathPosix;
-const MAX_CUES=1000, MAX_CATALOG=4000, MAX_MESSAGE=2048, MAX_CONTEXT=1024;
+const MAX_CUES=1000, MAX_MESSAGE=2048, MAX_CONTEXT=1024;
 const weak=new Set(['ai','pc','work','記憶','記事','サイト','ゲーム','話','昔','動画','人','猫','犬','旅','メモリ','モデル']);
 const norm=s=>String(s||'').normalize('NFKC').toLocaleLowerCase('ja-JP').replace(/\s+/g,' ').trim();
 function match(h,s){
@@ -141,14 +141,7 @@ function cues(md){
  }
  return out;
 }
-function catalog(tsv){
- return String(tsv||'').split(/\r?\n/).slice(0,MAX_CATALOG).map(line=>{
-  const p=line.split('\t')[0];
-  if(!p||!p.endsWith('.md')||p.startsWith('/')||p.includes('..')||!/^[-\w/.\u0080-\uffff]+$/.test(p))return null;
-  return {path:p,terms:path.basename(p,'.md').replace(/[-_]/g,' ').split(/\s+/).filter(x=>x.length>=3&&!/^\d{2,4}$/.test(x)&&!weak.has(norm(x)))};
- }).filter(Boolean);
-}
-function select({utterance,context='',cuesMarkdown='',catalogTsv='',limit=3,visible=()=>true}={}){
+function select({utterance,context='',cuesMarkdown='',limit=3,visible=()=>true}={}){
  if(typeof utterance!=='string'||!utterance.trim()||utterance.length>MAX_MESSAGE)throw Error('ASSOCIATION_UTTERANCE_INVALID');
  if(typeof context!=='string'||context.length>MAX_CONTEXT)throw Error('ASSOCIATION_CONTEXT_INVALID');
  if(!Number.isInteger(limit)||limit<1||limit>3)throw Error('ASSOCIATION_LIMIT_INVALID');
@@ -165,21 +158,14 @@ function select({utterance,context='',cuesMarkdown='',catalogTsv='',limit=3,visi
   out.set(p,entry);
  }
  for(const x of cues(cuesMarkdown)){
-  const a=x.aliases.filter(w=>match(m,w)),b=x.aliases.filter(w=>match(c,w));
+  const a=x.aliases.filter(w=>match(m,w));
+  const b=c?x.aliases.filter(w=>match(c,w)):[];
   if(!a.length&&!b.length)continue;
   if(!a.length&&(!followUp||!b.some(w=>!weak.has(norm(w)))))continue;
   a.sort((u,v)=>v.length-u.length);
   const best=a[0];
   const s=(best?(weak.has(norm(best))?2:5+Math.min(2,norm(best).length/5))+Math.min(2,Math.max(0,a.length-1)):2+Math.min(2,b.length*0.5))+(b.length?0.75:0)-(x.history?3:0);
   add(x.path,s,'連想語: '+(best||b[0]),'association-cues');
- }
- for(const x of catalog(catalogTsv)){
-  const hits=x.terms.filter(t=>match(m,t));
-  if(!hits.length && followUp && c){
-   const prior=x.terms.filter(t=>match(c,t));
-   if(prior.length>=2)add(x.path,1+prior.length*0.5,'文脈: '+prior.join(' '),'catalog');
-  }
-  if(hits.length>=2 || (hits.length===1 && x.terms.length===1))add(x.path,1.25+Math.min(2,hits.length*0.5)-(x.path.startsWith('backup/')?2:0),'ファイル名: '+hits[0],'catalog');
  }
  const ranked=[...out.values()].sort((a,b)=>b.score-a.score||a.path.localeCompare(b.path,'ja'));
  return ranked.filter(x=>x.score>=ranked[0].score*0.6).slice(0,limit)

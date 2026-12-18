@@ -95,7 +95,7 @@ Start with [the Windows memory adapter](windows/code/v1/memory-adapter.js). In `
 | How does a change reach the ledger and its indexes? | [Local write plan](windows/code/v1/memory-local-first.cjs) · [Grouped writes](windows/code/v1/memory-local-first-io.cjs) · [Ledger](windows/code/v1/memory-adapter.js) |
 | Which parts can I inspect here? | [Source coverage and dependencies](ARCHITECTURE.md#source-coverage-and-dependencies) |
 
-This snapshot contains selected code from the system in use on December 16, 2026. It includes complete modules and marked excerpts. Neutral names replace private references. Japanese matching terms remain in the code because they affect which records it selects. The files support inspection of the implementation. They do not form a deployable service.
+This snapshot contains selected code from the system verified on December 18, 2026. Complete modules appear alongside marked excerpts. Neutral names replace private references. Japanese matching terms remain because they affect which records the system selects. The gateway shows where the PC looks for supporting passages. The passage selector itself remains private. See the [comparison results](CHANGELOG.md#removing-repeated-work-in-search-and-saving) and [omitted dependencies](ARCHITECTURE.md#reading-the-boundaries) for details.
 
 ## Background and related reading
 

@@ -48,10 +48,10 @@ function index(l){
     if(previous)verifiedIndexCache={path:p,fileHash,index:x,rows:previous};
   }
   const entries=Object.entries(l.documents);
-  const unchanged=previous&&previous.size===entries.length&&entries.every(([key,d],i)=>{
-    const r=x.rows[i];return r.key===key&&r.revision===d.revision&&r.kind===d.kind;
-  });
   if(x?.generation===l.generation){
+    const unchanged=previous&&previous.size===entries.length&&entries.every(([key,d],i)=>{
+      const r=x.rows[i];return r.key===key&&r.revision===d.revision&&r.kind===d.kind;
+    });
     if(unchanged)return x;
     // Equal generation with a different inventory is inconsistent, not a delta.
     previous=null;
@@ -104,13 +104,63 @@ function commitWrites(jobs){
   if(l.generation!==generation){save(loc.ledger,l);cache.clear();}
   return results;
 }
-function execute(j,searchLimit=100){const reason=validate(j,searchLimit===Infinity?262144:256);if(reason)fail('INVALID_REQUEST');const p=j.payload||{};if(['save','correct'].includes(j.operation))return commitWrites([j])[0];const l=ledger(),loc=locations();
-if(j.operation==='health')return {healthy:true,documents:Object.keys(l.documents).length,generation:l.generation};
-if(j.operation==='index')return {documents:index(l).rows.length,generation:l.generation};
-if(j.operation==='read'){const resolved=resolveKey(l,p.key);const d=l.documents[resolved];if(!d)fail('NOT_FOUND');return {revision:d.revision,...version(d.revision),...(resolved!==p.key?{requestedKey:p.key,resolvedKey:resolved,moved:true}:{})};}
-if(j.operation==='history'){const out=[];const key=resolveKey(l,p.key);let rev=l.documents[key]?.revision||l.deleted?.[key]?.revision;while(rev&&out.length<100){const v=version(rev);out.push({revision:rev,parent:v.parent,created:v.created,source:v.source,diff:v.diff});rev=v.parent;}return out;}
-const sourceLoc=path.join(loc.dir,'sources'),sourceHead=read(path.join(sourceLoc,'current.json'),null),sourceManifest=sourceHead?read(path.join(sourceLoc,sourceHead.commit+'.json'),null):null;if(sourceHead&&(!sourceManifest?.complete||hash(sourceManifest)!==sourceHead.manifestHash))fail('SOURCE_MANIFEST_CHANGED');const excluded=new Set((sourceManifest?.rows||[]).filter(r=>(r.classificationTag==='evidence'&&r.role==='history'&&r.normalSearch===false)||r.retrievalState==='history_only').map(r=>r.key));
-const q=(p.query||'').toLocaleLowerCase(),cacheKey=hash([l.generation,sourceHead?.manifestHash||null,j.operation,q,p.history===true,String(searchLimit)]);if(cache.has(cacheKey))return cache.get(cacheKey);const result=index(l).rows.filter(r=>r.key!=='private-store/index/visibility.json'&&!l.aliases?.[r.key]&&(l.movePolicies?.[r.key]?.normalSearch!==false||(j.operation==='search'&&p.history===true&&l.movePolicies?.[r.key]?.role==='history'))&&(!excluded.has(r.key)||(j.operation==='search'&&p.history===true))&&r.key!==require('./memory-migration').syntheticKey&&r.key!==require('./memory-migration').createSyntheticKey&&r.key!==require('./memory-migration').mergeSyntheticKey&&(j.operation!=='rules'||r.kind==='rule')&&(j.operation!=='current'||r.kind==='current')&&(!q||r.text.includes(q)||r.key.toLocaleLowerCase().includes(q))).slice(0,searchLimit).map(({key,revision,kind})=>({key,revision,kind,referenceOnly:true}));if(cache.size>=100)cache.clear();cache.set(cacheKey,result);return result;}
+function execute(j,searchLimit=100){
+  const reason=validate(j,searchLimit===Infinity?262144:256);
+  if(reason)fail('INVALID_REQUEST');
+  const p=j.payload||{};
+  if(['save','correct'].includes(j.operation))return commitWrites([j])[0];
+  const l=ledger();
+  if(j.operation==='health'){
+    return {healthy:true,documents:Object.keys(l.documents).length,generation:l.generation};
+  }
+  if(j.operation==='index')return {documents:index(l).rows.length,generation:l.generation};
+  if(j.operation==='read'){
+    const resolved=resolveKey(l,p.key);
+    const d=l.documents[resolved];
+    if(!d)fail('NOT_FOUND');
+    return {revision:d.revision,...version(d.revision),
+      ...(resolved!==p.key?{requestedKey:p.key,resolvedKey:resolved,moved:true}:{})};
+  }
+  if(j.operation==='history'){
+    const out=[];
+    const key=resolveKey(l,p.key);
+    let rev=l.documents[key]?.revision||l.deleted?.[key]?.revision;
+    while(rev&&out.length<100){
+      const v=version(rev);
+      out.push({revision:rev,parent:v.parent,created:v.created,source:v.source,diff:v.diff});
+      rev=v.parent;
+    }
+    return out;
+  }
+  const sourceLoc=path.join(locations().dir,'sources');
+  const sourceHead=read(path.join(sourceLoc,'current.json'),null);
+  const sourceManifest=sourceHead?read(path.join(sourceLoc,sourceHead.commit+'.json'),null):null;
+  if(sourceHead&&(!sourceManifest?.complete||hash(sourceManifest)!==sourceHead.manifestHash)){
+    fail('SOURCE_MANIFEST_CHANGED');
+  }
+  // A hit already evaluated the exclusion rules for this verified manifest hash.
+  const q=(p.query||'').toLocaleLowerCase();
+  const cacheKey=hash([l.generation,sourceHead?.manifestHash||null,j.operation,q,p.history===true,String(searchLimit)]);
+  if(cache.has(cacheKey))return cache.get(cacheKey);
+  const excluded=new Set((sourceManifest?.rows||[]).filter(r=>
+    (r.classificationTag==='evidence'&&r.role==='history'&&r.normalSearch===false)||
+    r.retrievalState==='history_only'
+  ).map(r=>r.key));
+  const result=index(l).rows.filter(r=>
+    r.key!=='private-store/index/visibility.json'&&!l.aliases?.[r.key]&&
+    (l.movePolicies?.[r.key]?.normalSearch!==false||
+      (j.operation==='search'&&p.history===true&&l.movePolicies?.[r.key]?.role==='history'))&&
+    (!excluded.has(r.key)||(j.operation==='search'&&p.history===true))&&
+    r.key!==require('./memory-migration').syntheticKey&&
+    r.key!==require('./memory-migration').createSyntheticKey&&
+    r.key!==require('./memory-migration').mergeSyntheticKey&&
+    (j.operation!=='rules'||r.kind==='rule')&&(j.operation!=='current'||r.kind==='current')&&
+    (!q||r.text.includes(q)||r.key.toLocaleLowerCase().includes(q))
+  ).slice(0,searchLimit).map(({key,revision,kind})=>({key,revision,kind,referenceOnly:true}));
+  if(cache.size>=100)cache.clear();
+  cache.set(cacheKey,result);
+  return result;
+}
 function snapshot(){const l=ledger(),versions={};for(const d of [...Object.values(l.documents),...Object.values(l.deleted||{})]){let r=d.revision;while(r&&!versions[r]){versions[r]=version(r);r=versions[r].parent;}}return {format:1,ledger:l,versions};}
 function verifySnapshot(s){if(s?.format!==1||!s.ledger?.documents||!s.versions)fail('INVALID_SNAPSHOT');for(const [r,v] of Object.entries(s.versions)){if(hash(v)!==r)fail('CORRUPT_VERSION');if(v.parent&&!s.versions[v.parent])fail('MISSING_PARENT');}for(const d of [...Object.values(s.ledger.documents),...Object.values(s.ledger.deleted||{})])if(!s.versions[d.revision])fail('MISSING_VERSION');for(const key of Object.keys(s.ledger.aliases||{}))resolveKey(s.ledger,key);return true;}
 function resolveKey(l,key){const alias=l.aliases?.[key];if(!alias)return key;if(alias===key||l.aliases?.[alias]||!l.documents[alias])fail('ALIAS_INVALID');return alias;}

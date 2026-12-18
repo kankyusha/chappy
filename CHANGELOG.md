@@ -14,6 +14,22 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 18, 2026
 
+### Removing repeated work in search and saving
+
+The December 18 snapshot updates five source files within the original publication boundaries. We compared the sanitized code with the verified implementation on 12 synthetic selector cases and nine storage checks. The results matched after accounting for the example names. An initial excerpt test lacked the Node cryptography module in its test harness. Supplying that dependency fixed the test without changing the source.
+
+The [gateway](windows/code/v1/gateway-adapter.js) and the [relay](relay/worker.js) both match phrases. The gateway can check a catalog and inspect passages on the PC. The relay can read only the cue table for this fallback. We kept both selectors. Removing the unused catalog branch from the relay and skipping comparisons against empty context cut alias checks from 412 to 206 in a synthetic example. Both versions returned the same responses and made the same calls in 83 simulated cases, including 31 errors.
+
+The PC now splits each document once when building the index. Across four fixed queries over 13 records, line splits fell from 26 to 13 and normalization calls from 12,218 to 9,812. The private passage selector also reuses speaker information, query terms and the highest support score for each part of a question. The [gateway excerpt](windows/code/v1/gateway-adapter.js) shows where it calls that selector and how it handles missing evidence. It also includes the earlier fix that gives a first response the same JSON representation as a stored receipt.
+
+The [ledger](windows/code/v1/memory-adapter.js) skips an unused directory lookup on reads. It checks the current manifest before returning a cached search. The [writer](windows/code/v1/memory-local-first.cjs) checks UTF-8 once per input field and computes the request digest for a commit when it needs to check for replay. We also removed an unused import binding from [source selection](windows/code/v1/memory-source-integration.js). Across the two versions, 91 storage checks and 106 planning and commit checks produced matching results. The latter simulated external operations, including approval and recovery.
+
+**What stayed the same.** All 52 retrieval comparisons preserved the response, including ordering, evidence ranges and corrections. In 12 pairs of constructed scenarios, ten supported prompts returned a candidate. One unsupported prompt also returned a candidate in both versions. The changes preserved that limitation. The [isolated timings](ARCHITECTURE.md#what-was-timed) show a faster first lookup and a small increase in the median for a warm lookup. We left an additional gateway optimization out of the deployment because it showed no consistent gain over the smaller change.
+
+**Deployment.** The PC stopped the first transfer before writing because the review rule had changed. Refreshing the current rules allowed the transfer to proceed. An early check for the approval page preceded job registration. Checking the original request again yielded the confirmation page. After the owner signed, an independent readback verified all four Windows files. A live lookup returned three references with evidence. We checked the first passage against its source revision. A separate relay fallback returned one reference. Reversing the update in an isolated recovery image restored all 554 files. The live PC kept the verified update.
+
+**Review practice.** Each new change now includes a check for duplicated work, unclear branches, obsolete code and avoidable dependencies within the existing review.
+
 ### Two missing passages reached first place
 
 Two failed replies prompted a focused check. When we sent the original questions directly to the running retrieval service, neither of the relevant records appeared in the first three references. The earlier chat activity summaries did not show which queries the model sent or which passages it read.

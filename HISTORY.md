@@ -117,7 +117,7 @@ An assistant could save a lesson, verify the saved text and still repeat the mis
 
 The earlier entries describe decisions and observations made while the system was private. A reader can now follow the December 11–12 work on recall in the [Windows selector](windows/code/v1/gateway-adapter.js) and the [relay fallback](relay/worker.js). The [ledger](windows/code/v1/memory-adapter.js) also shows why a save can fail after another writer advances the revision.
 
-The snapshot represents the implementation checked on December 16. It does not reconstruct the code that ran on every earlier date. The original measurements, failures and reversals keep their original dates.
+The first snapshot reflected the system checked on December 16. The links follow the current source files. Earlier measurements, failures and reversals keep their original dates.
 
 ## December 18 · Finding the right passage years later
 
@@ -142,6 +142,12 @@ The installed fix gave the initial reply the same JSON representation as the sav
 In the follow-up trial, two of four first replies recalled the requested fact. A reply that attributed the question to a different conversation triggered the planned stop. [Results and evidence limits](CHANGELOG.md#a-wrong-episode-in-the-fresh-chat-trial)
 
 A focused replay located two missing passages before the final selection step. One query included a request for brevity. The other referred to a digression that the speaker had explicitly corrected. After a narrow ranking change, both passages came first in direct checks of the running service. The original chats exposed too little detail to reconstruct what the model had seen. [Scope and measurements](CHANGELOG.md#two-missing-passages-reached-first-place)
+
+## December 18 · Why two selectors stayed
+
+A reader comparing the relay with the Windows gateway could reasonably ask why the same phrases appear in both. Tracing an actual read explained the overlap. The PC can look inside documents and return the lines behind a reference. The relay has a narrower fallback that can point to a source when the PC returns no selection status. It never received the catalog its code was prepared to search.
+
+That distinction guided the cleanup. We kept the fallback, removed the unused catalog branch and reduced repeated work on the PC. The [before and after checks](CHANGELOG.md#removing-repeated-work-in-search-and-saving) also show why reusing an index leaves little room for a speed gain on a second lookup.
 
 ## Evidence and coverage
 

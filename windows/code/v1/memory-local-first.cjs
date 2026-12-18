@@ -46,7 +46,6 @@ function validate(j){
   if(Object.hasOwn(fields,'synthetic')?(fields.synthetic!==true||fields.slug!=='android-create-synthetic'):fields.slug==='android-create-synthetic')return 'Reserved synthetic target';
   if(!text(fields.title,262144)||!e||!text(e.kind,262144)||!validBody(e.text,1048576)||!text(e.sourceReference,262144)||!text(e.observedAt,262144)||!utc(fields.expiresAt))return 'Invalid note';
   if(sensitive(fields))return 'Sensitive Memory content';
-  if([fields.title,fields.entry.text,fields.entry.sourceReference].some(v=>Buffer.from(v).toString('utf8')!==v))return 'Invalid UTF-8 text';
   if(commit&&(!uuid(x.planJobId)||!hex(x.expectedHead,40)||!hex(x.contentHash,64)||!hex(x.previewDigest,64)))return 'PC-first preview bindings';
   return null;
  }
@@ -271,7 +270,7 @@ function checkApplied(j,stored,plan,s){
 function create(io){
  io||=require('./memory-local-first-io.cjs').create();const now=io.now||Date.now;
  async function execute(j){
-  if(validate(j)||!uuid(j.id))fail('MEMORY_LOCAL_FIELDS');const commit=j.operation.endsWith('.commit'),digest=sha(projection(j));
+  if(validate(j)||!uuid(j.id))fail('MEMORY_LOCAL_FIELDS');const commit=j.operation.endsWith('.commit'),digest=commit?sha(projection(j)):null;
   if(commit){let previous=io.receipt(j.id);if(previous){if(previous.requestDigest!==digest)fail('MEMORY_LOCAL_ID_CONFLICT');if(previous.state!=='completed'){io.recoverCommitted(j.id,j);previous=io.receipt(j.id);}if(previous.state!=='completed')fail('MEMORY_LOCAL_OUTCOME_UNKNOWN');io.verifyCompleted(j,previous);return {...previous.result,reused:true};}}
   const release=io.lock();try{
    if(io.unresolved())fail('MEMORY_LOCAL_OUTCOME_UNKNOWN');

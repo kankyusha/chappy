@@ -68,7 +68,8 @@ function fileName(e){return Object.hasOwn(fileOperations,e.operation)?fileOperat
      if(!result?.healthy || (!fileReadNames.has(name) && (result.receiptId!==id||!result.pcSaved||!result.readbackMatched)))p.fail('INVALID_RECEIPT');
      const response={state:'completed',jobId:id,result:rangeResult(result,envelope.payload.lines||{}),fileName:name};
      if (envelope.payload.association && result.path === job.payload.path)
-      response.result.association = recallModule().fromPC(envelope.payload.association);
+      // Match the stored JSON projection before the first delivery. Optional evidence fields can be undefined.
+      response.result.association = JSON.parse(JSON.stringify(recallModule().fromPC(envelope.payload.association)));
      if(pair){
       if(!stamp || head()!==stamp || result.path!==job.payload.path || result.operation!=='document.read')
        p.fail('SOURCE_VIEW_STALE');
@@ -111,17 +112,19 @@ let recallInstance;
 function recallModule(){ return recallInstance ??= (() => { const module = {exports:{}};
 'use strict';
 
-const {select} = (() => { const module = {exports:{}};
+const {select,cues} = (() => { const module = {exports:{}};
 'use strict';
 // Read-only candidate selector. Caller must supply the actual utterance and context.
 // Does not change PC Memory, execute a retrieved instruction, or certify a candidate as fact.
 const path=require('node:path').posix;
-const MAX_CUES=1000, MAX_CATALOG=4000, MAX_MESSAGE=2048, MAX_CONTEXT=1024;
+let lastCues,lastCatalog;
+const MAX_MESSAGE=2048, MAX_CONTEXT=1024;
 const weak=new Set(['ai','pc','work','記憶','記事','サイト','ゲーム','話','昔','動画','人','猫','犬','旅','メモリ','モデル']);
-const norm=s=>String(s||'').normalize('NFKC').toLocaleLowerCase('ja-JP').replace(/\s+/g,' ').trim();
+const norm=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/\s+/g,' ').trim();
 function match(h,s){
  const needle=norm(s),hay=norm(h);
  if(!needle||!hay||(needle.length===1&&/^[a-z0-9]$/.test(needle)))return false;
+ if(/^[a-z][0-9]$/.test(needle))return new RegExp('(^|[^a-z0-9_%./-])'+needle+'(?![a-z0-9_/-]|[.][a-z0-9])').test(hay);
  if(/^[a-z0-9 ]+$/.test(needle)){
   const n=needle.replace(/[.*+?^$()|[\]{}\\]/g,'\\$&');
   return new RegExp('(^|[^a-z0-9])'+n+'(?=$|[^a-z0-9])','u').test(hay);
@@ -135,9 +138,10 @@ function target(link){
  return !fragment||fragment.startsWith('/')||/^[a-z][a-z0-9+.-]*:/i.test(fragment)||p==='..'||p.startsWith('../')||!p.endsWith('.md')?null:p;
 }
 function cues(md){
+ if(lastCues&&lastCues.md===md)return lastCues.out;
  const out=[];
  for(const line of String(md||'').split(/\r?\n/)){
-  if(!line.startsWith('|')||out.length>=MAX_CUES)continue;
+  if(!line.startsWith('|'))continue;
   const cells=line.split('|').slice(1,-1).map(x=>x.trim());
   if(cells.length<3||cells[0].includes('連想ワード')||/^[-: ]+$/.test(cells[0]))continue;
   const aliases=[...new Set(cells[0].split(/[/／、,，]/).map(s=>s.trim()).filter(s=>{const x=norm(s);return x.length>=2||/^[一-龯ぁ-んァ-ン]$/.test(x)}))].slice(0,35);
@@ -147,14 +151,16 @@ function cues(md){
    if(p)out.push({path:p,aliases,history:/履歴|旧案|旧版/.test(m[1])});
   }
  }
- return out;
+ lastCues={md,out};return out;
 }
 function catalog(tsv){
- return String(tsv||'').split(/\r?\n/).slice(0,MAX_CATALOG).map(line=>{
+ if(lastCatalog&&lastCatalog.tsv===tsv)return lastCatalog.out;
+ const out=String(tsv||'').split(/\r?\n/).map(line=>{
   const p=line.split('\t')[0];
   if(!p||!p.endsWith('.md')||p.startsWith('/')||p.includes('..')||!/^[-\w/.\u0080-\uffff]+$/.test(p))return null;
   return {path:p,terms:path.basename(p,'.md').replace(/[-_]/g,' ').split(/\s+/).filter(x=>x.length>=3&&!/^\d{2,4}$/.test(x)&&!weak.has(norm(x)))};
  }).filter(Boolean);
+ lastCatalog={tsv,out};return out;
 }
 function select({utterance,context='',cuesMarkdown='',catalogTsv='',limit=3,visible=()=>true}={}){
  if(typeof utterance!=='string'||!utterance.trim()||utterance.length>MAX_MESSAGE)throw Error('ASSOCIATION_UTTERANCE_INVALID');
@@ -175,19 +181,20 @@ function select({utterance,context='',cuesMarkdown='',catalogTsv='',limit=3,visi
  for(const x of cues(cuesMarkdown)){
   const a=x.aliases.filter(w=>match(m,w)),b=x.aliases.filter(w=>match(c,w));
   if(!a.length&&!b.length)continue;
+  if(!b.length&&a.every(w=>weak.has(norm(w)))&&!followUp&&!/(だっけ|の話|以前|当時|取り違|覚え|言って)/.test(m))continue;
   if(!a.length&&(!followUp||!b.some(w=>!weak.has(norm(w)))))continue;
   a.sort((u,v)=>v.length-u.length);
   const best=a[0];
-  const s=(best?(weak.has(norm(best))?2:5+Math.min(2,norm(best).length/5))+Math.min(2,Math.max(0,a.length-1)):2+Math.min(2,b.length*0.5))+(b.length?0.75:0)-(x.history?3:0);
+  const s=(best?(weak.has(norm(best))?2:5+Math.min(2,norm(best).length/5))+Math.min(2,Math.max(0,a.length-1)):2+Math.min(2,b.length*0.5))+(b.length?0.75:0);
   add(x.path,s,'連想語: '+(best||b[0]),'association-cues');
  }
  for(const x of catalog(catalogTsv)){
-  const hits=x.terms.filter(t=>match(m,t));
+  const hits=x.terms.filter(t=>m.includes(norm(t))&&match(m,t));
   if(!hits.length && followUp && c){
-   const prior=x.terms.filter(t=>match(c,t));
+   const prior=x.terms.filter(t=>c.includes(norm(t))&&match(c,t));
    if(prior.length>=2)add(x.path,1+prior.length*0.5,'文脈: '+prior.join(' '),'catalog');
   }
-  if(hits.length>=2 || (hits.length===1 && x.terms.length===1))add(x.path,1.25+Math.min(2,hits.length*0.5)-(x.path.startsWith('backup/')?2:0),'ファイル名: '+hits[0],'catalog');
+  if(hits.length>=2 || (hits.length===1 && x.terms.length===1))add(x.path,1.25+Math.min(2,hits.length*0.5),'ファイル名: '+hits[0],'catalog');
  }
  const ranked=[...out.values()].sort((a,b)=>b.score-a.score||a.path.localeCompare(b.path,'ja'));
  return ranked.filter(x=>x.score>=ranked[0].score*0.6).slice(0,limit)
@@ -227,7 +234,18 @@ function retrieve(hint, manifest, readIndex) {
   const candidates = select({...hint, cuesMarkdown:docs[0].body, catalogTsv:docs[1].body, visible})
     .filter((item, index, ranked) => item.score >= ranked[0].score * 0.85)
     .map(item => ({...item, revision:byPath.get(item.path).appliedRevision,
-      role:byPath.get(item.path).role, referenceOnly:true, executionAuthorized:false}));
+      role:byPath.get(item.path).role, retrievalState:byPath.get(item.path).retrievalState||(byPath.get(item.path).role==='history'?'history_only':undefined), referenceOnly:true, executionAuthorized:false}));
+  if (/たっけ|たかった|何て言った|だっけ|だった|してた|話した|言ってた|決めた|覚えて|思い出|以前|当時|この前|取り違え|元ネタ|何行|どっち|題名|犬種|どんな|何だ|どこから|実際|届いて|何を|どこの|いつ|変更|訂正|どうな|その後|苦手|届い|起点|昇格|昔|先月|前回|どこ|どう|どの|なぜ|何[がとて人件秒番]|誰|どれ|どちら|[0-9]月[0-9]+日|[たっ]け|た[のと時よ話？?]|て[たい]|頼ん|言っ|聞い|求め|話で|の件|のあと|あの|最終|当初|発端|実利用|報告し|本人が|挙げ|伝え|考え|見送|決ま|答え|調べた|後の|紹介され|作った|直した|対処し|抗議し/.test((hint.utterance+" "+(hint.context||"")).normalize("NFKC"))) try {
+    const groups=[...new Map(cues(docs[0].body).map(x=>[JSON.stringify(x.aliases),x.aliases])).values()];
+    const hits=require("./memory-document.cjs").recallPC(hint,byPath,visible,groups,require("./memory-adapter").readVersion);
+    if(hits.length||hits.hold){
+      // Retain original index-only references for multi-part questions when space permits.
+      if(!hits.hold&&hits.length<3&&(hint.utterance.match(/[?？]/g)||[]).length>=2)
+        for(const v of candidates)if(hits.length<3&&v.role==='writing'&&!hits.some(x=>x.path===v.path))hits.push(v);
+      candidates.splice(0,candidates.length,...hits);
+      if(hits.missing?.length)return {status:'selected',candidates,unresolved:hits.missing,indexes:docs.map(({path,revision})=>({path,revision}))};
+    }
+  }catch{} // Preserve ordinary association if hints cannot be built.
   return {status:'selected', candidates, indexes:docs.map(({path,revision}) => ({path,revision}))};
 }
 

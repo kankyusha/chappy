@@ -2,7 +2,7 @@
 'use strict';
 // Uses the existing Memory ledger/version writer. Raw repository objects are data,
 // never materialized as executable paths. Latest bytes must be fetched on the PC.
-const {fs,path,root,read,save,hash,fail,directory,immutable}=require('./adapter-utils');
+const {path,root,read,save,hash,fail,directory,immutable}=require('./adapter-utils');
 const memory=require('./memory-adapter'),migration=require('./memory-migration'),crypto=require('crypto');
 const gitHash=b=>crypto.createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');
 function documents(){const snap=memory.snapshot();return Object.entries(snap.ledger.documents).filter(([key])=>!snap.ledger.aliases?.[key]).map(([key,d])=>({key,revision:d.revision,...snap.versions[d.revision]}));}
