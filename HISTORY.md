@@ -127,6 +127,8 @@ One ordinary conversation also showed why the first reply needs a separate check
 
 A follow-up recovered 52 of the 67 missing passages in the development set. Half of those gains depended on reading the third choice. On a separate set of fresh phrasings, only 13 of 24 questions had the required evidence. The revised search also took longer on the local comparison. These results shifted the next decision toward what the assistant actually reads and uses in its first reply. The [follow-up measurements](CHANGELOG.md#december-18-2026) remain isolated results.
 
+The next experiment asked how often a reader could stop after the first reference. On the same 170 questions, 138 first choices contained the complete passage, up from 97. On the last set of new phrasings the gain was 11 to 16 out of 24. A different test explained the decision to hold the release. Three of six invented events still attracted memories that shared one detail with the question. A stricter rule also hid genuine evidence, so it was dropped. The [comparison and rejected changes](CHANGELOG.md#december-18-2026) describe the tradeoff. The candidate has yet to be tested in ordinary first replies.
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.

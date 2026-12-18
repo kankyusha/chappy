@@ -14,6 +14,27 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 18, 2026
 
+### Ranking passages by the fact requested · isolated comparison
+
+A relevant source could rank highly while a passage about the reason, outcome or correction came third. This round kept the same evidence requirements and the same limit of three references. A hit requires the whole marked passage in one range. These are retrieval results. No conversational model was scored against the candidate.
+
+| On the same 170 development questions | Previous | Revised |
+| --- | ---: | ---: |
+| Source found | 158 | 168 |
+| Required lines first | 97 | 138 |
+| Required lines within two choices | 125 | 154 |
+| Required lines within three choices | 155 | 168 |
+| Correction evidence first, out of 42 | 22 | 36 |
+| Correction evidence within three choices | 41 | 41 |
+
+- **Selecting a passage.** A first attempt based on word overlap put 103 passages first but returned only 154 complete passages. Further trials reached 159, 166 and then 168. Some moved earlier first choices down or displaced supporting lines. Stronger duplicate suppression cost two newly recovered passages and was rejected. The retained version weighs the requested fact, speaker, headings, nearby replies, quantities and dates. It can look for a missing fact in the existing visible index. It preserves correction review and historical limits.
+- **What changed for a reader.** All previous complete passages and first choices survived. Two second choices moved to third. Of the 26 earlier recoveries that needed the third choice, 18 moved to first. Ten competing or reworded sources and three wrong passages were recovered. The two remaining sources require direct reading, including the missing correction. Search access stayed unchanged. The existing 26 fixed cases passed. The original 24 unrelated questions still produced no offers.
+- **Incomplete questions.** Two vague prompts previously returned material about unrelated actions. Requiring an identifiable topic when there is no useful context removed both offers in the original six. On the previous wording sets the number of first choices rose from 8 to 11 out of 24 in each. Complete passages stayed at 13 in each.
+- **What the next two trials exposed.** The first new set lost one of 14 passages when a trailing time clause competed for space with another question. Keeping the earlier primary choice for each part restored that passage. On another set, complete passages stayed at 7 of 24 and first choices rose from 4 to 7. One vague and three unrelated prompts still drew offers. A broad subject check lost genuine matches. Narrower checks for counts, incomplete subjects and ambiguous purchase references cleared those four offers while keeping the earlier successes. Both sets became development examples.
+- **Final independent wording.** A separate writer received questions without answers or results after the last revision was fixed. On 24 rephrasings drawn from different sources than the earlier wording sets, discovery rose from 18 to 19, complete passages from 17 to 18 and first choices from 11 to 16. All four correction passages remained available. Neither version offered a reference on six vague prompts. **Both offered unrelated material on three of six invented events.** A single shared detail can still be mistaken for evidence of the whole event. Requiring two available terms together would have cleared all three but discarded three fixed successes and two earlier wording successes in a separate reading of the outputs. That rule was rejected. The final candidate stayed fixed.
+- **Cost and verification.** An alternating comparison measured 406 warm searches per version without transport. Median time rose from 15.79 to 18.12 ms and the 95th percentile from 47.79 to 54.62 ms. The earlier 20.93 ms came from a separate run. In-memory indexing of a synthetic 24-line note rose from 0.559 to 0.587 ms on insert and from 0.612 to 0.643 ms on replacement. These timings exclude durable storage and synchronization. A timing check was corrected to compare equivalent serialized results. Both isolated upgrade and reversal routes reproduced all expected bytes.
+- **Decision.** Keep the candidate isolated. The new unrelated prompts still expose a failure. The six prepared first-reply checks require a verified connection to the candidate. No such test connection was available. The running system and recovery chain stayed unchanged.
+
 ### Checking what a reader would actually see · isolated follow-up
 
 The earlier comparison left 67 questions without a complete passage. The follow-up used the same frozen evidence, including the 18 missing correction cases. It kept the source files, search permissions, save triggers and production installation unchanged.
