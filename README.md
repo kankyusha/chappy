@@ -101,15 +101,26 @@ This snapshot contains selected code from the system in use on December 16, 2026
 
 The owner also runs Kankyusha, where an October account describes the experiment while GitHub still held the working memory. [Kankyusha in English](https://kankyusha.freedom-life-td4.workers.dev/en/) · [Kankyusha in Japanese](https://kankyusha.freedom-life-td4.workers.dev/ja/) · [The owner's account of the first experiments](https://kankyusha.freedom-life-td4.workers.dev/en/articles/chatgpt%E3%81%8C%E4%BC%9A%E8%A9%B1%E3%82%92%E5%BF%98%E3%82%8C%E3%82%8B%E3%81%AE%E3%81%A7-ai%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E5%A4%96%E9%83%A8%E8%A8%98%E6%86%B6%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F)
 
-## Questions where outside perspectives would help
+## Research questions and feedback welcome
 
-I would especially welcome ideas, criticism, or comparable research on three practical problems:
+Chappy started with a simple assumption: if an AI could save a conversation, it would know when and how to use that memory later. Everyday use exposed a longer problem:
 
-1. **Getting an assistant to retrieve memory when it matters.** A useful record can exist and be searchable, yet the model may never call the memory tool. What lightweight approaches improve retrieval decisions across models without relying on a particular provider?
-2. **Using corrections without confusing related episodes.** A search may find the right conversation but an assistant can still favor an older statement or mix it with a different discussion. How should evidence selection preserve the owner's later correction and the original context?
-3. **Keeping long-term recall accurate as records accumulate.** How can a small, local, non-LLM retrieval system maintain useful ranking over months or years without forcing every new chat to ingest large amounts of history?
+**Save → Recall → Judge → Act → Verify.**
 
-These are invitations to compare approaches, not claims that the problems are unsolved everywhere. Relevant papers, reproducible examples, critiques of the existing design, and alternative algorithms are all welcome. The [architecture](ARCHITECTURE.md), [experiments and failures](CHANGELOG.md), and [experience reports](experience/README.md) provide starting points.
+A memory is only useful when the assistant preserves it, finds the relevant original evidence, interprets it correctly, carries out the intended action, and checks what actually happened. **The goal across all five stages is better speed without sacrificing accuracy, completeness, or reliability.**
+
+I would especially value feedback on these connected research questions:
+
+1. **Save: capturing a faithful record.** How can conversational systems reliably complete a requested save, preserve important original wording and corrections, and distinguish what was actually captured from a summary or a claimed success?
+2. **Recall: deciding to look and finding the right source.** Even when a record exists, a model may not call its memory tool. How can retrieval be triggered more consistently across models, while keeping long-term ranking effective as records grow?
+3. **Judge: selecting and applying evidence.** How should a system keep later owner corrections, historical context, and similar but separate conversations from being confused? How can it retain the conversational intent as well as isolated facts?
+4. **Act: turning remembered instructions into behavior.** An assistant may read the correct rule or recall a previous failure and still repeat it, skip a tool call, or describe work without doing it. How can external experience records improve actual follow-through?
+5. **Verify: proving the outcome.** How can we distinguish retrieval success, source use, action execution, and independently confirmed results? What evidence can show which source and revision the model really used, rather than merely what the retrieval system returned?
+6. **Performance across the whole chain.** How can a small, owner-controlled system reduce search, conversation restoration, saving, and verification time **without dropping evidence or lowering answer quality**? When is selective retrieval better than loading a large history into every new chat?
+
+Chappy explores these questions with local files, indexes, explicit tool calls, and external experience records rather than another LLM running inside the memory system. Some individual fixes have passed limited real-use tests; this is not a claim that the entire chain is solved or that any one design is best.
+
+**Researchers and developers:** Critical reviews, related papers, reproducible failure cases, comparable experiments, and simpler alternative approaches are welcome. Start with the [architecture](ARCHITECTURE.md), [development history](HISTORY.md), [experiments and changes](CHANGELOG.md), or [experience reports](experience/README.md), then share feedback via [GitHub Issues](https://github.com/kankyusha/chappy/issues).
 
 ## Feedback
 
