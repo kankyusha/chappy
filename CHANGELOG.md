@@ -24,6 +24,14 @@ On the same four known prompts, the number with the required passage in the top 
 
 After the owner signed the one-component update, an independent read verified the installed version. Each of the two original questions returned its primary passage first, and a direct read matched the expected revision and lines. A supplementary summary stayed outside the returned ranges. The two requests took 10.113 and 1.858 seconds in order after restart. This small sample does not establish typical latency. The earlier first-reply trial remains stopped. We have no new model answers to score.
 
+### Two previously failed Instant answers passed after the retrieval repair
+
+After the one-component retrieval update was installed, two new ordinary GPT-6 Instant conversations repeated only the two previously failed questions, using the original wording and no answer hints. Both first replies were scored correct against the existing key: the November 30 saving-mode question identified **High** and the owner's correction; the historical-food question identified the earlier discussion instead of the unrelated spices episode. The result changed from **0/2 before the repair to 2/2 after it** on these known questions.
+
+The activity view showed retrieval of the November 23 conversation for the food question, although the reply omitted the question's Japan qualifier. Exact source lines and revisions read by the model were not visible, so the evidence does not establish the model's internal source use. The two untouched questions from the original six-question protocol remained untested. This is a successful focused first-answer retest, not a new unseen benchmark or proof of long-term stability.
+
+The private development report `INSTANT-RETEST.md` was saved and independently read back. The installed retrieval version remains unchanged; no further deployment, security change or new test was required.
+
 ### A wrong episode in the fresh-chat trial
 
 We opened a new ordinary chat for each question, kept the existing memory connection and scored the first reply against a fixed key. Two of four replies gave the requested fact. One reply abstained despite a recorded correction. Another confidently assigned the user's question to a different conversation on a similar topic. Both conversations existed. The later one did not establish the earlier intent.
