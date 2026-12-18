@@ -14,6 +14,10 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 18, 2026
 
+### Windows build for the limited recall trial
+
+The Windows build passed syntax checks for all three components. The first screen inspection exceeded the supported depth. A navigation result then timed out and two checks using item numbers stopped before execution. After independently confirming the folder, file name and type, we ran the build once. We retrieved the compiled program in three parts, matched the embedded components byte for byte and verified the update and recovery previews with a local test. The initial checks covered two installed files directly. The protected installer checks all three before making changes. This milestone ended at the owner signature step. Installation, restart and answers in fresh chats were still untested.
+
 ### Combining ranked recall and evidence selection · isolated evaluation
 
 The integrated candidate is recommended for a limited deployment trial. The running service has not changed. We compared the current automatic association route, the retained ranker and the ranker with a small selection step. The selection step keeps references for separate parts of a question and checks action direction, timing and nearby corrections. It can mark a missing part while preserving another. The earlier percentage cutoff and the two rejected event filters remain out of the candidate. An interim version pointed to corrections on a nearby topic. We narrowed that rule before the independent evaluation.

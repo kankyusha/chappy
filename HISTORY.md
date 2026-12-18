@@ -133,6 +133,8 @@ A follow-up paired each genuine question with an invented event on the same topi
 
 The next comparison used the running system as the adoption baseline. Combining ranked search with a short evidence-selection step preserved the ranker's coverage and brought the number of fully supported questions from five to eight in a ten-question comparison. A separate scorer still found suggestions on every new unsupported prompt and a mistaken assignment of who performed an action. The result supports a limited trial with source verification. Both offline variants could be rolled back exactly. The deployed system remained unchanged. [Comparison and limitations](CHANGELOG.md#combining-ranked-recall-and-evidence-selection--isolated-evaluation)
 
+The integrated version subsequently passed a Windows build. Independent inspection confirmed the three embedded files and both directions of the update preview. [Windows build details](CHANGELOG.md#windows-build-for-the-limited-recall-trial)
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.
