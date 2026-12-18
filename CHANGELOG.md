@@ -14,6 +14,16 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 18, 2026
 
+### Two missing passages reached first place
+
+Two failed replies prompted a focused check. When we sent the original questions directly to the running retrieval service, neither of the relevant records appeared in the first three references. The earlier chat activity summaries did not show which queries the model sent or which passages it read.
+
+A replay on 13 records showed both omissions before the final evidence selector ran. The ranker treated a request for a short reply as a second question in one case. In the other, it gave too little weight to a speaker rejecting a digression and immediately naming the intended subject. The revised ranker recognizes a narrow formatting suffix on dated questions. It also gives priority to corroborated corrections, preserving a protected leading correction when necessary.
+
+On the same four known prompts, the number with the required passage in the top three rose from two to four. First place rose from one to three. The two earlier successes returned identical references. In six related checks, passage coverage rose from four to five. An early draft favored unrelated records in constructed examples. The revised version preserved the correct first choice in seven checks involving competing subjects, dates, attribution and negation. These examples were available during development.
+
+After the owner signed the one-component update, an independent read verified the installed version. Each of the two original questions returned its primary passage first, and a direct read matched the expected revision and lines. A supplementary summary stayed outside the returned ranges. The two requests took 10.113 and 1.858 seconds in order after restart. This small sample does not establish typical latency. The earlier first-reply trial remains stopped. We have no new model answers to score.
+
 ### A wrong episode in the fresh-chat trial
 
 We opened a new ordinary chat for each question, kept the existing memory connection and scored the first reply against a fixed key. Two of four replies gave the requested fact. One reply abstained despite a recorded correction. Another confidently assigned the user's question to a different conversation on a similar topic. Both conversations existed. The later one did not establish the earlier intent.

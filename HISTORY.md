@@ -141,6 +141,8 @@ The installed fix gave the initial reply the same JSON representation as the sav
 
 In the follow-up trial, two of four first replies recalled the requested fact. A reply that attributed the question to a different conversation triggered the planned stop. [Results and evidence limits](CHANGELOG.md#a-wrong-episode-in-the-fresh-chat-trial)
 
+A focused replay located two missing passages before the final selection step. One query included a request for brevity. The other referred to a digression that the speaker had explicitly corrected. After a narrow ranking change, both passages came first in direct checks of the running service. The original chats exposed too little detail to reconstruct what the model had seen. [Scope and measurements](CHANGELOG.md#two-missing-passages-reached-first-place)
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.
