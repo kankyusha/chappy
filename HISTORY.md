@@ -135,6 +135,8 @@ The next comparison used the running system as the adoption baseline. Combining 
 
 The integrated version subsequently passed a Windows build. Independent inspection confirmed the three embedded files and both directions of the update preview. [Windows build details](CHANGELOG.md#windows-build-for-the-limited-recall-trial)
 
+After installation, a correction led to the expected source line. Live requests that returned references also exposed a delay of about a minute. A test at the point where responses are prepared for signing reproduced the failure that the offline ranking scores missed. [Installation and response checks](CHANGELOG.md#a-slow-first-response-after-the-recall-update)
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.

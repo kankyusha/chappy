@@ -14,13 +14,21 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 18, 2026
 
+### A slow first response after the recall update
+
+The three installed components matched the approved package. The service restarted, all four health checks passed and the recovery package reproduced the installed files. A known correction was the top reference and the indicated line matched the source. In a two-part question, the broader live collection also suggested an unrelated plan as evidence for a date. We counted that part as unsupported.
+
+The first three reads with candidate references took 60.9–61.3 seconds each at the caller. All three had a corresponding response timeout. A control with no candidate took 1.6 seconds. These observations include communication and tool time. We paused the fresh-chat trial. They do not measure answer quality or isolate search time.
+
+An offline reproduction exposed missing values in optional fields. The first response failed validation before signing, while the stored JSON omitted those fields and could be returned later. We had tested the stored representation without testing the first response. A small change to the output format brought first-attempt signing from two of six cases to six of six. All six stored responses remained byte-identical. This isolated result still needs a timed check on the installed correction. A separate service restart occurred while preparing the build. The connection recovered and the cause of that restart remains unknown.
+
 ### Windows build for the limited recall trial
 
 The Windows build passed syntax checks for all three components. The first screen inspection exceeded the supported depth. A navigation result then timed out and two checks using item numbers stopped before execution. After independently confirming the folder, file name and type, we ran the build once. We retrieved the compiled program in three parts, matched the embedded components byte for byte and verified the update and recovery previews with a local test. The initial checks covered two installed files directly. The protected installer checks all three before making changes. This milestone ended at the owner signature step. Installation, restart and answers in fresh chats were still untested.
 
 ### Combining ranked recall and evidence selection · isolated evaluation
 
-The integrated candidate is recommended for a limited deployment trial. The running service has not changed. We compared the current automatic association route, the retained ranker and the ranker with a small selection step. The selection step keeps references for separate parts of a question and checks action direction, timing and nearby corrections. It can mark a missing part while preserving another. The earlier percentage cutoff and the two rejected event filters remain out of the candidate. An interim version pointed to corrections on a nearby topic. We narrowed that rule before the independent evaluation.
+At the end of the isolated comparison we recommended the integrated candidate for a limited deployment trial. We compared the current automatic association route, the retained ranker and the ranker with a small selection step. The selection step keeps references for separate parts of a question and checks action direction, timing and nearby corrections. It can mark a missing part while preserving another. The earlier percentage cutoff and the two rejected event filters remain out of the candidate. An interim version pointed to corrections on a nearby topic. We narrowed that rule before the independent evaluation.
 
 | Known test | Production | Ranking | Integrated |
 |---|---:|---:|---:|
