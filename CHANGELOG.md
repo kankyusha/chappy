@@ -14,13 +14,30 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 18, 2026
 
+### A wrong episode in the fresh-chat trial
+
+We opened a new ordinary chat for each question, kept the existing memory connection and scored the first reply against a fixed key. Two of four replies gave the requested fact. One reply abstained despite a recorded correction. Another confidently assigned the user's question to a different conversation on a similar topic. Both conversations existed. The later one did not establish the earlier intent.
+
+The protocol required stopping on misattribution, so we left two controls unasked. An independent review agreed with the scores and the stop decision. The activity summaries did not expose exact source versions, line reads or tool counts. The reviewer checked the reference passages separately. This small trial failed its acceptance test. It did not establish whether the miss happened during retrieval, selection or answer generation.
+
+### Timed checks after the response repair
+
+We installed a one-file fix that gives the first response the same JSON representation as the stored receipt. The signing process, permissions and ranking logic stayed in place. An independent read matched the installed file to the reviewed bytes. Four health checks passed. The recovery package now includes the change and an isolated rollback restored every file to the preceding version.
+
+| Same known request | Before the fix | After the fix |
+| --- | --- | --- |
+| Two references | 60.904 s and 61.261 s | 8.203 s and 1.464 s |
+| No references | 1.599 s | 1.561 s and 1.491 s |
+
+The four new calls alternated between the two requests and ran one at a time. The first pre-fix call overlapped other checks. Neither of the repeated references changed position, revision or line range. No matching timeout appeared in the relay diagnostics. The times cover the tool round trip. A first response with references still took longer than the repeat. These few calls cannot establish everyday latency or model answer quality.
+
 ### A slow first response after the recall update
 
 The three installed components matched the approved package. The service restarted, all four health checks passed and the recovery package reproduced the installed files. A known correction was the top reference and the indicated line matched the source. In a two-part question, the broader live collection also suggested an unrelated plan as evidence for a date. We counted that part as unsupported.
 
 The first three reads with candidate references took 60.9–61.3 seconds each at the caller. All three had a corresponding response timeout. A control with no candidate took 1.6 seconds. These observations include communication and tool time. We paused the fresh-chat trial. They do not measure answer quality or isolate search time.
 
-An offline reproduction exposed missing values in optional fields. The first response failed validation before signing, while the stored JSON omitted those fields and could be returned later. We had tested the stored representation without testing the first response. A small change to the output format brought first-attempt signing from two of six cases to six of six. All six stored responses remained byte-identical. This isolated result still needs a timed check on the installed correction. A separate service restart occurred while preparing the build. The connection recovered and the cause of that restart remains unknown.
+An offline reproduction exposed missing values in optional fields. The first response failed validation before signing, while the stored JSON omitted those fields and could be returned later. We had tested the stored representation without testing the first response. A small change to the output format brought first-attempt signing from two of six cases to six of six. All six stored responses remained byte-identical. We then scheduled a timed check on the installed correction. A separate service restart occurred while preparing the build. The connection recovered and the cause of that restart remains unknown.
 
 ### Windows build for the limited recall trial
 

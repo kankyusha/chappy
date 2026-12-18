@@ -137,6 +137,10 @@ The integrated version subsequently passed a Windows build. Independent inspecti
 
 After installation, a correction led to the expected source line. Live requests that returned references also exposed a delay of about a minute. A test at the point where responses are prepared for signing reproduced the failure that the offline ranking scores missed. [Installation and response checks](CHANGELOG.md#a-slow-first-response-after-the-recall-update)
 
+The installed fix gave the initial reply the same JSON representation as the saved receipt. A repeated request with two references went from about a minute to 8.2 seconds on the first call and 1.5 seconds on the next. The order and source lines stayed the same. [Timed checks and limits](CHANGELOG.md#timed-checks-after-the-response-repair)
+
+In the follow-up trial, two of four first replies recalled the requested fact. A reply that attributed the question to a different conversation triggered the planned stop. [Results and evidence limits](CHANGELOG.md#a-wrong-episode-in-the-fresh-chat-trial)
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.
