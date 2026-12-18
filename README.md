@@ -101,6 +101,16 @@ This snapshot contains selected code from the system in use on December 16, 2026
 
 The owner also runs Kankyusha, where an October account describes the experiment while GitHub still held the working memory. [Kankyusha in English](https://kankyusha.freedom-life-td4.workers.dev/en/) · [Kankyusha in Japanese](https://kankyusha.freedom-life-td4.workers.dev/ja/) · [The owner's account of the first experiments](https://kankyusha.freedom-life-td4.workers.dev/en/articles/chatgpt%E3%81%8C%E4%BC%9A%E8%A9%B1%E3%82%92%E5%BF%98%E3%82%8C%E3%82%8B%E3%81%AE%E3%81%A7-ai%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E5%A4%96%E9%83%A8%E8%A8%98%E6%86%B6%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%A6%E3%81%BF%E3%81%9F)
 
+## Questions where outside perspectives would help
+
+I would especially welcome ideas, criticism, or comparable research on three practical problems:
+
+1. **Getting an assistant to retrieve memory when it matters.** A useful record can exist and be searchable, yet the model may never call the memory tool. What lightweight approaches improve retrieval decisions across models without relying on a particular provider?
+2. **Using corrections without confusing related episodes.** A search may find the right conversation but an assistant can still favor an older statement or mix it with a different discussion. How should evidence selection preserve the owner's later correction and the original context?
+3. **Keeping long-term recall accurate as records accumulate.** How can a small, local, non-LLM retrieval system maintain useful ranking over months or years without forcing every new chat to ingest large amounts of history?
+
+These are invitations to compare approaches, not claims that the problems are unsolved everywhere. Relevant papers, reproducible examples, critiques of the existing design, and alternative algorithms are all welcome. The [architecture](ARCHITECTURE.md), [experiments and failures](CHANGELOG.md), and [experience reports](experience/README.md) provide starting points.
+
 ## Feedback
 
 Developers, researchers and other readers are welcome to bring criticism, relevant research or a comparable observation to [GitHub Issues](https://github.com/kankyusha/chappy/issues). When discussing a measurement, identifying what was timed makes comparisons much easier. The owner decides whether to respond or adopt a suggestion.
