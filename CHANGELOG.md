@@ -14,6 +14,24 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 18, 2026
 
+### Combining ranked recall and evidence selection · isolated evaluation
+
+The integrated candidate is recommended for a limited deployment trial. The running service has not changed. We compared the current automatic association route, the retained ranker and the ranker with a small selection step. The selection step keeps references for separate parts of a question and checks action direction, timing and nearby corrections. It can mark a missing part while preserving another. The earlier percentage cutoff and the two rejected event filters remain out of the candidate. An interim version pointed to corrections on a nearby topic. We narrowed that rule before the independent evaluation.
+
+| Known test | Production | Ranking | Integrated |
+|---|---:|---:|---:|
+| Relevant evidence reachable in 170 questions | 4 | 168 | 168 |
+| First reference reaches the requested passage | 2 | 138 | 138 |
+| Correction evidence reachable in 42 questions | 1 | 41 | 41 |
+| Complete evidence in ten multi-requirement questions | 3 | 5 | 8 |
+| Suggestions for 16 invented events on familiar topics | 7 | 16 | 1 |
+
+The first three rows reuse frozen rankings, with a replay of the decisions that could affect range coverage. A live check of the paired read matched both index versions and both ordered suggestions for one known question. Production received credit whenever the full referenced document contained the answer. The candidates had to point to the required lines. The ten-question row uses the same smaller collection for all three methods. Manual research and model responses were outside the comparison.
+
+An independent scorer used a new synthetic collection with empty hand-written indexes. Both candidates covered all twelve positive requirements. Both offered references on all six unsupported questions, including counterevidence in three. The integrated version associated the wrong actor with one unsupported part of a mixed question. Production returned no suggestions in that setting. The improvement on familiar negative examples did not carry over to that probe.
+
+Across 73 matched prompts, complete evidence rose from 7 to 31 to 34 of 40 supported questions. Median local selection times were 9.4, 5.2 and 4.0 ms over 292 warm calls per method. The integrated version had a higher 95th percentile than production and a slower cold start. Following every reference separately would require 33, 145 and 97 reads. The selection step makes no extra network calls itself. Actual phone latency remains unmeasured. Both offline updates were reversed and compared byte for byte. Device packaging, a production switch and first-reply testing remain pending.
+
 ### When an invented event shares a real topic
 
 **Both isolated changes were rejected.** The previous ranking candidate remains available for comparison. Production, search access and the recovery chain stayed unchanged.

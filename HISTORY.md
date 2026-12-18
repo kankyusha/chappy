@@ -131,6 +131,8 @@ The next experiment asked how often a reader could stop after the first referenc
 
 A follow-up paired each genuine question with an invented event on the same topic. One check lost a real answer when a transfer was described from the other person's perspective. A revision handled that example, then failed on fresh wording. In a new set of 12 short records, every avoided false match also cost the matching genuine answer. Both changes were rejected. The [paired results](CHANGELOG.md#when-an-invented-event-shares-a-real-topic) show why the earlier ranking candidate stayed in isolation.
 
+The next comparison used the running system as the adoption baseline. Combining ranked search with a short evidence-selection step preserved the ranker's coverage and brought the number of fully supported questions from five to eight in a ten-question comparison. A separate scorer still found suggestions on every new unsupported prompt and a mistaken assignment of who performed an action. The result supports a limited trial with source verification. Both offline variants could be rolled back exactly. The deployed system remained unchanged. [Comparison and limitations](CHANGELOG.md#combining-ranked-recall-and-evidence-selection--isolated-evaluation)
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.
