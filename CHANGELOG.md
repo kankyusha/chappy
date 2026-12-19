@@ -14,6 +14,16 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 19, 2026
 
+### Retaining a corrected answer in a compound question
+
+An earlier live check had recovered the reference for a comparison but lost an independent correction. We reproduced that result locally. Splitting the question bypassed the existing field resolver, so a passage that mentioned a similar word took the second slot. Lexical ties also assigned the second question to an unrelated source.
+
+The isolated candidate reuses the resolver for each independent part, keeps the association between a specific answer and its question through deduplication, and protects existing correction and history checks. Review caught a follow-up boundary error and a search trigger that depended on punctuation. Both have regression checks. The three-reference limit and the gateway are unchanged.
+
+With 13 version-matched source views and two indexes, complete coverage rose from 2 to 5 of 5 compound questions and from 7 to 11 of 11 required facts. Two single-question controls returned identical results. These were focused cases built from known questions. Two extra topical references remained. When a required source was hidden, other topical matches could still appear.
+
+The five compound responses used 13 references in each version. Their serialized size fell from 8,431 to 8,390 bytes. Reading every referenced passage would raise the body total from 35,315 to 44,760 bytes. Across 160 warm paired compound lookups on Node.js 24.24.0, median local time rose from 4.09 to 4.66 ms. Selection added no network calls. Forward and reverse recovery checks passed in isolation. The candidate has not been deployed or tested for first-answer accuracy.
+
 ### A current comparison lost its reference during retrieval
 
 A specific index match ranked first, then three passage matches replaced the entire list. In two additional examples, several overlapping topic words pushed the needed reference below the relative cutoff. A prototype that relied on the length of a display label also promoted a current reference on a historical question. We rejected it.
