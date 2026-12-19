@@ -12,6 +12,18 @@ The first [implementation snapshot](README.md#follow-a-memory-through-the-code) 
 
 The review matched the selected Windows files to installed file hashes and the relay module to the deployed version. Syntax checks and focused comparisons used isolated inputs. Private identifiers were replaced, and [omitted dependencies](ARCHITECTURE.md#source-coverage-and-dependencies) prevent a full service build from this snapshot. Preparing the snapshot changed no running component.
 
+## December 19, 2026
+
+### A current comparison lost its reference during retrieval
+
+A specific index match ranked first, then three passage matches replaced the entire list. In two additional examples, several overlapping topic words pushed the needed reference below the relative cutoff. A prototype that relied on the length of a display label also promoted a current reference on a historical question. We rejected it.
+
+The isolated revision reserves one of the three slots when a present comparison or a direct ownership question identifies a unique, visible reference. The normal trigger, general score cutoffs and slot limit stay in place. The selector preserves abstentions, correction links and assigned evidence. An independent review caught past purchase considerations and a wording variation. Both became regression cases.
+
+We replayed 26 captured results through the gateway. The intended reference ranked first on 3 of 14 targeted inputs at baseline, 8 with the prototype and 14 with the revision. The other 12 inputs retained their original selections. One of three negative controls still returned topical references for an unsupported event. A two-part request recovered the first reference but still missed the second. The 53 isolated checks passed. Recovery tests restored the original bytes.
+
+In a separate local run on Node.js 24.24.0, two indexes and six selected source views, 416 warmed pairs gave median retrieval times of 1.278 and 1.394 ms. The respective 95th percentiles were 3.516 and 3.291 ms. Across the 26 replays, reference metadata decreased from 43,536 to 42,305 bytes, while the reference count rose from 69 to 71. No extra search or network step was introduced. Deployment and first-answer testing remain pending.
+
 ## December 18, 2026
 
 ### Removing repeated work in search and saving
