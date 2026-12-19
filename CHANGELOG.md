@@ -22,7 +22,11 @@ The isolated revision reserves one of the three slots when a present comparison 
 
 We replayed 26 captured results through the gateway. The intended reference ranked first on 3 of 14 targeted inputs at baseline, 8 with the prototype and 14 with the revision. The other 12 inputs retained their original selections. One of three negative controls still returned topical references for an unsupported event. A two-part request recovered the first reference but still missed the second. The 53 isolated checks passed. Recovery tests restored the original bytes.
 
-In a separate local run on Node.js 24.24.0, two indexes and six selected source views, 416 warmed pairs gave median retrieval times of 1.278 and 1.394 ms. The respective 95th percentiles were 3.516 and 3.291 ms. Across the 26 replays, reference metadata decreased from 43,536 to 42,305 bytes, while the reference count rose from 69 to 71. No extra search or network step was introduced. Deployment and first-answer testing remain pending.
+In a separate local run on Node.js 24.24.0, two indexes and six selected source views, 416 warmed pairs gave median retrieval times of 1.278 and 1.394 ms. The respective 95th percentiles were 3.516 and 3.291 ms. Across the 26 replays, reference metadata decreased from 43,536 to 42,305 bytes, while the reference count rose from 69 to 71. No extra search or network step was introduced.
+
+The owner then approved the one-file Windows update. A folder lookup timed out before the build started. A direct check identified the correct build item, and the build ran once. We compared the entire executable and its embedded resources with the reviewed inputs. Following the restart, the installation receipt, an independent read of the installed file and the new recovery package agreed. A local documentation filename collision interrupted the first comparison. Separating the drafts confirmed that all eight recovery files matched the intended release.
+
+We checked nine of the original inputs on the running service. The missing reference came first on four, including the original comparison. The other five kept their previous selections. The original comparison still returned three references, with metadata falling from 1,926 to 1,726 bytes. Two combined questions each used a vacant slot. One still missed a separate correction, and the unsupported event still attracted topical references. We did not test the assistant's first answer after deployment.
 
 ## December 18, 2026
 
