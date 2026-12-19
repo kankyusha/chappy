@@ -22,7 +22,9 @@ The isolated candidate reuses the resolver for each independent part, keeps the 
 
 With 13 version-matched source views and two indexes, complete coverage rose from 2 to 5 of 5 compound questions and from 7 to 11 of 11 required facts. Two single-question controls returned identical results. These were focused cases built from known questions. Two extra topical references remained. When a required source was hidden, other topical matches could still appear.
 
-The five compound responses used 13 references in each version. Their serialized size fell from 8,431 to 8,390 bytes. Reading every referenced passage would raise the body total from 35,315 to 44,760 bytes. Across 160 warm paired compound lookups on Node.js 24.24.0, median local time rose from 4.09 to 4.66 ms. Selection added no network calls. Forward and reverse recovery checks passed in isolation. The candidate has not been deployed or tested for first-answer accuracy.
+The five compound responses used 13 references in each version. Their serialized size fell from 8,431 to 8,390 bytes. Reading every referenced passage would raise the body total from 35,315 to 44,760 bytes. Across 160 warm paired compound lookups on Node.js 24.24.0, median local time rose from 4.09 to 4.66 ms. Selection added no network calls. Forward and reverse recovery checks passed in isolation. The isolated tests measured retrieval only.
+
+After the owner approved the update, we deployed the change to one Windows component. The running service passed its health checks, and an independent readback matched the tested release. We repeated the one compound question that had lost a correction. The comparison source stayed first. The owner’s correction replaced an unrelated historical passage in third place. We read both sources and checked their revisions. The response still contained three references, with a serialized size of 1,748 bytes, down from 1,765. The second reference provided background only. We also verified that the updated recovery package reconstructs the deployed component. This check did not measure the model’s first answer.
 
 ### A current comparison lost its reference during retrieval
 
