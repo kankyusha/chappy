@@ -153,6 +153,10 @@ That distinction guided the cleanup. We kept the fallback, removed the unused ca
 
 A comparison question reached the right record at the first step. A later search filled all three slots with older passages. The Windows update retained the current reference and left room for two passage matches. A [live check](CHANGELOG.md#a-current-comparison-lost-its-reference-during-retrieval) recovered it from the original wording. A separate question that required two pieces of evidence still missed one. The result describes retrieval only.
 
+## December 20 · Choosing which lines to read
+
+A relevant document could describe both an initial plan and a later decision. Reading only its opening lines sometimes hid the outcome. The Windows update gives the assistant [matching lines and a content revision](CHANGELOG.md#reading-around-a-match). In a replay, reading around the first match completed the evidence for three questions and left two others incomplete compared with reading from the top. Choosing passages across several matches recovered more of the missing facts. The assistant still has to recognize what is missing.
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.

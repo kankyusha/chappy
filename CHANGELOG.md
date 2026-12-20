@@ -12,6 +12,18 @@ The first [implementation snapshot](README.md#follow-a-memory-through-the-code) 
 
 The review matched the selected Windows files to installed file hashes and the relay module to the deployed version. Syntax checks and focused comparisons used isolated inputs. Private identifiers were replaced, and [omitted dependencies](ARCHITECTURE.md#source-coverage-and-dependencies) prevent a full service build from this snapshot. Preparing the snapshot changed no running component.
 
+## December 20, 2026
+
+### Reading around a match
+
+A search could return the right document while a read from the top missed a later correction. The new Windows release adds optional line ranges and a readable content revision to eligible text search results. The revision describes the text available to the reader. A change to the record's management data can have a different revision. Each range is a reference. The assistant still decides whether to read it, compare versions and look for another source.
+
+**Evidence selection.** In a replay of 17 questions requiring past information, the initial evidence fully covered seven. Holding document selection fixed, 11 further reads from the top of the selected documents covered 11 questions in total. Reading around the first match instead covered 12. Three questions improved and two regressed. Selecting useful ranges across matches covered 14. Reading whole documents covered 15 and transferred over five times as much extra text as the selected ranges. Across the replay including controls, the first-match approach saved only 500 bytes over reading from the top when the larger search listings were included in the comparison. This calculation excludes transport framing. We kept the existing search scope, ranking and candidate limit. Making every query read more records would also add work when the first result suffices.
+
+**Cost and checks.** The first implementation continued scanning after finding enough ranges. Skipping covered lines and stopping at the limit preserved results in nine boundary cases. On one long input in an isolated Linux run, median formatting time was 0.160 ms before the feature, 2.336 ms for the first implementation and 0.616 ms for the deployed design. An independent replay preserved 24 search results, 46 revision checks and 50 answer inputs from the previous candidate. Four isolated trials on synthetic records covered six ranges. The verification harness rejected a mismatched version. An isolated rollback restored the original files.
+
+**Observed behavior.** Before rollout, six of eight first answers in fresh GPT-6 Instant conversations met the criteria. Two missed required source material. These tests included two controls. After rollout, one ordinary search and one history search each led to a partial read matching the expected text, line and revision. The searches took 19.1 and 51.3 seconds respectively, with verification running alongside the first. The two reads took 1.8 and 2.8 seconds. These are individual tool timings. They do not establish a change in first-answer accuracy or response time. When the location is already known, the assistant can go straight to the passage.
+
 ## December 19, 2026
 
 ### Retaining a corrected answer in a compound question
