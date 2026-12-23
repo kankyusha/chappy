@@ -12,6 +12,18 @@ The first [implementation snapshot](README.md#follow-a-memory-through-the-code) 
 
 The review matched the selected Windows files to installed file hashes and the relay module to the deployed version. Syntax checks and focused comparisons used isolated inputs. Private identifiers were replaced, and [omitted dependencies](ARCHITECTURE.md#source-coverage-and-dependencies) prevent a full service build from this snapshot. Preparing the snapshot changed no running component.
 
+## December 24, 2026
+
+### Automatic conversation checkpoints · isolated experiments
+
+The candidate counts accepted replies separately for each conversation. It normally requests a checkpoint after 20 registrations. Important decisions and long exchanges can bring a request forward. The request stays pending until a separate read of the saved interval supports confirmation. A reply that has yet to appear in the conversation belongs in the next interval.
+
+In the first web trial the assistant read the required instructions on all 41 replies. The counter advanced 38 times. Five permission prompts interrupted the conversation. The first checkpoint was written on reply 22. Confirmation failed on reply 23, then succeeded after another independent read on reply 26. The original cause remains unknown. The trial ended before a second checkpoint. The saved bytes matched the readback, but only 42 of 43 messages exactly matched the visible originals. The first message contained a different representation of an app mention and a line break.
+
+For short replies without a save, the first ten eligible observations in each condition gave medians of 6.524 seconds with the feature off and 9.415 seconds with it on. The difference was 2.891 seconds. The median relay round trip for 38 successful registrations was 0.239 seconds. That measurement excludes time elsewhere in the client and tool sequence. The single saving reply took 36.738 seconds. These are web measurements. Mobile performance remains unmeasured.
+
+The follow-up candidate distinguishes message positions from accepted registrations, preserves visible text, and pairs the file revision with the receipt from the same independent read. It describes the progress fields more precisely and records which comparisons fail if confirmation is rejected. Reads retain their read-only behavior. Ten focused checks covered the comparison logic, diagnostics and tool definitions. The revised candidate still needs a continuous client trial through two confirmed intervals and a subsequent reply. No production behavior changed.
+
 ## December 20, 2026
 
 ### Reading around a match
