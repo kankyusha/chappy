@@ -24,6 +24,16 @@ For short replies without a save, the first ten eligible observations in each co
 
 The follow-up candidate distinguishes message positions from accepted registrations, preserves visible text, and pairs the file revision with the receipt from the same independent read. It describes the progress fields more precisely and records which comparisons fail if confirmation is rejected. Reads retain their read-only behavior. Ten focused checks covered the comparison logic, diagnostics and tool definitions. The revised candidate still needs a continuous client trial through two confirmed intervals and a subsequent reply. No production behavior changed.
 
+### Automatic conversation checkpoints · second isolated web trial
+
+A fresh conversation ran for 60 replies with the revised instructions and tool descriptions. A separate control ran for ten. Both read the required instructions at the start of every reply. Two setup attempts timed out. The connection succeeded with a longer wait during setup, and the original setting was restored before measurement. The trial used a single initial instruction in each conversation. Three permission prompts interrupted the enabled run.
+
+All 60 registrations succeeded. The first checkpoint was written on reply 20 and confirmed with a new read on reply 21. The stored bytes matched independent reads. Only 38 of 39 messages matched the visible originals. The first message again included internal app markup and an extra escape character. The second write failed format validation on reply 40. Its exact failing field is unknown. The same request remained pending for another 20 replies without a retry. The confirmed boundary held, leaving 81 later messages outside the saved interval. The test did not establish continued operation across two checkpoints.
+
+From send to the visible answer controls, the first ten eligible short replies per condition had medians of 5.679 seconds with the feature off and 8.802 seconds with it on. The increase was about 3.123 seconds. The median across 35 ordinary enabled replies was 9.274 seconds. Progress calls had a median relay round trip of 0.212 seconds. The saving reply took 41.558 seconds including a permission prompt. The confirmation reply took 11.256 seconds and the failed second attempt took 27.479 seconds. Mobile performance remains unmeasured.
+
+The offline review now distinguishes a read observed between display and the next send from response time. Three focused checks cover timing and receipt matching. A further proposal limits retries to known format rejections and keeps uncertain text explicitly unverified until it can be checked. Five offline checks covered that proposal and its reversal. It has not run in the ordinary client. Production adoption remains on hold.
+
 ## December 20, 2026
 
 ### Reading around a match
