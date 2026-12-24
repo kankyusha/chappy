@@ -74,6 +74,14 @@ Of the 17 confirmation prompts in the three main trials, 16 concerned progress i
 
 An offline example separated a completed topic from the next exchange and checked how a later manual save would handle verified coverage. This tested the selection of text only. The isolated connection was no longer active, so the assistant's choice to save at a natural boundary remains untested in a live trial. The existing prototype, production behavior and access controls remain unchanged.
 
+### Can the service capture an ordinary mobile conversation?
+
+The earlier review gave too much weight to a correction recorded by the assistant. That operation shows that the assistant can write a note. It supplies no evidence of independent conversation capture.
+
+We exercised the deployed relay's file handlers offline with synthetic inputs, stopping at the transport boundary. Two ordinary rule reads with different session labels produced identical PC request bodies. Neither carried a message from either speaker. An optional lookup hint carried only the text supplied to it. A separate write carried the supplied text in order. No service received the test content.
+
+The [tool metadata](https://developers.openai.com/plugins/reference) can correlate calls within a session. The [app context boundary](https://developers.openai.com/plugins/guides/security-privacy) limits a server to explicitly supplied data. We found no supported feed of incoming messages and completed replies from ordinary personal Android chats to this connection. A timer cannot recover missing input. Keep manual saves available and defer service-controlled capture. No live conversation trial, prompt count or latency measurement followed. No deployment or permission change was made.
+
 ## December 20, 2026
 
 ### Reading around a match
