@@ -22,6 +22,12 @@ The test used the published local writer with stand-ins for missing dependencies
 
 In 100 paired local runs the median additional processing time for the short sample was about 0.03 ms. This excluded text generation, network, service access, prompts and the later write. No ordinary client ran the new action. We have no evidence yet of reduced reply time or fewer prompts. A write action can require confirmation before the rules are returned. We excluded automatic reconstruction of a full chat from the design. No deployment or rule change followed.
 
+### Two-turn client verification · prepared offline
+
+The previous test connection had been removed. Its relay was disabled and its old tool list lacked the combined action. We prepared a separate test build with one explicitly writable action, a two-input limit and a delayed batch. The intended comparison covers the first input, the first completed reply and the second input. The second reply falls outside the two-call window.
+
+The generated relay and guest passed syntax checks. We checked the adapter patch locations and retained the signed test path. No tool call or test timer ran during preparation. Activation, temporary authentication and the first-call exception are awaiting explicit approval. Client transfer, independent readback of real turns, permission prompts and end-to-end timing remain unmeasured.
+
 ### Capturing mobile conversations from a desktop · feasibility review
 
 We checked whether the desktop could collect new turns from an existing mobile conversation without a tool call on each reply. Account history can sync across devices. A tab observer sees only the messages loaded in that tab. Published browser importers also describe checking for changed conversations in the background. A delayed list update can hide a recent turn, and a fetch during generation can leave a partial reply.
