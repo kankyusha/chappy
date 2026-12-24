@@ -22,6 +22,12 @@ The test used the published local writer with stand-ins for missing dependencies
 
 In 100 paired local runs the median additional processing time for the short sample was about 0.03 ms. This excluded text generation, network, service access, prompts and the later write. No ordinary client ran the new action. We have no evidence yet of reduced reply time or fewer prompts. A write action can require confirmation before the rules are returned. We excluded automatic reconstruction of a full chat from the design. No deployment or rule change followed.
 
+### Two-turn client verification · staging interrupted
+
+After scoped approval we assembled the isolated client and relay from the pinned inputs. A local startup check initialized the disposable guest with the two current documents and no conversation. The destination independently verified the 825,496-byte input package. The launcher and output marker were absent on separate reads after connection interruptions. The launcher request remained in recovery review. The existing guard blocks approval and retry of that unresolved request.
+
+We left the test relay disabled and the connector uninstalled. No live credentials were added. No ordinary chat input was sent. Original-text transfer, batch persistence, readback, prompts and end-to-end latency remain unmeasured. Resume at staging after resolving the interrupted write. Production and manual saving are unchanged.
+
 ### Two-turn client verification · prepared offline
 
 The previous test connection had been removed. Its relay was disabled and its old tool list lacked the combined action. We prepared a separate test build with one explicitly writable action, a two-input limit and a delayed batch. The intended comparison covers the first input, the first completed reply and the second input. The second reply falls outside the two-call window.
