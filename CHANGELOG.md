@@ -14,6 +14,14 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 25, 2026
 
+### One request for rules and explicitly shared text · isolated test
+
+We tested a separate write action that accepts an excerpt from the preceding reply and one from the current message. It returns both reference documents and a queue status. The existing read operation retains its read-only contract. A short timer grouped four accepted test submissions into one append after the calls returned. A second append contained two deliberately supplied excerpts. A separate reader matched both passages, speakers and order against the input.
+
+The test used the published local writer with stand-ins for missing dependencies, identity and storage. Replays with the same test key produced no extra append. The same text with a different key survived. A missing session identifier left the supplied pair independent. Without a reliable delivery key a new submission can repeat older text. An interruption before the batch is written can lose the pending data.
+
+In 100 paired local runs the median additional processing time for the short sample was about 0.03 ms. This excluded text generation, network, service access, prompts and the later write. No ordinary client ran the new action. We have no evidence yet of reduced reply time or fewer prompts. A write action can require confirmation before the rules are returned. We excluded automatic reconstruction of a full chat from the design. No deployment or rule change followed.
+
 ### Capturing mobile conversations from a desktop · feasibility review
 
 We checked whether the desktop could collect new turns from an existing mobile conversation without a tool call on each reply. Account history can sync across devices. A tab observer sees only the messages loaded in that tab. Published browser importers also describe checking for changed conversations in the background. A delayed list update can hide a recent turn, and a fetch during generation can leave a partial reply.
