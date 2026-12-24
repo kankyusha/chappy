@@ -22,6 +22,14 @@ The test used the published local writer with stand-ins for missing dependencies
 
 In 100 paired local runs the median additional processing time for the short sample was about 0.03 ms. This excluded text generation, network, service access, prompts and the later write. No ordinary client ran the new action. We have no evidence yet of reduced reply time or fewer prompts. A write action can require confirmation before the rules are returned. We excluded automatic reconstruction of a full chat from the design. No deployment or rule change followed.
 
+### Two-turn client verification · recovery checks
+
+During read-only diagnostics the worker changed twice while both monitors kept their process identities. The monitor history and restart counter support automatic replacement after exit. The immediate cause of exit remains unresolved. The system reliability view lagged behind the incidents and the available problem reports did not identify the worker. Subsequent serial checks found a stable process.
+
+The staged input matched its original digest. Neither the launcher nor the output marker existed on independent reads. An interrupted write can enter recovery review before file creation. The signed request channel blocked a late replay of the marker request. The diagnostic reader reached its file-size limit before it could check the original execution flag. We kept both original requests and made no replacement writes.
+
+The isolated relay stayed off. The two chat turns never started, so capture, batch persistence, latency and permission prompts remain unmeasured. Production behavior and permissions are unchanged.
+
 ### Two-turn client verification · staging interrupted
 
 After scoped approval we assembled the isolated client and relay from the pinned inputs. A local startup check initialized the disposable guest with the two current documents and no conversation. The destination independently verified the 825,496-byte input package. The launcher and output marker were absent on separate reads after connection interruptions. The launcher request remained in recovery review. The existing guard blocks approval and retry of that unresolved request.
