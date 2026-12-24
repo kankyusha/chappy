@@ -66,6 +66,14 @@ Across three separate web trials with different candidates, two conversations pr
 
 Defer deployment. The observed overhead occurs on ordinary replies and the latest trial saved nothing. The isolated diagnostic does not reduce those costs. Manual saving and the 20-registration threshold are unchanged. No further live trial was run.
 
+### Saving at a conversation boundary · design review
+
+An existing file write and an independent read can preserve a completed exchange. The open question is whether the assistant will choose to use them during ordinary conversation. The simpler proposal uses the existing save procedure when a decision or correction is worth keeping. Other replies need no extra registration call. Manual saves still cover any gaps.
+
+Of the 17 confirmation prompts in the three main trials, 16 concerned progress identifiers and one concerned a file creation. Client confirmation and the service's authorization to write are separate. Removing registration from this proposal avoids those calls. It gives no measured estimate of the new prompt rate or reply time.
+
+An offline example separated a completed topic from the next exchange and checked how a later manual save would handle verified coverage. This tested the selection of text only. The isolated connection was no longer active, so the assistant's choice to save at a natural boundary remains untested in a live trial. The existing prototype, production behavior and access controls remain unchanged.
+
 ## December 20, 2026
 
 ### Reading around a match
