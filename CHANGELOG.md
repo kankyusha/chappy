@@ -42,6 +42,14 @@ The candidate supplies the interval boundaries when a save is due. It offers cor
 
 Offline checks covered format errors, ambiguous outcomes, restart, source comparison, measurement and isolation. Autonomous recovery, two exact consecutive intervals and the effect on ordinary reply time still require a fresh web trial. Production remains unchanged.
 
+### Automatic conversation checkpoints · third isolated web trial
+
+A diagnostic conversation reached the permission prompt for its first write. Automatic review declined the controller's permission action because it could not establish the destination was isolated. The request stopped before the format validator. This gave no evidence of automatic recovery. The exact cause of the older format rejection remains unknown.
+
+In a separate fresh web conversation, the assistant read the required file on all 31 replies. The test computer accepted 21 registrations. The first save request appeared on reply 23 and stayed pending on reply 24. Seven further replies read the instructions without delivering another registration. The trial stopped there. No checkpoint write reached the test computer. All 62 messages remained outside a confirmed interval. Original text fidelity and continuity between saved intervals remain unverified. The observer retained the app label and explicit line break separately from the browser's layout and copy formats.
+
+Nine permission prompts interrupted the continuous run. Eligible short replies took a median of 5.483 seconds with the feature off (eight observations) and 7.918 seconds with it on (eleven). The three matched prompts had a median increase of 1.813 seconds. Two control replies lacked a reliable completion timestamp. The median round trip for 21 registrations was 0.208 seconds. These samples missed the one-second reference target. No saving or recovery time could be measured. Mobile performance remains unmeasured. Adoption remains on hold.
+
 ## December 20, 2026
 
 ### Reading around a match
