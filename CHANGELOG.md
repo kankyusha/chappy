@@ -12,6 +12,14 @@ The first [implementation snapshot](README.md#follow-a-memory-through-the-code) 
 
 The review matched the selected Windows files to installed file hashes and the relay module to the deployed version. Syntax checks and focused comparisons used isolated inputs. Private identifiers were replaced, and [omitted dependencies](ARCHITECTURE.md#source-coverage-and-dependencies) prevent a full service build from this snapshot. Preparing the snapshot changed no running component.
 
+## December 25, 2026
+
+### Capturing mobile conversations from a desktop · feasibility review
+
+We checked whether the desktop could collect new turns from an existing mobile conversation without a tool call on each reply. Account history can sync across devices. A tab observer sees only the messages loaded in that tab. Published browser importers also describe checking for changed conversations in the background. A delayed list update can hide a recent turn, and a fetch during generation can leave a partial reply.
+
+The review found no supported feed of both speakers’ text and message order in the existing personal connection. We ruled out automated extraction through undocumented browser interfaces. The mobile input layout experiments established no capture capability. No new software was installed and no live capture trial ran. Fidelity, reply latency and prompt frequency for this design remain unmeasured. The manual save path was left unchanged. A future trial would first need an authorized source of completed turns.
+
 ## December 24, 2026
 
 ### Automatic conversation checkpoints · isolated experiments
