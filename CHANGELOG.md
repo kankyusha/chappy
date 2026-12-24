@@ -34,6 +34,14 @@ From send to the visible answer controls, the first ten eligible short replies p
 
 The offline review now distinguishes a read observed between display and the next send from response time. Three focused checks cover timing and receipt matching. A further proposal limits retries to known format rejections and keeps uncertain text explicitly unverified until it can be checked. Five offline checks covered that proposal and its reversal. It has not run in the ordinary client. Production adoption remains on hold.
 
+### Automatic conversation checkpoints · recovery checks in isolation
+
+A reconstruction using previously observed message boundaries showed one way a second checkpoint can fail. The number of registered replies can differ from the position of the last message. Correcting that field allowed the same interval to be saved, read independently and confirmed after restart. The earlier rejected request was unavailable, so its failing field is still unknown.
+
+The candidate supplies the interval boundaries when a save is due. It offers correction guidance only when a matching rejection is explicit. In a simulation, filling in a missing request identifier could otherwise produce misleading retry advice. The trial observer now records the failing condition without copying rejected text. The comparison checks the displayed opening message separately from any reported app markup. The previous opening discrepancy was already present in the submitted text before storage.
+
+Offline checks covered format errors, ambiguous outcomes, restart, source comparison, measurement and isolation. Autonomous recovery, two exact consecutive intervals and the effect on ordinary reply time still require a fresh web trial. Production remains unchanged.
+
 ## December 20, 2026
 
 ### Reading around a match
