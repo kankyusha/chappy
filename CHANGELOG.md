@@ -50,6 +50,14 @@ In a separate fresh web conversation, the assistant read the required file on al
 
 Nine permission prompts interrupted the continuous run. Eligible short replies took a median of 5.483 seconds with the feature off (eight observations) and 7.918 seconds with it on (eleven). The three matched prompts had a median increase of 1.813 seconds. Two control replies lacked a reliable completion timestamp. The median round trip for 21 registrations was 0.208 seconds. These samples missed the one-second reference target. No saving or recovery time could be measured. Mobile performance remains unmeasured. Adoption remains on hold.
 
+### Automatic conversation checkpoints · where the third trial stopped
+
+A review of the retained records matched all 53 observed operations to transport acknowledgements. The nine one-time permission decisions covered progress registrations, and all nine registrations arrived. The interface used identical activity wording for two replies even though only one registration arrived. Seven later replies displayed only rule reads. The earlier observer could see completed round trips but could not distinguish an omitted call from an error before dispatch.
+
+An offline replay of both pending results reproduced the same request for 45 messages. Both trial versions exposed the same five tools. The separate blocked diagnostic used a compatibility label that could be mistaken for a repository destination. The trial descriptions now identify the isolated test store and its lack of synchronization. The existing observer can distinguish handler entry, dispatch and errors without recording message bodies. The approval process and permissions remain intact.
+
+Five focused offline checks passed. The reason for the missing calls in the live conversation remains unknown. There was no new live trial, timing measurement or production change.
+
 ## December 20, 2026
 
 ### Reading around a match
