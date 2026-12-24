@@ -58,6 +58,14 @@ An offline replay of both pending results reproduced the same request for 45 mes
 
 Five focused offline checks passed. The reason for the missing calls in the live conversation remains unknown. There was no new live trial, timing measurement or production change.
 
+### Practical evaluation of automatic saving
+
+The revised criterion is whether optional automatic saves reduce manual work enough to justify the interruptions. A missed registration can still be covered by a later checkpoint. Two consecutive verbatim checkpoints remain a diagnostic measure.
+
+Across three separate web trials with different candidates, two conversations produced one confirmed checkpoint each without another save instruction. The checkpoints preserved 43 of 82, 39 of 120 and 0 of 62 messages respectively. Both speakers were represented in order. Independent reads matched the saved bytes, and 80 of 82 stored messages exactly matched the displayed text. The two differences involved the first message in each saved interval. The trials had 5, 3 and 9 permission prompts, respectively. The controller handled them, so these were not hands-free runs. Ordinary replies in the measured groups took an extra 2.891, 3.123 and 2.436 seconds by difference of medians. The samples do not estimate everyday success rates or how often people would otherwise save manually.
+
+Defer deployment. The observed overhead occurs on ordinary replies and the latest trial saved nothing. The isolated diagnostic does not reduce those costs. Manual saving and the 20-registration threshold are unchanged. No further live trial was run.
+
 ## December 20, 2026
 
 ### Reading around a match
