@@ -14,6 +14,10 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 25, 2026
 
+### Approved first action for ordinary conversation
+
+The owner approved the exact change to the starting instruction. We applied it to the primary copy, read the entire document independently and verified that the companion document was unchanged. Ordinary chat uses the combined action where available. Work sessions, requests to avoid recording, read-only work and messages containing credentials keep using the existing read. The same fallback applies when the new action is unavailable. The revised connection instructions were checked in an inactive release. The active connection still uses the previous release pending the protected desktop update. No production autosave has been measured at this stage.
+
 ### Limited autosave rollout · verified changes staged
 
 The proposed write action sends the previous completed answer and current message together. It labels originals, excerpts and summaries separately. The existing read-only action and manual saving keep their behavior. One signed request binds the text and destination, so each batch covers one exchange at most. The client can receive both current reference documents while the existing writer finishes. Acceptance alone does not establish that the text was saved.
