@@ -14,6 +14,16 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 25, 2026
 
+### Speaker attribution in saved conversations and clearer process records
+
+The audit found 46 automatically saved records whose speaker labels disappeared in a retrieval classifier. The originals still held those labels. The first correction passed 91 isolated cases but covered only one route with line hints. The deployed change also handles associative recall, long entries and matches beyond the line-hint limit. An early attempt added fields that a response filter dropped. The final version uses the existing explanation field for the ordered speakers and capture types.
+
+In production, two searches of the same saved exchange identified the assistant's suggestion and the owner's correction separately. A history search kept the owner's label. Associative recall identified both speakers in order. A broader query found 30 structured records after the first 16 results. All 30 carried attribution, including a match shared by both speakers. A match on record metadata alone received no speaker credit. Manual transcripts stayed readable. Two new saved exchanges matched their private backup copies after removing the backup envelope. A search in one returned the assistant's excerpt as an excerpt. These checks cover stored text and labels. They do not measure how often a client sends a message.
+
+The diagnostic reader now distinguishes a recorded process exit from a stop requested for a stale heartbeat or a prolonged loss of connectivity. Six prior isolated checks were retained. Focused checks also covered what reached the caller, including exclusion of arbitrary log text. The live sample showed exits without a corresponding stop request. The cause of the interruptions remains unknown. Restart and reconnection behavior stayed unchanged.
+
+A transfer stopped during preparation. The missing input was confirmed before it was staged again. The owner approved the final update. All three installed components matched the reviewed versions. The private recovery sequence and rollback were checked against the previous image. No replacement machine was used.
+
 ### Limited rollout in ordinary chat
 
 The protected desktop update changed one component. We verified the installed version, restarted processes and the deployed relay against the recovery materials. The existing read-only and manual save actions remain available. The connection retained its permissions. The private recovery copy was updated and read back.

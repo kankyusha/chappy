@@ -78,6 +78,16 @@ In ordinary chat, a separate write action can carry the previous completed reply
 
 The PC accepts one signed batch per call and uses the existing writer after admission. Repeated identical batches for the same day and available session context share a destination. Without session context, identical messages in different conversations can coincide. A receipt for the references cannot establish that a write finished. Readback checks the saved text. The final reply is outside the batch until another message arrives. [The first production check](CHANGELOG.md#limited-rollout-in-ordinary-chat) covered two short web turns.
 
+### Reading an exchange with two speakers
+
+A single stored line can contain a reply followed by a correction from the owner. For structured captures the reader checks the record format and its content binding. A text match identifies every matching message by position, speaker and recorded form (original, excerpt or summary). An entry can carry these labels without a line hint. Matching a field name alone gives no credit to a speaker. Other formats keep their existing handling.
+
+Associative recall describes the speakers in the referenced exchange in order. A mixed exchange can contain separate claims. The assistant still needs to open the source to decide what the owner actually said.
+
+### Interpreting a restart
+
+The diagnostic view recognizes three existing events. One records an observed exit. Two record requests to stop a process following a missed heartbeat or a prolonged connection loss. A request alone cannot confirm exit. An exit alone cannot explain its cause. Only recognized classifications are added to the view. The monitor continues to make the same restart decisions.
+
 ### Removing a completed work file
 
 The closeout check requires a completed task, an exact file version, a dependency review and a tested recovery copy. A signed request binds the path and expected revision to the authenticated caller. The PC checks the current document and its registration before committing changes to the document list, search and catalog. The earlier version remains in local history.

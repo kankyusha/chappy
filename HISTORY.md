@@ -163,6 +163,12 @@ Earlier trials asked the assistant to register progress on most turns. Those req
 
 The limited rollout combined the two existing reference reads with a declared write action. One ordinary web conversation produced two saved batches and three exact messages. The two questions needed no app selection or save command. [The rollout record](CHANGELOG.md#limited-rollout-in-ordinary-chat) describes the timing limits and the missing final answer.
 
+## December 25 · A correction and a suggestion shared one line
+
+The capture format preserved both speakers, yet retrieval could lose that distinction when the reply and the next question occupied one line. A first fix depended on optional line hints. A second design lost labels in the response filter. The deployed reader carries the recorded attribution through text search and describes both speakers in associative recall. [Production checks](CHANGELOG.md#speaker-attribution-in-saved-conversations-and-clearer-process-records) distinguished the owner's correction from the assistant's suggestion in the same exchange.
+
+A separate change made existing monitor events readable. The sample showed process exits. It did not establish why the connections dropped.
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.
