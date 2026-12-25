@@ -22,6 +22,16 @@ The test used the published local writer with stand-ins for missing dependencies
 
 In 100 paired local runs the median additional processing time for the short sample was about 0.03 ms. This excluded text generation, network, service access, prompts and the later write. No ordinary client ran the new action. We have no evidence yet of reduced reply time or fewer prompts. A write action can require confirmation before the rules are returned. We excluded automatic reconstruction of a full chat from the design. No deployment or rule change followed.
 
+### Ordinary web conversation with no test instructions in the messages
+
+In the December 25 follow-up we removed setup text and per-turn identifiers. The disposable receiver matched the two approved questions by digest, without editing the text. The existing write-capable tool, separate from the production reader, was selected by an app mention on the first question only. There was no save command.
+
+The web client completed both replies. Only the first request reached the isolated writer. Its question body matched exactly, with the app label encoded as a link. The client received both required documents. After 90 seconds the writer committed one entry. Current and versioned reads and independent inspection of the receipt agreed. No second question or previous reply arrived. The second reply had no later turn to carry it. There were no duplicates and no forced retries. One entry cannot demonstrate aggregation across requests.
+
+The first reply took 61.544 seconds including 49.453 seconds from observing the permission prompt to choosing one-time approval. The remaining 12.091 seconds include UI observation, network and generation. The second took 8.201 seconds with no prompt and no verified capture. These measurements cannot establish incremental saving time. The test app inherited low-risk approval during the exchange. The regular app already had a different setting. Its prompt behavior for this action was not tested. The permission check concerned the write request in the client, before the PC received it.
+
+The temporary connection and authorization were removed and the isolated relay was disabled. The practical issue is whether an ordinary follow-up invokes the combined operation without another mention. We deferred rollout and retained the manual path.
+
 ### Two-turn client verification · signed repair and ordinary web result
 
 The signed Windows update changed only the job inspector. The installed file matched its verified build. Bounded lookup showed that one interrupted job stopped before execution and the other had a receipt but no queued work. Neither had a pending handoff or an output file. Each missing file was created once with exclusive creation and independently checked. The original audit records and retry protections remain in place. The recovery patch changed one of 554 files and reversed cleanly.
