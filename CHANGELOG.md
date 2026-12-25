@@ -22,6 +22,14 @@ The test used the published local writer with stand-ins for missing dependencies
 
 In 100 paired local runs the median additional processing time for the short sample was about 0.03 ms. This excluded text generation, network, service access, prompts and the later write. No ordinary client ran the new action. We have no evidence yet of reduced reply time or fewer prompts. A write action can require confirmation before the rules are returned. We excluded automatic reconstruction of a full chat from the design. No deployment or rule change followed.
 
+### Two-turn client verification · signed repair and ordinary web result
+
+The signed Windows update changed only the job inspector. The installed file matched its verified build. Bounded lookup showed that one interrupted job stopped before execution and the other had a receipt but no queued work. Neither had a pending handoff or an output file. Each missing file was created once with exclusive creation and independently checked. The original audit records and retry protections remain in place. The recovery patch changed one of 554 files and reversed cleanly.
+
+In one ordinary web conversation, the model sent two combined requests without a separate save command. Both returned the two required documents. The isolated writer committed one batch after 90 seconds. Current and versioned reads and a separate read of the recorded result agreed on three messages in order. Two matched the complete display. The opening message matched except for an app mention represented as an internal link. No duplicate appeared. No identical delivery was forced. The final reply had no subsequent turn to carry it.
+
+Both calls required one-time confirmation. The client flagged the setup instructions and a test identifier. Observed send-to-completion times were 48.223 and 32.516 seconds, including 28.605 and 22.476 seconds spent inspecting the requests before clicking. These totals do not measure incremental latency. No matched baseline or mobile measurement was taken. The temporary connection was removed and the isolated endpoint disabled. Production adoption remains on hold.
+
 ### Two-turn client verification · targeted diagnostic fix
 
 We reproduced the size-limit failure with a 41,520,333-byte synthetic queue. The candidate reads it in bounded chunks, holds one record at a time alongside the selected result, and keeps the existing ownership and output filters. For the two affected submissions it reports whether the queue and handoff records exist. It cannot execute or retry a write. The 19 isolated checks covered record selection, malformed input, duplicate IDs, replacement during a read, and unchanged limits on unrelated files.
