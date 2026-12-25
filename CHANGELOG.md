@@ -14,6 +14,14 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 25, 2026
 
+### Limited rollout in ordinary chat
+
+The protected desktop update changed one component. We verified the installed version, restarted processes and the deployed relay against the recovery materials. The existing read-only and manual save actions remain available. The connection retained its permissions. The private recovery copy was updated and read back.
+
+In a new ordinary web chat the assistant answered two short questions without an explicit app selection or save request. The PC retained the first question in one batch and the first answer followed by the second question in the next. All three originals matched the display, including paragraph breaks. Independent reads found no duplicates or summaries. There was no following message to carry the second answer.
+
+No permission prompt appeared. We observed the first completed answer by 13.86 seconds and the second at 7.64 seconds from the send action. The first check expected a different completion label and recorded the time at its final sample. The first value is an upper bound. Both observations include browser and network time. There was no matched baseline for incremental delay or Android measurement.
+
 ### Approved first action for ordinary conversation
 
 The owner approved the exact change to the starting instruction. We applied it to the primary copy, read the entire document independently and verified that the companion document was unchanged. Ordinary chat uses the combined action where available. Work sessions, requests to avoid recording, read-only work and messages containing credentials keep using the existing read. The same fallback applies when the new action is unavailable. The revised connection instructions were checked in an inactive release. The active connection still uses the previous release pending the protected desktop update. No production autosave has been measured at this stage.

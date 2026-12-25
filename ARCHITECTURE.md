@@ -72,6 +72,12 @@ Synchronization can legitimately create a later revision with identical content.
 
 For a production change, development finishes only after implementation, appropriate isolated and live verification, and reconciliation of the private rebuild materials. A new machine still needs the owner's authorized access and the eligible saved records. Different evidence establishes that source bytes match production, that a component rebuilt in isolation, or that the whole system recovered on replacement hardware. The public repository is outside all three paths.
 
+### Partial conversation capture
+
+In ordinary chat, a separate write action can carry the previous completed reply and current message while returning the two reference documents. The model supplies visible text and labels each part as original, excerpt or summary. If the action is unavailable or the turn calls for read-only handling, the existing read remains available. Work sessions, requests to skip saving and messages containing credentials use that read under the starting instructions.
+
+The PC accepts one signed batch per call and uses the existing writer after admission. Repeated identical batches for the same day and available session context share a destination. Without session context, identical messages in different conversations can coincide. A receipt for the references cannot establish that a write finished. Readback checks the saved text. The final reply is outside the batch until another message arrives. [The first production check](CHANGELOG.md#limited-rollout-in-ordinary-chat) covered two short web turns.
+
 ### Removing a completed work file
 
 The closeout check requires a completed task, an exact file version, a dependency review and a tested recovery copy. A signed request binds the path and expected revision to the authenticated caller. The PC checks the current document and its registration before committing changes to the document list, search and catalog. The earlier version remains in local history.

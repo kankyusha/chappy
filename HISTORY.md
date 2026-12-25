@@ -157,6 +157,12 @@ A comparison question reached the right record at the first step. A later search
 
 A relevant document could describe both an initial plan and a later decision. Reading only its opening lines sometimes hid the outcome. The Windows update gives the assistant [matching lines and a content revision](CHANGELOG.md#reading-around-a-match). In a replay, reading around the first match completed the evidence for three questions and left two others incomplete compared with reading from the top. Choosing passages across several matches recovered more of the missing facts. The assistant still has to recognize what is missing.
 
+## December 25 · A conversation saved during the opening request
+
+Earlier trials asked the assistant to register progress on most turns. Those requests accounted for 16 of 17 permission prompts. The owner preferred occasional useful saves with less effort. An isolated trial also showed that a test connection could ask for confirmation under settings different from the everyday connection.
+
+The limited rollout combined the two existing reference reads with a declared write action. One ordinary web conversation produced two saved batches and three exact messages. The two questions needed no app selection or save command. [The rollout record](CHANGELOG.md#limited-rollout-in-ordinary-chat) describes the timing limits and the missing final answer.
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.
