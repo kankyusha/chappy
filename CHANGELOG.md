@@ -22,6 +22,12 @@ The test used the published local writer with stand-ins for missing dependencies
 
 In 100 paired local runs the median additional processing time for the short sample was about 0.03 ms. This excluded text generation, network, service access, prompts and the later write. No ordinary client ran the new action. We have no evidence yet of reduced reply time or fewer prompts. A write action can require confirmation before the rules are returned. We excluded automatic reconstruction of a full chat from the design. No deployment or rule change followed.
 
+### Two-turn client verification · targeted diagnostic fix
+
+We reproduced the size-limit failure with a 41,520,333-byte synthetic queue. The candidate reads it in bounded chunks, holds one record at a time alongside the selected result, and keeps the existing ownership and output filters. For the two affected submissions it reports whether the queue and handoff records exist. It cannot execute or retry a write. The 19 isolated checks covered record selection, malformed input, duplicate IDs, replacement during a read, and unchanged limits on unrelated files.
+
+The Windows build produced a 121,344-byte installer. Independent readback matched the embedded module and manifest. The forward and reverse candidate patches restored all 554 file hashes in isolation. The installed version requires a signed administrative update with Windows confirmation. No automatic recording was deployed. The two chat turns, original-text transfer, persistence, latency and prompts remain unmeasured while application of the diagnostic fix is pending.
+
 ### Two-turn client verification · recovery checks
 
 During read-only diagnostics the worker changed twice while both monitors kept their process identities. The monitor history and restart counter support automatic replacement after exit. The immediate cause of exit remains unresolved. The system reliability view lagged behind the incidents and the available problem reports did not identify the worker. Subsequent serial checks found a stable process.
