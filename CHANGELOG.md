@@ -14,6 +14,12 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 25, 2026
 
+### Limited autosave rollout · verified changes staged
+
+The proposed write action sends the previous completed answer and current message together. It labels originals, excerpts and summaries separately. The existing read-only action and manual saving keep their behavior. One signed request binds the text and destination, so each batch covers one exchange at most. The client can receive both current reference documents while the existing writer finishes. Acceptance alone does not establish that the text was saved.
+
+Isolated checks covered speaker order, repeated delivery, independent readback, invalid input, insufficient access and unchanged manual operations. The update and its reversal each reproduced the expected file set. A duplicate originally prevented the client from receiving the references. The revised action skips that write and returns both documents. The proposed starting instruction is pending owner review. Production calls, permission prompts and response times have yet to be measured.
+
 ### One request for rules and explicitly shared text · isolated test
 
 We tested a separate write action that accepts an excerpt from the preceding reply and one from the current message. It returns both reference documents and a queue status. The existing read operation retains its read-only contract. A short timer grouped four accepted test submissions into one append after the calls returned. A second append contained two deliberately supplied excerpts. A separate reader matched both passages, speakers and order against the input.
