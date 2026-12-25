@@ -155,3 +155,6 @@ The assistant recorded the instruction to ask directly in chat and verified the 
 An earlier assessment gave confirmation prompts in an isolated client too much weight when judging everyday use. The owner pointed out that the regular app already had a different confirmation setting. The private correction was verified. One assessment issue is documented here. The model responsible for that assessment and historical frequency are unverified.
 
 In the follow-up on the ordinary web client, a prompt preceded a verified write and a later reply with no prompt produced no second receipt. These are separate observations. A prompt count is meaningful only alongside the app setting and the number of requests actually received. Behavior after the reported setting change was not measured. See the [test record](../CHANGELOG.md#ordinary-web-conversation-with-no-test-instructions-in-the-messages).
+
+## 2026-12-26 JST — Unsolicited advice and missed correction logging
+A conversational remark elicited speculative consequences and unsolicited next steps (27 observations, 26 repeats). After explicit correction the assistant apologized without recording the incident (36 observations, 35 repeats). The owner prompted recovery. Respond to the expressed need and record corrections in the same turn. Both records verified after prompting. Future compliance untested.
