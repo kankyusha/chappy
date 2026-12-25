@@ -149,3 +149,9 @@ Two additional responses on December 14 omitted the required read while discussi
 The assistant used a choice form where a plain chat question was sufficient. The user reported being unable to submit it on mobile. A screenshot showed a selected option and a greyed-out submit button. The cause was not established. A visible selection alone does not communicate a decision.
 
 The assistant recorded the instruction to ask directly in chat and verified the private record by independent readback. One occurrence was verified in Work. Earlier occurrences were not assessed. The exact model, client build and incident time are unverified. Future adherence remains unmeasured.
+
+## 2026-12-25 (JST) — A test app's permission prompt was treated as a rollout blocker
+
+An earlier assessment gave confirmation prompts in an isolated client too much weight when judging everyday use. The owner pointed out that the regular app already had a different confirmation setting. The private correction was verified. One assessment issue is documented here. The model responsible for that assessment and historical frequency are unverified.
+
+In the follow-up on the ordinary web client, a prompt preceded a verified write and a later reply with no prompt produced no second receipt. These are separate observations. A prompt count is meaningful only alongside the app setting and the number of requests actually received. Behavior after the reported setting change was not measured. See the [test record](../CHANGELOG.md#ordinary-web-conversation-with-no-test-instructions-in-the-messages).
