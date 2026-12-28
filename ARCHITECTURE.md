@@ -74,9 +74,11 @@ For a production change, development finishes only after implementation, appropr
 
 ### Partial conversation capture
 
-In ordinary chat, a separate write action can carry the previous completed reply and current message while returning the two reference documents. The model supplies visible text and labels each part as original, excerpt or summary. If the action is unavailable or the turn calls for read-only handling, the existing read remains available. Work sessions, requests to skip saving and messages containing credentials use that read under the starting instructions.
+In ordinary chat and Work, a single authorized request can submit the previous completed reply and current message, in that order, and return both complete references. The model supplies visible text and distinguishes originals, excerpts and summaries. Read-only requests, no-save instructions, credentials, unattended tasks and isolated exercises take the read path. Oversized or unsupported submissions use the existing verified fallback where saving is allowed.
 
-The PC accepts one signed batch per call and uses the existing writer after admission. Repeated identical batches for the same day and available session context share a destination. Without session context, identical messages in different conversations can coincide. A receipt for the references cannot establish that a write finished. Readback checks the saved text. The final reply is outside the batch until another message arrives. [The first production check](CHANGELOG.md#limited-rollout-in-ordinary-chat) covered two short web turns.
+The existing writer processes accepted batches asynchronously. Separate occurrences of identical text can be retained. Redelivery with the same identity is handled separately from a fresh submission. A lost identity can make a retry ambiguous. Check the original operation before resending. Receipt of both references shows neither that a write finished nor that the saved content is factually correct. Explicit saves and important records still require separate readback.
+
+A final reply must be available on a later turn for ordinary capture. Reopening a window can restore its visible text. Moving to another window does not submit it. [The first chat check](CHANGELOG.md#limited-rollout-in-ordinary-chat) and [the later Work check](CHANGELOG.md#work-capture-in-production) cover different conditions.
 
 ### Reading an exchange with two speakers
 

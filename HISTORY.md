@@ -169,6 +169,10 @@ The capture format preserved both speakers, yet retrieval could lose that distin
 
 A separate change made existing monitor events readable. The sample showed process exits. It did not establish why the connections dropped.
 
+## December 28 - Keeping a later identical exchange
+
+The ordinary capture path was extended to Work with its data protections unchanged. Two genuine occurrences can now carry the same words without being merged. A separate lookup checks uncertain delivery. The [production check](CHANGELOG.md#work-capture-in-production) confirmed that a short pair could be saved on request. It left spontaneous capture unresolved. An experiment in making a response depend on current evidence was prepared separately and remains inactive.
+
 ## Evidence and coverage
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.

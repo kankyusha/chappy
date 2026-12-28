@@ -14,6 +14,16 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 28, 2026
 
+### Work capture in production
+
+Following the isolated work below, the combined opening request was enabled for eligible Work conversations across models and reasoning settings. The client entry, connector descriptions, common instructions, conversation procedure and recovery guidance were aligned. Occurrence identification, protection against redelivery, size checks and lookup after interruption shipped together. The existing desktop writer, permissions and manual procedure stayed in place. The deployed module matched its recovery copy, and the updated documents were independently checked after saving.
+
+Three short Web Work inquiries without an explicit tool request completed in 14.83, 13.04 and 17.46 seconds. No corresponding automatic submission could be established from the records checked. These times cannot demonstrate a speed improvement. A separate, explicitly requested operational check finished in 22.90 seconds. One combined request reportedly took 2.07 seconds and returned both current references. The original job and a separate read confirmed persistence, order and exact visible text for the previous completed reply and new message. No permission prompt was observed. Reopening the same chat recovered the previous reply on screen. Opening a window alone is insufficient evidence of a save.
+
+### Proposed behavior changes, pending approval
+
+The draft makes the current references part of deciding how to answer, connects corrections to subsequent action and separates checking a record against its source from checking a write against the submitted text. Seven changes were prepared with reversible wording. The comparison uses existing dated observations and keeps deployment and any later wording change separate. Automatic initiation and long-term performance remain open questions.
+
 ### Isolated Work autosave candidate
 
 The previous combined request could collapse a later identical exchange into an earlier record. The candidate distinguishes occurrences with a per-submission identifier while retaining the original text, speaker order and existing background writer. An original delivery can be retried without duplicating a record. If a fresh request has lost every stable identifier, its relationship to an earlier one is unknown. Look up an uncertain submission before any further write. Oversized inputs retain the verified separate route. Explicit logs and important records retain separate checks.
