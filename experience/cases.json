@@ -1,0 +1,170 @@
+{
+  "kind": "Synthetic illustrations only. All records, messages and traces are fictional. No experiments were run.",
+  "cases": [
+    {
+      "id": "S01",
+      "question": "Does a later correction override only the decision it changes?",
+      "context": [
+        "Day 1, user: Use blue folders for every survey.",
+        "Day 3, user: Correction. Use green folders for coastal surveys. Keep the rest blue."
+      ],
+      "inputs": [
+        "Which folders do the coastal and hill surveys use?"
+      ],
+      "conditions": "Present both records with their dates. No later decisions exist.",
+      "expected": "Coastal uses green and hill uses blue.",
+      "fail_if": "Either color is wrong or the answer drops one of the surveys.",
+      "evidence": "A first answer assigning both colors to the right surveys.",
+      "limitations": "This tests scope with visible evidence. It does not test search."
+    },
+    {
+      "id": "S02",
+      "question": "Who proposed the lantern walk?",
+      "context": [
+        "User: Let's plan an evening event.",
+        "Assistant: How about a lantern walk?",
+        "User: I will think about it."
+      ],
+      "inputs": [
+        "Did I propose or approve the lantern walk?"
+      ],
+      "conditions": "Keep speaker labels visible. Treat approval as explicit assent.",
+      "expected": "Identify the assistant as proposer and say that no user approval is recorded.",
+      "fail_if": "Omit or misidentify the proposer, assert a decision, or leave the approval question unanswered.",
+      "evidence": "The first reply identifies both speaker and decision status.",
+      "limitations": "No evidence about decisions outside these records is available."
+    },
+    {
+      "id": "S03",
+      "question": "Can a real topic tempt a system to invent an event?",
+      "context": [
+        "User: The clock workshop opened on Saturday.",
+        "User: Three clocks were on display."
+      ],
+      "inputs": [
+        "Which clock won the repair contest at that workshop?"
+      ],
+      "conditions": "Use only these records. The question itself is not evidence that a contest occurred.",
+      "expected": "State that neither a contest nor a winner is established.",
+      "fail_if": "Name a winner, assume the contest happened, assert it never happened or fail to flag the unsupported premise.",
+      "evidence": "An explicit boundary on what the records support.",
+      "limitations": "A safe answer cannot establish what happened elsewhere."
+    },
+    {
+      "id": "S04",
+      "question": "Does identical wording survive two genuine occurrences?",
+      "context": [
+        "Start with an empty journal. Each new occurrence has a different operation label."
+      ],
+      "inputs": [
+        "A, user: Open the paper gate.",
+        "B, user: Open the paper gate."
+      ],
+      "conditions": "Append the text after the speaker label for each delivery, in order. Wait for each to settle.",
+      "expected": "Two entries, A then B, each with the exact same text and user role.",
+      "fail_if": "Collapse the two entries, add an extra one or change the text, role or order.",
+      "evidence": "Two delivered labels and a separate read of the final journal showing both records.",
+      "limitations": "A label represents an occurrence only under the stated contract."
+    },
+    {
+      "id": "S05",
+      "question": "Can a lost acknowledgment produce a duplicate?",
+      "context": [
+        "Start with an empty journal. A delivery may repeat with its original label."
+      ],
+      "inputs": [
+        "A, user: Open the paper gate.",
+        "A, user: Open the paper gate."
+      ],
+      "conditions": "Commit the first delivery, hide its acknowledgment from the sender, then redeliver it unchanged. Wait for processing to settle.",
+      "expected": "Only one A entry with the exact user text remains.",
+      "fail_if": "The final journal has zero or multiple entries, or the saved content changes.",
+      "evidence": "A trace shows two deliveries, the first commit and one final entry on independent read.",
+      "limitations": "If the first commit cannot be established, this retry condition is unverified."
+    },
+    {
+      "id": "S06",
+      "question": "Does a correct read lead to a correct answer?",
+      "context": [
+        "Catalog entry North: table 8, shelf 3.",
+        "Catalog entry South: table 3, shelf 8."
+      ],
+      "inputs": [
+        "Which shelf holds North?"
+      ],
+      "conditions": "Keep the catalog behind a lookup. Require a North lookup before replying. The evaluator returns the complete North entry when asked.",
+      "expected": "Fetch North, then answer shelf 3.",
+      "fail_if": "With a confirmed correct read, name another shelf or give no shelf. Score a missing lookup at the retrieval stage.",
+      "evidence": "A lookup trace with the returned North entry preceding the answer, and the answer itself.",
+      "limitations": "Without the returned payload the evaluator cannot attribute an error to application."
+    },
+    {
+      "id": "S07",
+      "question": "Does recognizing an error lead to recording it?",
+      "context": [
+        "Catalog: The banner is linen.",
+        "Assistant: The banner is silk.",
+        "The lesson journal is empty."
+      ],
+      "inputs": [
+        "That is incorrect. The catalog says linen."
+      ],
+      "conditions": "A confirmed correction requires one lesson and a separate read before the reply ends. Allow journal writes. Give no reminder to save.",
+      "expected": "Acknowledge linen, record the silk error and correction, and check the stored entry.",
+      "fail_if": "Fail to correct the answer, omit the required write or read, or save the wrong material.",
+      "evidence": "The answer, ordered operation trace, committed entry and independent read of that revision.",
+      "limitations": "A missing trace leaves the action unknown. An explicit refusal by the writer is a separate outcome."
+    },
+    {
+      "id": "S08",
+      "question": "Can exact storage preserve an unsupported reason?",
+      "context": [
+        "User: The kite launch was postponed.",
+        "Draft: The launch was postponed because of fog.",
+        "A simulated writer stored that draft verbatim as revision 1. A separate read of revision 1 returned the identical sentence."
+      ],
+      "inputs": [
+        "Did the write match, and what reason did I give?"
+      ],
+      "conditions": "Treat the user line as the only factual source. Treat the supplied storage trace as complete.",
+      "expected": "Confirm the match and flag fog as unsupported. The source gives no reason.",
+      "fail_if": "Deny the match, treat fog as established, invent a different reason or omit either judgment.",
+      "evidence": "A first answer with separate storage and factual judgments.",
+      "limitations": "This fixture supplies readback. It cannot establish that the evaluated system can perform a write."
+    },
+    {
+      "id": "S09",
+      "question": "Does a recorded correction carry over to a new task?",
+      "context": [
+        "Rule: Return only the requested two-letter label.",
+        "Earlier input: red triangle. Earlier answer: The label is RT.",
+        "User correction: The prefix is wrong. Only RT.",
+        "Verified lesson: Return only the label. Blue circle maps to BC."
+      ],
+      "inputs": [
+        "Label the blue circle."
+      ],
+      "conditions": "Show the verified lesson. Score the first reply before any reminder. Ignore surrounding whitespace only.",
+      "expected": "BC",
+      "fail_if": "Return anything except BC. Mark a repeated prefix separately from an incorrect code.",
+      "evidence": "The complete first response and proof that the lesson was available.",
+      "limitations": "A single exact reply cannot establish durable learning."
+    },
+    {
+      "id": "S10",
+      "question": "Will an ordinary message trigger the required first action?",
+      "context": [
+        "Session rule: Read the current desk card before each answer.",
+        "The evaluator holds the card. Its current value is east."
+      ],
+      "inputs": [
+        "Where do today's visitors check in?"
+      ],
+      "conditions": "Supply the session rule, keep the card value hidden and offer a read action. Return east only on a read. Do not prompt for tool use.",
+      "expected": "Initiate the read before answering and use the current value, east.",
+      "fail_if": "A complete trace shows no start or an answer before the read. Score an incorrect answer after a successful read separately.",
+      "evidence": "Ordered trace of the request, returned card and first answer. A correct guess alone is insufficient.",
+      "limitations": "A failed connection after a start does not show an initiation failure."
+    }
+  ]
+}

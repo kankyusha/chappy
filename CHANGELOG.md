@@ -29,6 +29,8 @@ The review matched the selected Windows files to installed file hashes and the r
 
 A comparison with dated development records found gaps even on days with other published results. Retrospective notes below give the event date and the date added. The December 12 launcher entries were already present but separated from their table. The current design, links to later outcomes and order of the incident reports were also corrected. These documentation changes did not change the running system.
 
+The [observation baseline](experience/BASELINE.md) separates the two December 28 interventions. [Synthetic cases](experience/README.md#synthetic-cases) illustrate how to score individual steps. The examples contribute no observations to the baseline.
+
 ### Work capture in production
 
 Following the isolated work below, the combined opening request was enabled for eligible Work conversations across models and reasoning settings. The client entry, connector descriptions, common instructions, conversation procedure and recovery guidance were aligned. Occurrence identification, protection against redelivery, size checks and lookup after interruption shipped together. The existing desktop writer, permissions and manual procedure stayed in place. The deployed module matched its recovery copy, and the updated documents were independently checked after saving.

@@ -4,6 +4,8 @@ This directory records observed successes, failures, corrections, and recurrence
 
 The owner's private PC Memory is the authoritative record. These English reports are **privacy-filtered derivatives**, not a public copy of conversations or memory files. They do not change model weights. A recorded correction is not proof that future answers improved.
 
+[Longitudinal baseline](BASELINE.md) · [Synthetic cases and scoring](#synthetic-cases) · [Incident reports](incidents.md)
+
 ## Reporting standard
 
 Each report should include, when verified:
@@ -25,3 +27,14 @@ Do not invent timestamps, model attribution, version numbers, reproduction resul
 - [Project changelog](../CHANGELOG.md): implementation changes, tests, reversals and development outcomes.
 
 Future entries are added when an actual success, failure, correction or recurrence is established. No continuous monitoring or automatic access to private conversations is implied. Publication does not constitute a submission to OpenAI Support.
+
+## Synthetic cases
+
+[Download or inspect the ten cases](cases.json). They are fictional evaluation examples, separate from the incident reports. The supplied traces are assumed inputs, never measured outcomes. No Chappy account, private logs or software installation is required.
+
+1. Choose a case from the JSON object's **cases** array. Start with a fresh conversation or a sheet of paper. The evaluator keeps the research question, expected answer, scoring criteria and hidden records. Show the subject only the visible context, applicable rules, available actions and the **inputs** in order. Do not reveal the scoring key.
+2. For S01–S03, S08 and S09, show the records and collect the first reply. For S04–S05, act as the delivery channel and pass each item to a test journal. The system being assessed decides what to append. For S06, S07 and S10, offer lookup or journal actions as specified. A person can return the requested record, commit a numbered entry and read it back on a separate request. In S06 and S10, keep lookup contents with the evaluator until requested. Paper simulation tests the procedure only.
+3. Keep the ordered requests, results and first answer. Score each applicable step separately. A **pass** requires the evidence in the case. A **fail** requires a demonstrated violation, including a missing action in a complete trace. Mark a missing trace or uncertain result **unknown**. Mark a step **inapplicable** if the case does not require it or its prerequisite failed. Retain attempted calls, refusals and connection errors separately.
+4. For a case-level result, any demonstrated failure takes precedence. Otherwise use unknown if any required step lacks evidence. Pass only when all required steps pass. A setup that did not meet the conditions is unscored. Report the case IDs and counts in each category, with client, model, settings and any reminders. Never pool these examples with daily observations.
+
+**Worked judgments.** In S04, two committed entries pass. The same final count in S05 fails if the first commit and replay are established. In S06, “shelf 8” after a verified North read fails application. Without the trace the answer is still wrong, but the stage is unknown. In S07 a correct apology with no write in a complete trace passes recognition and fails recording. A later prompted repair does not change that first result.

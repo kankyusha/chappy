@@ -87,6 +87,8 @@ For [eligible component updates](ARCHITECTURE.md#approving-a-component-update), 
 
 For instruction adherence, compare the [seven intended behaviors](ARCHITECTURE.md#purpose-oriented-instructions) with [dated observations](experience/incidents.md). The [source map](ARCHITECTURE.md#source-coverage-and-dependencies) explains which parts of the design can be inspected in code.
 
+Start a comparison with the [dated baseline](experience/BASELINE.md), or use the [fictional cases and scoring guide](experience/README.md#synthetic-cases) without private data.
+
 ### Document guide
 
 | Document | What readers will find |
