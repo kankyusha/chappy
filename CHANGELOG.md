@@ -20,7 +20,17 @@ Following the isolated work below, the combined opening request was enabled for 
 
 Three short Web Work inquiries without an explicit tool request completed in 14.83, 13.04 and 17.46 seconds. No corresponding automatic submission could be established from the records checked. These times cannot demonstrate a speed improvement. A separate, explicitly requested operational check finished in 22.90 seconds. One combined request reportedly took 2.07 seconds and returned both current references. The original job and a separate read confirmed persistence, order and exact visible text for the previous completed reply and new message. No permission prompt was observed. Reopening the same chat recovered the previous reply on screen. Opening a window alone is insufficient evidence of a save.
 
-### Proposed behavior changes, pending approval
+### Current evidence in production
+
+The seven changes proposed below are now active. They ask the assistant to use the current references to decide how to answer and handle capture, apply relevant corrections and keep old examples from narrowing current coverage. They connect qualifying feedback to an experience record and an independent check. Decisions are read with later corrections. A record must distinguish the source from interpretation, avoid unsupported history and counts, and be checked against evidence before its stored text is verified.
+
+The client setting and both edited documents matched the approved text on independent reads. Both retrieval paths returned the updated common guidance and the unchanged experience reference in full. The ordinary request count and permission requirements did not change. An interrupted read during preparation was checked by its original identifier. Its result remained unknown, and a read without a write recovered both references.
+
+Two short inquiries in one new Web Work conversation used GPT-6.3 Astra Light without a tool reminder. Both answers distinguished source accuracy from storage accuracy. One displayed connector activity. Neither had a verified matching automatic submission. Completion was observed by 22.56 and 12.40 seconds. The first observation had a gap near completion. These measurements cannot establish a speed gain. A separate prompted check in the same conversation reported one combined call of 1.854 seconds. Completion was observed by 22.71 seconds. The original job and an independent read confirmed both messages in order with exact text. No permission prompt was observed.
+
+Daily evaluation separates the original period, the capture rollout and the later instruction change. It tracks initiation and experience recording separately. These observations support neither a long-term improvement nor attribution to any individual edit.
+
+### Behavior proposal before approval
 
 The draft makes the current references part of deciding how to answer, connects corrections to subsequent action and separates checking a record against its source from checking a write against the submitted text. Seven changes were prepared with reversible wording. The comparison uses existing dated observations and keeps deployment and any later wording change separate. Automatic initiation and long-term performance remain open questions.
 

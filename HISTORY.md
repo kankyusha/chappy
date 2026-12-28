@@ -171,7 +171,7 @@ A separate change made existing monitor events readable. The sample showed proce
 
 ## December 28 - Keeping a later identical exchange
 
-The ordinary capture path was extended to Work with its data protections unchanged. Two genuine occurrences can now carry the same words without being merged. A separate lookup checks uncertain delivery. The [production check](CHANGELOG.md#work-capture-in-production) confirmed that a short pair could be saved on request. It left spontaneous capture unresolved. An experiment in making a response depend on current evidence was prepared separately and remains inactive.
+The ordinary capture path was extended to Work with its data protections unchanged. Two genuine occurrences can now carry the same words without being merged. A separate lookup checks uncertain delivery. The [production check](CHANGELOG.md#work-capture-in-production) confirmed that a short pair could be saved on request. It left spontaneous capture unresolved. The [separately approved wording](CHANGELOG.md#current-evidence-in-production) then made current evidence part of response decisions and distinguished source accuracy from write verification. Both documents and the client setting were checked. A prompted capture succeeded again. The two unprompted inquiries did not establish automatic capture. Everyday use is the next source of evidence.
 
 ## Evidence and coverage
 
