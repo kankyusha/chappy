@@ -12,6 +12,24 @@ The first [implementation snapshot](README.md#follow-a-memory-through-the-code) 
 
 The review matched the selected Windows files to installed file hashes and the relay module to the deployed version. Syntax checks and focused comparisons used isolated inputs. Private identifiers were replaced, and [omitted dependencies](ARCHITECTURE.md#source-coverage-and-dependencies) prevent a full service build from this snapshot. Preparing the snapshot changed no running component.
 
+## December 28, 2026
+
+### Isolated Work autosave candidate
+
+The previous combined request could collapse a later identical exchange into an earlier record. The candidate distinguishes occurrences with a per-submission identifier while retaining the original text, speaker order and existing background writer. An original delivery can be retried without duplicating a record. If a fresh request has lost every stable identifier, its relationship to an earlier one is unknown. Look up an uncertain submission before any further write. Oversized inputs retain the verified separate route. Explicit logs and important records retain separate checks.
+
+The proposed client, connector, common, conversation and recovery instructions align the first action across reasoning levels. Both required documents remain complete. Ordinary preservation would take one synchronous operation instead of three. A separate source lookup, when needed, still adds one. The offline comparison alternated order across 16 pairs. All 32 runs preserved text and attribution and returned both documents. Median synchronous time fell from 7.270 to 5.399 milliseconds with local storage. Interruption tests separated acknowledgement, pending work, completion, failure and an unknown result. Rejected operations stayed rejected. Both forward and reverse changes matched their pinned inputs. No live rollout occurred.
+
+### Checking coordination time separately
+
+A model option visible in a regular Web session and its Work composer was absent in the tested temporary sessions. One preliminary response lacked usable read timings. Four comparable Work responses used a real read and volatile synthetic messages. The two split runs finished in 17.36 and 20.54 seconds. The two single-execution runs finished in 13.04 and 13.63 seconds. Reported gaps between executions totaled 4.47 and 4.92 seconds. Each response used just one real connector read. These measurements cannot establish live write performance or isolate model inference time.
+
+### Observing the first action and experience recording
+
+A temporary fixture recorded initiation and results separately from the answer. Across five independent Web conversations, the baseline and a more explicit completion condition each produced no recoverable start in one trial. Tying an existing evidence label to a returned value produced two verified starts in three trials, including a preference control. Both obtained the complete pair. One outcome remained unobservable. A missing journal alone cannot establish non-execution.
+
+All four correction replies gave the correct pairing. One verified short write and separate read matched the recorded revision. The saved text also inferred an earlier correction without evidence, the detailed record was missing, and a simulated publication read was blocked by a fixture defect. The fixture read was repaired offline and its scope and revision checks were retained. The preference control produced no write. Neither proposed wording change was adopted. Live retrieval and experience rules remain unchanged.
+
 ## December 25, 2026
 
 ### Speaker attribution in saved conversations and clearer process records
