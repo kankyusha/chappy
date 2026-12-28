@@ -39,14 +39,18 @@ The relay and PC use an existing persistent connection. Transporting a request, 
 
 ## A conversation that depends on yesterday
 
-Suppose the owner asks how the machine would be restored. A search can find both an old installer plan and the later decision to rebuild from source. Returning whichever text mentions “recovery” most often could revive an abandoned plan.
+Suppose the owner asks how to restore a replacement PC. The records describe a dedicated installer, a decision to rebuild from source and a later fixed launcher. A search for “recovery” can find all three. Which decision still applies?
 
 1. The assistant requests the current common rules and experience record together. The PC checks access to both sources and rejects a change of snapshot during the read. The reply preserves the full text, path, revision, byte count and content digest of each document under one receipt. The assistant applies the rules first. Clients without the option still read each document separately. The PC can serve a full experience read during unrelated work. An active write, an unfinished transaction or an outstanding save receipt still makes it wait. For a familiar question that the current conversation already resolves, it can answer there.
 2. When the current wording points to earlier work, the assistant can attach the relevant phrase and short context to the combined request or to an individual experience read. The selector consults the cue index and returns up to three references. In the December 19 Windows release, a present comparison or direct ownership question can retain one uniquely matched, visible cue reference at the front when passage matches compete with it. The gateway uses the existing search results and keeps the three-reference limit. The gateway skips this preference when it recognizes historical wording. The [release checks](CHANGELOG.md#a-current-comparison-lost-its-reference-during-retrieval) cover the deployed behavior. The linked source snapshot predates this change. A response without a clue uses the ordinary read. The system receives the context the assistant submits.
 3. The assistant opens the relevant source, reads enough surrounding history to identify the current decision, and checks for later corrections. A general index may be returned alongside a more specific source. If a cue has no suitable link, ordinary document search remains available. Since December 20, eligible Markdown results from text search can identify up to three matching lines with surrounding ranges and a revision for the readable content. A reader can combine overlapping ranges, fetch the relevant lines and compare the returned revision before using them. Results without ranges remain available. The [live checks](CHANGELOG.md#reading-around-a-match) used the existing access rules for both ordinary and historical records. The linked source snapshot predates this change.
-4. The answer can now distinguish three facts: an installer was developed, development ended, and verified private sources and instructions became the recovery method. Reading only the first dated record would miss the change.
+4. The assistant follows the [December 4 decision](CHANGELOG.md#december-45-2026) through the [December 12 revision](CHANGELOG.md#recovery-launcher). Work on the earlier installer stopped. Verified sources remain important. The adopted plan uses a fixed launcher, an approved base and verified incremental patches in order. A later revision requires verification and approval before use. A full recovery on replacement hardware remains untested.
 
-A new conversation has a broader restoration task. The current rules normally start with about three recent conversation windows and seven days of saved PC logs, combining what each supplies and removing overlap. An explicit request can reach further back. Afterward, ordinary exchanges use selective reads. The 90-day reference horizon guides review. It does not erase older originals. Missing windows and excerpts have to be identified as such.
+### Starting a new conversation
+
+A new chat or an ordinary restoration request starts with the immediately preceding conversation. The assistant checks the available history, prefers saved originals from both speakers and retrieves additional records relevant to the question, however old they are. The 90-day review guideline does not limit retrieval. The assistant identifies excerpts and gaps. An explicit request for complete restoration calls for going as far back through both history and saved logs as access and context allow. A specified period, topic or amount takes precedence.
+
+The [December 18 change](CHANGELOG.md#restoring-by-relevance) removed fixed batches of older chats and logs. A smaller starting context leaves more room for the relevant correction and can reduce processing. It also makes the decision to search again important. A missed clue can leave the answer incomplete, and [additional reads take time](CHANGELOG.md#reading-around-a-match).
 
 ## Memory functions in engineering terms
 
@@ -62,11 +66,24 @@ These are functional analogies. Chappy has no anatomical model, simulation of ne
 
 ### Evaluating a lesson in a later conversation
 
-The [BES evaluation](CHANGELOG.md#december-14-2026) uses the existing experience record. An assistant checks whether the same situation arose again, what it did, and what evidence establishes the result. A visible action can leave the outcome unknown. Silence provides no evidence of success. When a failure recurs, the assistant revises the trigger or action that missed the step. The assistant evaluates evidence available in the conversation or an existing result. The process uses no background observer.
+Chappy calls its method for checking whether a recorded lesson changes later behavior the [Brain Education System (BES)](CHANGELOG.md#december-14-2026). An assistant checks whether the same situation arose again, what it did, and what evidence establishes the result. A visible action can leave the outcome unknown. Silence provides no evidence of success. When a failure recurs, the assistant revises the trigger or action that missed the step. The assistant evaluates evidence available in the conversation or an existing result. The process uses no background observer.
 
 ## Writing and restoring memory
 
-A save uses the existing document or creates a new one. A normal conversation log retains the flow, quotes available owner remarks and identifies assistant summaries. A request for the full exchange has a different preservation requirement and must disclose any missing material. An independent read checks the saved text and revision. When another session has changed the document, the writer must account for that change. A timeout calls for checking the original operation and the PC record before considering another write.
+**Manual conversation preservation.** On an explicit request, preserve every available owner message and completed assistant response in scope verbatim, in speaker order. Label any excerpt, sourced summary or reconstruction and mark unavailable turns or ranges. Never fill gaps with invented dialogue. The [December 23 decision](CHANGELOG.md#preserving-both-speakers) changed what counts as a normal log.
+
+**Important memories and experience.** A decision or a qualifying correction needs its own record with evidence, scope and any remaining uncertainty. A transcript alone does not show that the assistant recorded a lesson. Both explicit logging and important saves require actual storage and an independent read of the saved text and revision.
+
+**What the evidence establishes**
+
+| Stage | Evidence | Open question |
+| --- | --- | --- |
+| Submission | The request was accepted for processing. | Did the PC finish the write? |
+| Completion | The original operation reports a completed write. | What is in the saved revision? |
+| Independent verification | A separate read matches the expected revision and content. | Did the writer have support for the text? |
+| Fidelity and factual support | Compare speaker, order and wording with originals, then check each claim against the sources and later corrections. | What remains unknown where the source is missing? |
+
+A faithfully copied statement may itself be mistaken. [One isolated save](CHANGELOG.md#observing-the-first-action-and-experience-recording) passed readback yet described an unsupported prior correction. A concurrent edit requires reconciliation. After a timeout, check the original operation and PC record before considering another write.
 
 Synchronization can legitimately create a later revision with identical content. The correction for a false conflict preserved checks on the expected text and permitted revision relationship. A catalog entry can also lag behind the underlying document. Maintaining one editable catalog with derived topic lists makes these failures easier to diagnose without rewriting the original memory.
 
@@ -74,11 +91,25 @@ For a production change, development finishes only after implementation, appropr
 
 ### Partial conversation capture
 
-In ordinary chat and Work, a single authorized request can submit the previous completed reply and current message, in that order, and return both complete references. The model supplies visible text and distinguishes originals, excerpts and summaries. Read-only requests, no-save instructions, credentials, unattended tasks and isolated exercises take the read path. Oversized or unsupported submissions use the existing verified fallback where saving is allowed.
+In ordinary chat and Work (the task-oriented chat mode), a single authorized request can submit the previous completed reply and current message, in that order, and return both complete references. The model supplies visible text and distinguishes originals, excerpts and summaries. Read-only requests, no-save instructions, credentials, unattended tasks and isolated exercises take the read path. Oversized or unsupported submissions use the existing verified fallback where saving is allowed.
 
 The existing writer processes accepted batches asynchronously. Separate occurrences of identical text can be retained. Redelivery with the same identity is handled separately from a fresh submission. A lost identity can make a retry ambiguous. Check the original operation before resending. Receipt of both references shows neither that a write finished nor that the saved content is factually correct. Explicit saves and important records still require separate readback.
 
-A final reply must be available on a later turn for ordinary capture. Reopening a window can restore its visible text. Moving to another window does not submit it. [The first chat check](CHANGELOG.md#limited-rollout-in-ordinary-chat) and [the later Work check](CHANGELOG.md#work-capture-in-production) cover different conditions.
+Ordinary autosave cannot send the answer being written. If the conversation ends, that final response can remain unsaved. Continuing in the same chat can carry it on the next eligible turn if it is visible. Reopening the chat alone or starting a different one does not submit it. An explicit save can cover the completed text while available. See the [first chat check](CHANGELOG.md#limited-rollout-in-ordinary-chat) and [later Work check](CHANGELOG.md#work-capture-in-production).
+
+### Purpose-oriented instructions
+
+Seven changes entered use on December 28. These are the intended behaviors and evidence to look for in later conversations. [Deployment checks](CHANGELOG.md#current-evidence-in-production) confirmed the changes. Their effect in daily use remains open.
+
+| ID | Problem and intended behavior | Evidence of improvement |
+| --- | --- | --- |
+| B1 | A required action can be skipped. Retrieve current references and use them to decide how to respond and what to preserve. | An unprompted read returns both references and the response follows the applicable saving conditions. |
+| B2 | An old example can narrow a current requirement. Apply the retrieved rule to the case at hand. | A newly covered case receives the required action despite an older, narrower example. |
+| B3 | Acknowledgment can replace action. Record a qualifying correction and verify it. | A matching experience entry and separate read appear without a reminder. |
+| B4 | A correction can be ignored on the next turn. Carry it into later answers and actions. | The next comparable request is handled correctly on the first attempt. |
+| B5 | Old decisions can reappear as current. Check later changes and their scope. | The answer applies the latest relevant correction and preserves exceptions. |
+| B6 | An inference can enter memory as an event. Separate original evidence, established facts and interpretation. | The record identifies support and leaves missing details unknown. |
+| B7 | Exact readback can preserve a false claim. Check factual support separately from storage integrity. | An unsupported claim is caught even when every stored character matches. |
 
 ### Reading an exchange with two speakers
 
@@ -100,7 +131,7 @@ A local receipt can show a pending mirror. The PC checks the resulting recovery 
 
 The PC checks whether the proposed replacement and its starting version are already permitted. For an eligible plan, the relay prepares the exact request for the owner to review. Applying it on the authenticated page binds the decision to that change. The PC checks the decision again before writing, preserves the old version and records the result. A repeated request can recover that result without installing twice.
 
-The owner still controls protected registrations, permission changes, deletion and restricted recovery. An operating system prompt stays under Windows control.
+The owner still controls protected registrations, permission changes, deletion and restricted recovery. The [December 20 change](CHANGELOG.md#four-limited-repairs) removed a manual launch step after approval. An operating system prompt stays under Windows control.
 
 An eligible installed application component can now be replaced without enrolling its name first. The signed plan binds the target, its current revision and the exact replacement. The PC checks the installed file again after restarting. This operation cannot create a component or grant a permission. Protected enrollment still has its own checks. Its receipt and installed definition establish the result if the original request shows an earlier state.
 

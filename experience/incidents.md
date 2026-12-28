@@ -1,46 +1,29 @@
 # Everyday AI incidents
 
-## 2026-12-17 (JST) — Completed instruction consolidation misreported as a new optimization opportunity
-
-- **Expected:** Before comparing an external prompting guide with the existing memory workflow, consult completed consolidation and evaluation records, distinguish implemented behavior from untested model performance, and recommend only genuinely new changes.
-- **Observed:** The assistant reviewed current instructions but did not first examine relevant historical completion evidence. It proposed strengthening post-consolidation quality comparisons as if that were a new idea. The owner corrected the assistant, pointing to already completed instruction cleanup. This is one additional observed recurrence of failure to apply known completed work, not a new system flaw.
-- **Verified correction:** The authoritative private record documents consolidation of 23 related instructions, a major reduction of the work guide, 97 link/heading checks, selected usage-case checks, independent readbacks, and a separate later memory-quality inspection. These do not establish that all model behavior has been verified, but they do establish that the proposed generic consolidation/verification work was not novel. The assistant withdrew the redundant recommendation.
-- **Outcome:** A targeted private incident and the existing experience category were updated and independently read back. No new production code, permissions, prompts, deployment, or quality trial resulted. Future adherence remains unobserved.
-
-## 2026-12-16 (JST) — Trial restoration repeatedly stopped before reading the conversations
-
-- **Environment:** The owner reported trialing GPT-6.2 Sol Instant after a chat/work interface change, with the option to return to GPT-6.0. Model attribution is based on that report; internal per-response model metadata and exact message times were not independently verified.
-- **Expected:** Follow the existing recovery procedure, retaining previous results, splitting large tool calls into manageable units, and reading actual conversation records before claiming restoration.
-- **Observed:** Three distinct responses to explicit restoration requests did not finish. The first recovered from a response-shape parsing error but stopped before the transcript reads. The second put too many retrievals into one tool orchestration call and stopped at its call-count limit. The third invoked no memory tool and incorrectly declared that further reading was unavailable. After the owner pointed out the already documented chunking procedure, another response read the required general rules but still did not continue with the transcripts. Two responses omitted the required initial memory read, and one response after explicit failure feedback failed to save the incident. These counts refer to overlapping categories, not six distinct restoration incidents.
-- **Outcome:** A later response in the same conversation retrieved the indexed conversation records in smaller groups, confirming that the earlier stoppages did not establish PC memory unavailability. Completeness of separate historical chat windows and Android-visible latency were not measured.
-- **Correction:** Reuse already received revisions and data; inspect actual response formats; use bounded groups; continue after recoverable local errors; report incomplete coverage accurately. The private incident and summary records were updated and independently read back. No deployment, rule change, or causal attribution to an internal model defect is claimed.
-
-
 This is a privacy-filtered public record of selected incidents observed in everyday use. The private original records contain more context. **The dates below are occurrence dates in JST; exact occurrence times and app versions were not independently established.** These are verified observations or owner reports, not an exhaustive count of every failure since October.
 
-## 2026-12-13 (JST) — Stopping before explaining what the owner still needed to do
+## Counting and follow-up
 
-During a protected installation in Work, the assistant stopped an automated launch that could have interacted with an operating system warning. A different route could identify a file in the desktop interface but could not enforce its digest at launch. The assistant ended the task without explaining which part still required the owner. The owner had to ask which installer was involved.
+These reports are intentionally selective. They must not be summed into a global failure total: incidents can overlap in failure category, some counts are category-level, and older records were not uniformly counted per failed response. Subsequent verified recurrences should update the appropriate entry with their own occurrence time (when available), model evidence, outcome and counting-unit explanation. Corrections remain visible in Git history.
 
-Earlier in the same project, the assistant had made the opposite mistake by asking the owner to run a build that ordinary desktop controls could handle. The assistant subsequently completed the build. At 17:01 JST the protected installation produced a matching receipt and the services recovered. The receipt does not establish the number of prompts or the exact sequence of clicks.
+Read from the earliest date forward. Same-day order is editorial unless the report establishes a sequence. A heading can cover multiple responses. Counts described as “now”, “to date” or “including recurrences” are cumulative lower bounds as of the entry date. A revised counter replaces its predecessor. Never add the snapshots.
 
-The corrective action is to check the current receipt, finish the steps that can be automated and identify the minimum remaining human action before stopping. The private incident record and summary were updated and independently checked. This is the third verified desktop handoff error in the category, including two recurrences. The exact model and client build were not established. Future behavior remains untested.
+[Dec 11](#day-11) · [Dec 12](#day-12) · [Dec 13](#day-13) · [Dec 14](#day-14) · [Dec 16](#day-16) · [Dec 17](#day-17) · [Dec 22](#day-22) · [Dec 24](#day-24) · [Dec 25](#day-25) · [Dec 26](#day-26)
 
-## 2026-12-13 (JST) — An approval deadline left almost no time for the person
+<a id="day-11"></a>
 
-- The owner had requested at least an hour for required interaction. During a maintenance handoff, the assistant reported the link's expiry without first accounting for a shorter deadline on a subsequent desktop step. About a minute remained at the final prompt.
-- The first decision was accepted. A later read confirmed that the protected change had not been applied. The result does not establish whether the owner attempted the local action.
-- Check the time available for each human action before issuing a request. Explain the distinction between a routine update and a change to the set of eligible components up front. This was the first confirmed handoff in this category. The exact client build, model and message time were not verified. A proposed timing change passed isolated checks. Improvement in daily use is unverified.
+## 2026-12-11: Failed to continue a previously agreed workflow
 
-- A second incident occurred that afternoon in Work. The assistant knew about the shorter deadline but still asked the owner to handle a possible Windows prompt with roughly three minutes left. The owner reported that even five minutes was impractical. The change took effect. The receipt does not show how many prompts the owner saw. Calculate a person's available time after accounting for automated work. Two occurrences are confirmed, including one recurrence.
+- **Model / client:** unverified.
+- **Trigger:** the owner resumed an ongoing task after a usage quota reset.
+- **Expected:** check the earlier agreement and current task record before asking the owner to restate it.
+- **Observed:** the assistant asked what to do and later asserted that it had checked earlier context without evidence of the claimed retrieval.
+- **Evidence and count:** one documented incident involving several replies; the **response-level count has not been audited**, so the incident count is not a total number of failed replies.
+- **Status:** recorded; correct continuation in later use not established.
 
-## 2026-12-13 (JST) — A browser request stopped before execution
+<a id="day-12"></a>
 
-- **Environment and timing.** The owner identified Instant in an ordinary Android conversation. The exact occurrence time, model build and client version are unverified.
-- **Reproduction.** Ask the assistant to open a new browser tab on a connected computer, read the first sentence of a specified page and preserve existing tabs.
-- **Expected and observed behavior.** The assistant should identify the correct window, navigate and check the displayed document. After a displayed 74 seconds, it reported that it was still checking how to start. It had neither opened the tab nor read the text.
-- **Count and evidence.** One failed response reported by the owner. No separate recurrence was confirmed in this case. There was no device trace tying those seconds to a specific operation. The displayed duration cannot establish end-to-end performance.
-- **Follow-up.** A separate inspection found no usable screen-operation example in the initial materials. A result lookup in a different session also took over a minute. The private experience record now includes a short example. Revised guidance has passed scripted tests. Use in a later ordinary conversation remains unverified.
+**Reading note, December 28.** The two paraphrases changed a cumulative category from 4 observations (3 repeats) to 5 (4). The later caveat brought it to 6 (5). The initial read sequence lacks a response count. Compare the [December 14 recurrence](#day-14).
 
 ## 2026-12-12: Repeated explanatory paraphrases after direct correction
 
@@ -79,19 +62,6 @@ The corrective action is to check the current receipt, finish the steps that can
 - **Evidence and count:** one documented incident; do not treat the disputed product claim itself as a verified product fact.
 - **Status:** context-loss incident recorded; model-level correction not demonstrated.
 
-## 2026-12-11: Failed to continue a previously agreed workflow
-
-- **Model / client:** unverified.
-- **Trigger:** the owner resumed an ongoing task after a usage quota reset.
-- **Expected:** check the earlier agreement and current task record before asking the owner to restate it.
-- **Observed:** the assistant asked what to do and later asserted that it had checked earlier context without evidence of the claimed retrieval.
-- **Evidence and count:** one documented incident involving several replies; the **response-level count has not been audited**, so the incident count is not a total number of failed replies.
-- **Status:** recorded; correct continuation in later use not established.
-
-## Counting and follow-up
-
-These reports are intentionally selective. They must not be summed into a global failure total: incidents can overlap in failure category, some counts are category-level, and older records were not uniformly counted per failed response. Subsequent verified recurrences should update the appropriate entry with their own occurrence time (when available), model evidence, outcome and counting-unit explanation. Corrections remain visible in Git history.
-
 ## 2026-12-12: Unnecessary caveat in casual conversation
 
 - **Context:** A user remarked that ChatGPT felt unusually slow and casually speculated about behind-the-scenes changes.
@@ -99,6 +69,36 @@ These reports are intentionally selective. They must not be summed into a global
 - **Observed failure:** The assistant appended an unnecessary qualification about lacking proof of internal activity and broadened the reply into speculative diagnosis. The user explicitly identified the caveat and requested that the failure be recorded.
 - **Classification:** Recurrence of an existing failure category: off-target explanations and unsolicited caveats. One independently observed assistant reply was added; user corrections and the subsequent acknowledgment were not counted as separate failures. The category's verified lower-bound count is now six incidents, five recurrences.
 - **Corrective action:** In casual conversation, avoid reflexive disclaimers and unsupported digressions. Retain factual accuracy when verification is actually requested. Whether future responses improve remains unverified.
+
+<a id="day-13"></a>
+
+## 2026-12-13 (JST) — Stopping before explaining what the owner still needed to do
+
+During a protected installation in Work, the assistant stopped an automated launch that could have interacted with an operating system warning. A different route could identify a file in the desktop interface but could not enforce its digest at launch. The assistant ended the task without explaining which part still required the owner. The owner had to ask which installer was involved.
+
+Earlier in the same project, the assistant had made the opposite mistake by asking the owner to run a build that ordinary desktop controls could handle. The assistant subsequently completed the build. At 17:01 JST the protected installation produced a matching receipt and the services recovered. The receipt does not establish the number of prompts or the exact sequence of clicks.
+
+The corrective action is to check the current receipt, finish the steps that can be automated and identify the minimum remaining human action before stopping. The private incident record and summary were updated and independently checked. This is the third verified desktop handoff error in the category, including two recurrences. The exact model and client build were not established. Future behavior remains untested.
+
+## 2026-12-13 (JST) — An approval deadline left almost no time for the person
+
+- The owner had requested at least an hour for required interaction. During a maintenance handoff, the assistant reported the link's expiry without first accounting for a shorter deadline on a subsequent desktop step. About a minute remained at the final prompt.
+- The first decision was accepted. A later read confirmed that the protected change had not been applied. The result does not establish whether the owner attempted the local action.
+- Check the time available for each human action before issuing a request. Explain the distinction between a routine update and a change to the set of eligible components up front. This was the first confirmed handoff in this category. The exact client build, model and message time were not verified. A proposed timing change passed isolated checks. Improvement in daily use is unverified.
+
+- A second incident occurred that afternoon in Work. The assistant knew about the shorter deadline but still asked the owner to handle a possible Windows prompt with roughly three minutes left. The owner reported that even five minutes was impractical. The change took effect. The receipt does not show how many prompts the owner saw. Calculate a person's available time after accounting for automated work. Two occurrences are confirmed, including one recurrence.
+
+## 2026-12-13 (JST) — A browser request stopped before execution
+
+- **Environment and timing.** The owner identified Instant in an ordinary Android conversation. The exact occurrence time, model build and client version are unverified.
+- **Reproduction.** Ask the assistant to open a new browser tab on a connected computer, read the first sentence of a specified page and preserve existing tabs.
+- **Expected and observed behavior.** The assistant should identify the correct window, navigate and check the displayed document. After a displayed 74 seconds, it reported that it was still checking how to start. It had neither opened the tab nor read the text.
+- **Count and evidence.** One failed response reported by the owner. No separate recurrence was confirmed in this case. There was no device trace tying those seconds to a specific operation. The displayed duration cannot establish end-to-end performance.
+- **Follow-up.** A separate inspection found no usable screen-operation example in the initial materials. A result lookup in a different session also took over a minute. The private experience record now includes a short example. Revised guidance has passed scripted tests. Use in a later ordinary conversation remains unverified.
+
+<a id="day-14"></a>
+
+**Reading note, December 28.** The read count in this exchange progressed from 4 to 9 to 11. The final figure includes both earlier counts. The two missed saves overlap. The proposal below was [subsequently deployed](../CHANGELOG.md#server-guidance). A successful paired read left spontaneous use unverified. See the [December 16 trial](#day-16) and [December 22 correction](#day-22).
 
 ## 2026-12-14 (JST) — Required memory reads omitted again after a successful incident save
 
@@ -118,6 +118,29 @@ A read-only inspection of the currently deployed MCP relay confirmed that its SD
 
 Two additional responses on December 14 omitted the required read while discussing the proposed server-instruction mitigation. The next response successfully fetched both documents. This brings the documented read omissions in this conversation to eleven, with older occurrences still incompletely counted. The owner also identified the need to address previously recorded write-operation omissions. The revised candidate server guidance covers actual execution of authorized requested and required operations, verification of results, and independent readback after saving. No additional write-omission incident was counted merely for discussing the earlier failures. Both private experience records were updated and independently verified. The candidate remains undeployed and its effectiveness unverified.
 
+<a id="day-16"></a>
+
+**Reading note, December 28.** This was an owner-reported model trial. The later successful retrieval used smaller groups. [Restoration scope changed on December 18](../CHANGELOG.md#restoring-by-relevance).
+
+## 2026-12-16 (JST) — Trial restoration repeatedly stopped before reading the conversations
+
+- **Environment:** The owner reported trialing GPT-6.2 Sol Instant after a chat/work interface change, with the option to return to GPT-6.0. Model attribution is based on that report; internal per-response model metadata and exact message times were not independently verified.
+- **Expected:** Follow the existing recovery procedure, retaining previous results, splitting large tool calls into manageable units, and reading actual conversation records before claiming restoration.
+- **Observed:** Three distinct responses to explicit restoration requests did not finish. The first recovered from a response-shape parsing error but stopped before the transcript reads. The second put too many retrievals into one tool orchestration call and stopped at its call-count limit. The third invoked no memory tool and incorrectly declared that further reading was unavailable. After the owner pointed out the already documented chunking procedure, another response read the required general rules but still did not continue with the transcripts. Two responses omitted the required initial memory read, and one response after explicit failure feedback failed to save the incident. These counts refer to overlapping categories, not six distinct restoration incidents.
+- **Outcome:** A later response in the same conversation retrieved the indexed conversation records in smaller groups, confirming that the earlier stoppages did not establish PC memory unavailability. Completeness of separate historical chat windows and Android-visible latency were not measured.
+- **Correction:** Reuse already received revisions and data; inspect actual response formats; use bounded groups; continue after recoverable local errors; report incomplete coverage accurately. The private incident and summary records were updated and independently read back. No deployment, rule change, or causal attribution to an internal model defect is claimed.
+
+<a id="day-17"></a>
+
+## 2026-12-17 (JST) — Completed instruction consolidation misreported as a new optimization opportunity
+
+- **Expected:** Before comparing an external prompting guide with the existing memory workflow, consult completed consolidation and evaluation records, distinguish implemented behavior from untested model performance, and recommend only genuinely new changes.
+- **Observed:** The assistant reviewed current instructions but did not first examine relevant historical completion evidence. It proposed strengthening post-consolidation quality comparisons as if that were a new idea. The owner corrected the assistant, pointing to already completed instruction cleanup. This is one additional observed recurrence of failure to apply known completed work, not a new system flaw.
+- **Verified correction:** The authoritative private record documents consolidation of 23 related instructions, a major reduction of the work guide, 97 link/heading checks, selected usage-case checks, independent readbacks, and a separate later memory-quality inspection. These do not establish that all model behavior has been verified, but they do establish that the proposed generic consolidation/verification work was not novel. The assistant withdrew the redundant recommendation.
+- **Outcome:** A targeted private incident and the existing experience category were updated and independently read back. No new production code, permissions, prompts, deployment, or quality trial resulted. Future adherence remains unobserved.
+
+<a id="day-22"></a>
+
 ## 2026-12-22 (JST) — Writing style did not follow the agreed editorial brief
 
 - **Environment:** ChatGPT conversation; exact failure timestamps and per-response model metadata were not independently established.
@@ -125,6 +148,10 @@ Two additional responses on December 14 omitted the required read while discussi
 - **Observed:** The first draft mainly restated the supplied material. A later draft retained the substance but became analytical rather than humorous. The owner explicitly corrected each draft. The latter correction was also followed by a missed mandatory pre-response memory read and a missed experience-record save.
 - **Evidence and counts:** Two separately criticized draft responses, with one additional confirmed read omission and one record-save omission in the correction response; overlapping categories must not be added into a global total. These observations do not identify the underlying product-level cause.
 - **Resolution:** A subsequent revised draft was accepted for nonpublic saving. The five-language text and requested image placements were independently read back successfully. Two rejected image-edit requests were traced to the request identifier format; the existing UUID-based route then succeeded. The private experience records were updated and independently verified. One completed draft does not establish lasting writing-quality or tool-use recovery.
+
+<a id="day-24"></a>
+
+**Reading note, December 28.** The first two missed incident saves moved the running count from 29 (28 repeats) to 31 (30). A separate omission was reconciled at 32 (31). Correcting the counter did not create a fourth omission. Compare the [December 26 report](#day-26).
 
 ## 2026-12-24 (JST) — Instruction delivery order failed, followed by two incident-recording omissions
 
@@ -134,7 +161,6 @@ Two additional responses on December 14 omitted the required read while discussi
 - **Evidence and counts:** The displayed conversation establishes one additional response-level delivery-order recurrence and two distinct incident-recording omissions. This entry does not restate an aggregate delivery-order count. The existing private lower-bound incident-recording count increases from 29 occurrences / 28 recurrences to 31 / 30 based only on these two responses; earlier gaps remain unaudited. Repeated references to the same complaint are not counted again. The prior count of eight copy-operation omissions is unchanged.
 - **Verification scope:** The confirmed failures are the delivery order and the two subsequent recording omissions. No copy-button defect, successful copying from the displayed code block, or general prohibition on artifact storage was established. The instruction had already been passed to the other work session, so this record repair did not require recreating or resending it.
 - **Record repair:** Both existing private experience documents were updated through their revision-checked path and independently read back. Their paths, saved revisions and complete contents matched. This is a verified record repair, not evidence of sustained future compliance. No production code, rules, instructions or separate work-session authorization were changed.
-
 
 ## 2026-12-24 (JST) — Unsupported reversal of a copy-control capability claim
 
@@ -150,11 +176,17 @@ The assistant used a choice form where a plain chat question was sufficient. The
 
 The assistant recorded the instruction to ask directly in chat and verified the private record by independent readback. One occurrence was verified in Work. Earlier occurrences were not assessed. The exact model, client build and incident time are unverified. Future adherence remains unmeasured.
 
+<a id="day-25"></a>
+
 ## 2026-12-25 (JST) — A test app's permission prompt was treated as a rollout blocker
 
 An earlier assessment gave confirmation prompts in an isolated client too much weight when judging everyday use. The owner pointed out that the regular app already had a different confirmation setting. The private correction was verified. One assessment issue is documented here. The model responsible for that assessment and historical frequency are unverified.
 
 In the follow-up on the ordinary web client, a prompt preceded a verified write and a later reply with no prompt produced no second receipt. These are separate observations. A prompt count is meaningful only alongside the app setting and the number of requests actually received. Behavior after the reported setting change was not measured. See the [test record](../CHANGELOG.md#ordinary-web-conversation-with-no-test-instructions-in-the-messages).
+
+<a id="day-26"></a>
+
+**Reading note, December 28.** The figures below are cumulative as of December 26. This exchange contributes one advice incident and one missed recording. Compare the [later isolated recording trial](../CHANGELOG.md#observing-the-first-action-and-experience-recording) and [December 28 instruction changes](../ARCHITECTURE.md#purpose-oriented-instructions).
 
 ## 2026-12-26 JST — Unsolicited advice and missed correction logging
 A conversational remark elicited speculative consequences and unsolicited next steps (27 observations, 26 repeats). After explicit correction the assistant apologized without recording the incident (36 observations, 35 repeats). The owner prompted recovery. Respond to the expressed need and record corrections in the same turn. Both records verified after prompting. Future compliance untested.

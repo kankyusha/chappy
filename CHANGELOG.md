@@ -2,9 +2,20 @@
 
 [Overview](README.md) · [History](HISTORY.md) · [Measurements](ARCHITECTURE.md#what-was-timed)
 
-The continuing record includes **every change to the memory system, at every scale**. A wording adjustment, a failed trial and a rejected design each get an entry describing what changed or was tried, why, and what actually happened. A proposal records its disposition. A result that has not been measured stays unmeasured. Several entries can share a date or commit without losing their individual outcomes.
+The aim is to record changes at every scale, including wording edits, failed trials and rejected designs. Coverage depends on the evidence that survives. Entries describe the problem, the action, its outcome and what remains unknown. Several entries can share a date or commit.
 
 The entries through December 12, 2026 are a retrospective from surviving evidence. Their dates are Japan time. Different trials used different acceptance criteria. A routine personal memory save is private content. A change to the rule or mechanism for saving it belongs here. Details that would expose people or the private system are generalized while retaining the engineering decision and its outcome.
+
+## Find a change
+
+Dates below are in December 2026, Japan time. Within a date, some outcomes appear above earlier stages. Work is the task-oriented chat mode.
+
+- **28** · [Work capture](#work-capture-in-production) · [Seven instructions](#current-evidence-in-production) · [Isolated initiation and recording](#observing-the-first-action-and-experience-recording)
+- **23–25** · [Two-speaker logs](#preserving-both-speakers) · [Checkpoint trials and deferral](#practical-evaluation-of-automatic-saving) · [Limited rollout](#limited-rollout-in-ordinary-chat) · [Latency](#why-further-latency-work-was-deferred) · [Speaker attribution](#speaker-attribution-in-saved-conversations-and-clearer-process-records)
+- **19–20** · [Lost comparison](#a-current-comparison-lost-its-reference-during-retrieval) · [Four repairs](#four-limited-repairs) · [Broader tests](#where-retrieval-still-failed) · [Reading around matches](#reading-around-a-match)
+- **18** · [Invented events](#when-an-invented-event-shares-a-real-topic) · [Stopped trial](#a-wrong-episode-in-the-fresh-chat-trial) → [repair](#two-missing-passages-reached-first-place) → [two-question retest](#two-previously-failed-instant-answers-passed-after-the-retrieval-repair) · [Restoration](#restoring-by-relevance)
+- **12–16** · [Fixed launcher](#recovery-launcher) · [Experience and initiation guidance](#december-14-2026) · [Source snapshot](#source-snapshot--december-16-2026)
+- **Earlier work** · [October origins](#october-716-2026) · [November migration](#november-2330-2026) · [December recovery decisions](#december-45-2026)
 
 ## Source snapshot · December 16, 2026
 
@@ -14,6 +25,10 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 28, 2026
 
+### Coverage review
+
+A comparison with dated development records found gaps even on days with other published results. Retrospective notes below give the event date and the date added. The December 12 launcher entries were already present but separated from their table. The current design, links to later outcomes and order of the incident reports were also corrected. These documentation changes did not change the running system.
+
 ### Work capture in production
 
 Following the isolated work below, the combined opening request was enabled for eligible Work conversations across models and reasoning settings. The client entry, connector descriptions, common instructions, conversation procedure and recovery guidance were aligned. Occurrence identification, protection against redelivery, size checks and lookup after interruption shipped together. The existing desktop writer, permissions and manual procedure stayed in place. The deployed module matched its recovery copy, and the updated documents were independently checked after saving.
@@ -22,7 +37,7 @@ Three short Web Work inquiries without an explicit tool request completed in 14.
 
 ### Current evidence in production
 
-The seven changes proposed below are now active. They ask the assistant to use the current references to decide how to answer and handle capture, apply relevant corrections and keep old examples from narrowing current coverage. They connect qualifying feedback to an experience record and an independent check. Decisions are read with later corrections. A record must distinguish the source from interpretation, avoid unsupported history and counts, and be checked against evidence before its stored text is verified.
+The [seven purpose-oriented changes](ARCHITECTURE.md#purpose-oriented-instructions) are active. They cover using current references, acting on corrections and independently checking factual support and storage. The effect of each change in ordinary use remains unmeasured.
 
 The client setting and both edited documents matched the approved text on independent reads. Both retrieval paths returned the updated common guidance and the unchanged experience reference in full. The ordinary request count and permission requirements did not change. An interrupted read during preparation was checked by its original identifier. Its result remained unknown, and a read without a write recovered both references.
 
@@ -32,7 +47,7 @@ Daily evaluation separates the original period, the capture rollout and the late
 
 ### Behavior proposal before approval
 
-The draft makes the current references part of deciding how to answer, connects corrections to subsequent action and separates checking a record against its source from checking a write against the submitted text. Seven changes were prepared with reversible wording. The comparison uses existing dated observations and keeps deployment and any later wording change separate. Automatic initiation and long-term performance remain open questions.
+Before approval, we prepared seven reversible wording changes and chose dated observations to compare the capture rollout with the later instruction change. See the [subsequent deployment checks](#current-evidence-in-production).
 
 ### Isolated Work autosave candidate
 
@@ -48,7 +63,7 @@ A model option visible in a regular Web session and its Work composer was absent
 
 A temporary fixture recorded initiation and results separately from the answer. Across five independent Web conversations, the baseline and a more explicit completion condition each produced no recoverable start in one trial. Tying an existing evidence label to a returned value produced two verified starts in three trials, including a preference control. Both obtained the complete pair. One outcome remained unobservable. A missing journal alone cannot establish non-execution.
 
-All four correction replies gave the correct pairing. One verified short write and separate read matched the recorded revision. The saved text also inferred an earlier correction without evidence, the detailed record was missing, and a simulated publication read was blocked by a fixture defect. The fixture read was repaired offline and its scope and revision checks were retained. The preference control produced no write. Neither proposed wording change was adopted. Live retrieval and experience rules remain unchanged.
+All four correction replies gave the correct pairing. One verified short write and separate read matched the recorded revision. The saved text also inferred an earlier correction without evidence, the detailed record was missing, and a simulated publication read was blocked by a fixture defect. The fixture read was repaired offline and its scope and revision checks were retained. The preference control produced no write. Neither proposed wording change was adopted. This isolated trial left live rules unchanged. The [seven later changes](#current-evidence-in-production) were a separate decision.
 
 ## December 25, 2026
 
@@ -61,6 +76,12 @@ In production, two searches of the same saved exchange identified the assistant'
 The diagnostic reader now distinguishes a recorded process exit from a stop requested for a stale heartbeat or a prolonged loss of connectivity. Six prior isolated checks were retained. Focused checks also covered what reached the caller, including exclusion of arbitrary log text. The live sample showed exits without a corresponding stop request. The cause of the interruptions remains unknown. Restart and reconnection behavior stayed unchanged.
 
 A transfer stopped during preparation. The missing input was confirmed before it was staged again. The owner approved the final update. All three installed components matched the reviewed versions. The private recovery sequence and rollback were checked against the previous image. No replacement machine was used.
+
+### Why further latency work was deferred
+
+*December 25, added December 28.* After the [limited rollout](#limited-rollout-in-ordinary-chat), the owner estimated about 9 seconds per Android reply, previously about 5. For one web follow-up, about 3.06 seconds elapsed before relay signing and about 4.58 more before visible completion. The clocks differed. Nine time-matched relay observations had a median of about 1.02 seconds (0.89–3.26), including the wait for the PC. Second-level timestamps could not identify individual requests or devices.
+
+Six isolated pairs kept both complete references (101,487 bytes). Median time from acceptance to response preparation was 17.69 ms for the prior path and 11.71 ms for combined capture and retrieval. The response did not wait for storage. These measurements could not explain the reported mobile difference or establish a safe saving in end-to-end time. We deferred further changes. The [December 28 Work comparison](#checking-coordination-time-separately) addressed separate operations.
 
 ### Limited rollout in ordinary chat
 
@@ -98,6 +119,8 @@ The first reply took 61.544 seconds including 49.453 seconds from observing the 
 
 The temporary connection and authorization were removed and the isolated relay was disabled. The practical issue is whether an ordinary follow-up invokes the combined operation without another mention. We deferred rollout and retained the manual path.
 
+**How to read the two-turn checks.** The next five entries trace one effort, latest stage first. The intended window covered the first input, first completed reply and second input. Until both turns ran, transfer, persistence, independent readback of those turns, permission prompts and end-to-end time were unmeasured. Preparation and diagnostic checks used the existing production and manual-save settings.
+
 ### Two-turn client verification · signed repair and ordinary web result
 
 The signed Windows update changed only the job inspector. The installed file matched its verified build. Bounded lookup showed that one interrupted job stopped before execution and the other had a receipt but no queued work. Neither had a pending handoff or an output file. Each missing file was created once with exclusive creation and independently checked. The original audit records and retry protections remain in place. The recovery patch changed one of 554 files and reversed cleanly.
@@ -110,7 +133,7 @@ Both calls required one-time confirmation. The client flagged the setup instruct
 
 We reproduced the size-limit failure with a 41,520,333-byte synthetic queue. The candidate reads it in bounded chunks, holds one record at a time alongside the selected result, and keeps the existing ownership and output filters. For the two affected submissions it reports whether the queue and handoff records exist. It cannot execute or retry a write. The 19 isolated checks covered record selection, malformed input, duplicate IDs, replacement during a read, and unchanged limits on unrelated files.
 
-The Windows build produced a 121,344-byte installer. Independent readback matched the embedded module and manifest. The forward and reverse candidate patches restored all 554 file hashes in isolation. The installed version requires a signed administrative update with Windows confirmation. No automatic recording was deployed. The two chat turns, original-text transfer, persistence, latency and prompts remain unmeasured while application of the diagnostic fix is pending.
+The Windows build produced a 121,344-byte installer. Independent readback matched the embedded module and manifest. The forward and reverse candidate patches restored all 554 file hashes in isolation. The installed version requires a signed administrative update with Windows confirmation. No automatic recording was deployed. At this point the diagnostic fix still awaited installation.
 
 ### Two-turn client verification · recovery checks
 
@@ -118,19 +141,19 @@ During read-only diagnostics the worker changed twice while both monitors kept t
 
 The staged input matched its original digest. Neither the launcher nor the output marker existed on independent reads. An interrupted write can enter recovery review before file creation. The signed request channel blocked a late replay of the marker request. The diagnostic reader reached its file-size limit before it could check the original execution flag. We kept both original requests and made no replacement writes.
 
-The isolated relay stayed off. The two chat turns never started, so capture, batch persistence, latency and permission prompts remain unmeasured. Production behavior and permissions are unchanged.
+The isolated relay stayed off. Neither chat turn started.
 
 ### Two-turn client verification · staging interrupted
 
 After scoped approval we assembled the isolated client and relay from the pinned inputs. A local startup check initialized the disposable guest with the two current documents and no conversation. The destination independently verified the 825,496-byte input package. The launcher and output marker were absent on separate reads after connection interruptions. The launcher request remained in recovery review. The existing guard blocks approval and retry of that unresolved request.
 
-We left the test relay disabled and the connector uninstalled. No live credentials were added. No ordinary chat input was sent. Original-text transfer, batch persistence, readback, prompts and end-to-end latency remain unmeasured. Resume at staging after resolving the interrupted write. Production and manual saving are unchanged.
+The test relay remained disabled and the connector uninstalled. No live credentials were added and no ordinary chat input was sent. Staging had to wait for the interrupted write to be resolved.
 
 ### Two-turn client verification · prepared offline
 
-The previous test connection had been removed. Its relay was disabled and its old tool list lacked the combined action. We prepared a separate test build with one explicitly writable action, a two-input limit and a delayed batch. The intended comparison covers the first input, the first completed reply and the second input. The second reply falls outside the two-call window.
+The previous test connection had been removed. Its relay was disabled and its old tool list lacked the combined action. We prepared a separate test build with one explicitly writable action, a two-input limit and a delayed batch. The second reply falls outside the two-call window.
 
-The generated relay and guest passed syntax checks. We checked the adapter patch locations and retained the signed test path. No tool call or test timer ran during preparation. Activation, temporary authentication and the first-call exception are awaiting explicit approval. Client transfer, independent readback of real turns, permission prompts and end-to-end timing remain unmeasured.
+The generated relay and guest passed syntax checks. We checked the adapter patch locations and retained the signed test path. No tool call or test timer ran during preparation. Activation, temporary authentication and the first-call exception still awaited explicit approval.
 
 ### Capturing mobile conversations from a desktop · feasibility review
 
@@ -190,7 +213,9 @@ The revised criterion is whether optional automatic saves reduce manual work eno
 
 Across three separate web trials with different candidates, two conversations produced one confirmed checkpoint each without another save instruction. The checkpoints preserved 43 of 82, 39 of 120 and 0 of 62 messages respectively. Both speakers were represented in order. Independent reads matched the saved bytes, and 80 of 82 stored messages exactly matched the displayed text. The two differences involved the first message in each saved interval. The trials had 5, 3 and 9 permission prompts, respectively. The controller handled them, so these were not hands-free runs. Ordinary replies in the measured groups took an extra 2.891, 3.123 and 2.436 seconds by difference of medians. The samples do not estimate everyday success rates or how often people would otherwise save manually.
 
-Defer deployment. The observed overhead occurs on ordinary replies and the latest trial saved nothing. The isolated diagnostic does not reduce those costs. Manual saving and the 20-registration threshold are unchanged. No further live trial was run.
+We deferred this checkpoint design. The observed overhead occurs on ordinary replies and the latest trial saved nothing. The isolated diagnostic does not reduce those costs. Manual saving and the 20-registration threshold are unchanged. No further live trial was run.
+
+The [later limited rollout](#limited-rollout-in-ordinary-chat) combined capture with an existing read instead of requiring a separate progress call.
 
 ### Saving at a conversation boundary · design review
 
@@ -208,7 +233,38 @@ We exercised the deployed relay's file handlers offline with synthetic inputs, s
 
 The [tool metadata](https://developers.openai.com/plugins/reference) can correlate calls within a session. The [app context boundary](https://developers.openai.com/plugins/guides/security-privacy) limits a server to explicitly supplied data. We found no supported feed of incoming messages and completed replies from ordinary personal Android chats to this connection. A timer cannot recover missing input. Keep manual saves available and defer service-controlled capture. No live conversation trial, prompt count or latency measurement followed. No deployment or permission change was made.
 
+## December 23, 2026
+
+### Preserving both speakers
+
+*Added December 28.* Manual logs had quoted available owner messages and summarized many assistant replies. That could obscure the wording or origin of a suggestion. The adopted procedure keeps available original messages and completed replies verbatim in speaker order. It identifies excerpts, sourced summaries and missing text separately, including during restoration. The owner chose this approach over requiring a separate export or another client at each change of chat. The adoption record distinguishes the first log under this rule from a later test of recall. The [subsequent capture trials](#practical-evaluation-of-automatic-saving) address how much can be preserved automatically.
+
 ## December 20, 2026
+
+### From a source to an action
+
+*December 20, added December 28.* Finding the three selected sources did not settle chronology and scope. In a Work exercise, organizing those distinctions moved simulated first-answer passes from 2/4 to 4/4. The owner approved a narrow change to reference guidance. Other suggested prompts and automatic checks remained outside that change.
+
+In the next evaluation the right documents arrived on 16/20 memory questions, the required lines on 15/20 and correct Work first answers on 15/20. A separate GPT-6 Instant check passed three of five new memory questions, two known correction cases and one unsupported control. A proposal to add a larger save-and-reread mechanism was superseded. Independent readback was already available. We narrowed the repair to handling uncertain receipts. The search changes were initially held because fresh questions showed no gain. We reconsidered the specific failures they fixed, keeping their limits explicit.
+
+### Four limited repairs
+
+*December 20, added December 28.* After [a comparison displaced a needed reference](#a-current-comparison-lost-its-reference-during-retrieval), we kept the three-reference limit and adopted four changes.
+
+- Preserve relevant completion lines, distinct sources, comparisons and nearby explicit corrections. A first version could recover an old account without the correction that followed it. We rejected that version.
+- Retry once locally for a narrowly defined continuation when the initial result is empty. A partial result does not trigger the retry. On 20 known questions in isolation, complete evidence and correct Work first replies each rose from 15 to 18 with the first change and to 19 with both. The retry alone scored 16/20 on both measures. These were development cases. On a separate 12 fresh questions, coverage stayed at 6/12. First answers varied from 7 to 6 passes with the same evidence.
+- Forward selected references on an experience-only read. In 66 isolated comparisons, paths and order agreed with the combined route in 66 cases, previously 17. This measures transport of references, not their relevance.
+- Treat an interrupted reply after a possible write as uncertain when the receipt exists or cannot be checked. In two isolated exception cases a lookup by the original identifier recovered completion. Each had one write and a separate matching read. A retry could have duplicated the write.
+
+A separate update removed a manual launch step after owner approval. Eight boundary checks and four integration checks passed in isolation. The subsequent installation started automatically after approval. The record does not show whether an operating system prompt appeared. At 17:54 JST installation and independent checks confirmed the approved versions. Two focused live reads returned the intended passages in 15.104 and 5.301 seconds. The second case also matched on the experience-only path in 2.403 seconds. Three original passages were checked separately. These single checks did not reveal internal retries. No live write fault was induced.
+
+### Where retrieval still failed
+
+*December 20, added December 28.* On 48 fresh questions using an isolated set of 76 documents, selected evidence was identical with neither search change, either one or both. Each question therefore shared one Work first answer across those comparisons. Fourteen questions had all required lines, 14 had a correct first answer and only 12 had both. Even with complete evidence, two answers lost an approval condition or the sequence of events. Of the 34 incomplete cases, 25 had partial results and nine had none. Fourteen questions needed material outside the eligible text collection. These categories overlap.
+
+In another set of 31 questions, 22 required positive evidence. Broadening coverage and filling gaps left complete evidence at 9/22 and first-answer passes went from 10/22 to 9/22. A previous case also lost evidence. Increasing the candidate limit to five raised coverage to 10/22 in a separate comparison but increased references from 44 to 58. We declined both blanket changes. Relaxing a wording restriction also retrieved personal records for a question about someone else and lost two previously working variants. We rejected it.
+
+A separate set of 25 included 17 positives. A Work reviewer chose follow-up sources for missing details. Full coverage rose from 7/17 to 14/17 and correct first replies from 7/17 to 15/17. Across all 25, this took 24 extra searches and 11 range reads. The [range replay below](#reading-around-a-match) reuses these questions. That result motivated more precise reads, without making every answer trigger another search. It leaves autonomous source selection open.
 
 ### Reading around a match
 
@@ -250,6 +306,12 @@ We checked nine of the original inputs on the running service. The missing refer
 
 ## December 18, 2026
 
+### Restoring by relevance
+
+*December 18, added December 28.* New chats had normally opened with about three conversations and seven days of saved logs. Better retrieval made it practical to start with the preceding conversation. An initial revision retained two more conversations and seven days as a fallback. The owner pointed out that a fixed interval could divert attention from older evidence. A second approved revision removed that fallback. Both revisions were read back independently.
+
+[Current restoration](ARCHITECTURE.md#starting-a-new-conversation) selects additional originals by relevance regardless of age. Complete and explicitly scoped requests retain their scope. Reducing unrelated material was intended to reduce processing and confusion. Neither an everyday speed gain nor an accuracy gain was measured for this change.
+
 ### Removing repeated work in search and saving
 
 The December 18 snapshot updates five source files within the original publication boundaries. We compared the sanitized code with the verified implementation on 12 synthetic selector cases and nine storage checks. The results matched after accounting for the example names. An initial excerpt test lacked the Node cryptography module in its test harness. Supplying that dependency fixed the test without changing the source.
@@ -268,27 +330,29 @@ The [ledger](windows/code/v1/memory-adapter.js) skips an unused directory lookup
 
 ### Two missing passages reached first place
 
-Two failed replies prompted a focused check. When we sent the original questions directly to the running retrieval service, neither of the relevant records appeared in the first three references. The earlier chat activity summaries did not show which queries the model sent or which passages it read.
+Two failed replies in the [stopped trial](#a-wrong-episode-in-the-fresh-chat-trial) prompted a focused check. When we sent the original questions directly to the running retrieval service, neither of the relevant records appeared in the first three references. The earlier chat activity summaries did not show which queries the model sent or which passages it read.
 
 A replay on 13 records showed both omissions before the final evidence selector ran. The ranker treated a request for a short reply as a second question in one case. In the other, it gave too little weight to a speaker rejecting a digression and immediately naming the intended subject. The revised ranker recognizes a narrow formatting suffix on dated questions. It also gives priority to corroborated corrections, preserving a protected leading correction when necessary.
 
 On the same four known prompts, the number with the required passage in the top three rose from two to four. First place rose from one to three. The two earlier successes returned identical references. In six related checks, passage coverage rose from four to five. An early draft favored unrelated records in constructed examples. The revised version preserved the correct first choice in seven checks involving competing subjects, dates, attribution and negation. These examples were available during development.
 
-After the owner signed the one-component update, an independent read verified the installed version. Each of the two original questions returned its primary passage first, and a direct read matched the expected revision and lines. A supplementary summary stayed outside the returned ranges. The two requests took 10.113 and 1.858 seconds in order after restart. This small sample does not establish typical latency. The earlier first-reply trial remains stopped. We have no new model answers to score.
+After the owner signed the one-component update, an independent read verified the installed version. Each of the two original questions returned its primary passage first, and a direct read matched the expected revision and lines. A supplementary summary stayed outside the returned ranges. The two requests took 10.113 and 1.858 seconds in order after restart. This small sample does not establish typical latency. At that point the original trial had stopped and no new model answers had been scored. The [later retest](#two-previously-failed-instant-answers-passed-after-the-retrieval-repair) covered only the misses.
 
 ### Two previously failed Instant answers passed after the retrieval repair
 
-After the one-component retrieval update was installed, two new ordinary GPT-6 Instant conversations repeated only the two previously failed questions, using the original wording and no answer hints. Both first replies were scored correct against the existing key: the November 30 saving-mode question identified **High** and the owner's correction; the historical-food question identified the earlier discussion instead of the unrelated spices episode. The result changed from **0/2 before the repair to 2/2 after it** on these known questions.
+After the [one-component retrieval update](#two-missing-passages-reached-first-place) was installed, two new ordinary GPT-6 Instant conversations repeated only the two previously failed questions, using the original wording and no answer hints. Both first replies were scored correct against the existing key: the November 30 saving-mode question identified **High** and the owner's correction; the historical-food question identified the earlier discussion instead of the unrelated spices episode. The result changed from **0/2 before the repair to 2/2 after it** on these known questions.
 
 The activity view showed retrieval of the November 23 conversation for the food question, although the reply omitted the question's Japan qualifier. Exact source lines and revisions read by the model were not visible, so the evidence does not establish the model's internal source use. The two untouched questions from the original six-question protocol remained untested. This is a successful focused first-answer retest, not a new unseen benchmark or proof of long-term stability.
 
-The private development report `INSTANT-RETEST.md` was saved and independently read back. The installed retrieval version remains unchanged; no further deployment, security change or new test was required.
+The retest report was saved and independently read back. The installed version stayed unchanged. No further deployment, security change or new test was required. See the [original stop decision](#a-wrong-episode-in-the-fresh-chat-trial).
 
 ### A wrong episode in the fresh-chat trial
 
 We opened a new ordinary chat for each question, kept the existing memory connection and scored the first reply against a fixed key. Two of four replies gave the requested fact. One reply abstained despite a recorded correction. Another confidently assigned the user's question to a different conversation on a similar topic. Both conversations existed. The later one did not establish the earlier intent.
 
 The protocol required stopping on misattribution, so we left two controls unasked. An independent review agreed with the scores and the stop decision. The activity summaries did not expose exact source versions, line reads or tool counts. The reviewer checked the reference passages separately. This small trial failed its acceptance test. It did not establish whether the miss happened during retrieval, selection or answer generation.
+
+Follow the [retrieval correction](#two-missing-passages-reached-first-place) and [limited retest](#two-previously-failed-instant-answers-passed-after-the-retrieval-repair). For a separate observation of missed context in daily use, see [December 12](experience/incidents.md#day-12).
 
 ### Timed checks after the response repair
 
@@ -452,6 +516,10 @@ The earlier comparison left 67 questions without a complete passage. The follow-
 - Prepared an isolated candidate for reporting explicit deletion refusals safely. The change marks only a fixed set of known refusal codes so the existing adapter can return a definitive refusal instead of classifying it as a retryable generic I/O error. Authorization checks, refusal conditions, recovery history, indexing and synchronization were left unchanged. The previously passed 15 expression simulations were reused, and seven focused synthetic adapter/result-path cases passed, including refusal without mutation or retry, generic I/O classification and a successful disposable fixture path. A one-file update package and reverse patch were prepared. The current PC source hash could not be verified through the available authorized development route, and the component is outside the recovered ordinary-update allowlist; the candidate is therefore not install-ready. No live deletion, production change, permission expansion or recovery-manifest adoption was performed.
 - Continued the refusal-reporting work from the existing isolated candidate. The earlier denied source-selection result could not be recovered, and a new authorized Windows entry was reference-only; the permitted read-only UI inspection did not provide access to the installed source. Inspection of the recovered protected release policy confirmed that its signed ordinary update flow accepts only already delegated targets, and its image-vetting record cannot add a new target or permission. The candidate is therefore blocked until a separate, narrowly scoped protected target-delegation change is authorized. The current recovery copy of the relay source still matches the previously recorded v65 deployment; this one-file candidate does not modify it. No production or permission change was made.
 
+<a id="server-guidance"></a>
+
+[Earlier omissions and proposal](experience/incidents.md#day-14) · [Later observations](experience/incidents.md#day-22)
+
 - Deployed the approved MCP server-initialization guidance at 06:32 JST to the existing relay, with 100% traffic on the new version. The deployed module matched the tested candidate byte for byte; all fourteen existing bindings, runtime settings and handlers were retained. An actual paired memory read succeeded afterward. The production recovery source and instructions were updated and independently verified. A concurrent private record update caused a revision conflict; rereading the current record allowed the deployment result to be appended without overwriting the other work. The existing Windows recovery executable and adopted Windows patches were unchanged. Client ingestion of the initialization guidance and the effect on spontaneous tool use across all connected tools remain unverified.
 
 - Implemented an isolated MCP server-initialization guidance candidate in response to recurrent tool-call omissions. The concise guidance covers required memory retrieval, execution of all necessary authorized tool actions, result verification and independent readback for saves. It preserves the existing tool definitions, authentication and approval boundaries. The actual deployed module was checked before the change, and reversing the small source replacement reproduced the original bytes. Twelve focused tests using the extracted initializer and route prefix with mock dependencies passed. The candidate and rollback information were independently read back from private development storage. Production rollout, authenticated end-to-end initialization, and improvement in real conversations remain unverified. The guidance is not an enforcement mechanism for other tools or the ChatGPT client.
@@ -554,6 +622,10 @@ The earlier comparison left 67 questions without a complete passage. The follow-
 
 ## December 12, 2026
 
+### Recovery launcher
+
+*Context added December 28.* The [December 4 decision](#december-45-2026) ended the earlier dedicated installer effort. On December 12 the owner adopted a fixed launcher. A verified base, ordered incremental patches and an approved manifest can change independently of the launcher. The final two rows below record the initial checks and the maintenance decision. Later [isolated reversal checks](#reading-around-a-match) address patch integrity. They cannot establish a successful move to another PC.
+
 | Change or experiment | Reason | Recorded result |
 | --- | --- | --- |
 | Removed the required reason field from the authenticated review page. It had accepted any nonempty reason. | People were typing the same word on each visit. Earlier changes covered a separate Windows dialog. | The deployed page shows purpose, impact, Apply on the left and Cancel on the right. The button records the decision. An exact match for a specific word was never found in the inspected version. |
@@ -603,7 +675,6 @@ The earlier comparison left 67 questions without a complete passage. The follow-
 | Compared reads before and during job result queries in the same Work session. | Determine whether a second read was slow by itself. | The two reads before the queries averaged 2.015 s. During the queries they averaged 33.197 s. With the query deferred on two other jobs, all four reads took under 1.8 s. [Samples and limits](ARCHITECTURE.md#what-was-timed). |
 | Updated the recovery sources, installation record and rollback instructions. | Keep a verified path back to the previous Windows version. | The four changed files matched their fixed revision. A fresh offline assembly produced 554 files in 25 stages. The three files checked against the running PC matched. |
 | Tested the full result lookup in isolation. | Check whether the relay polling loop alone held up later reads. | Each query contacted the PC three times. All four reads finished within 56 ms while the queries were still running. This test did not reproduce the live delay or identify its location. |
-
 | Preserved a fixed recovery launcher with versioned recovery inputs. | Restore a replacement computer from verified private packages and applied patches without rebuilding the launcher for every ordinary program change. | A Windows x64 launcher, base package, first patch, source and verification records were committed to private recovery storage and independently checked. Execution on a replacement Windows computer, device enrollment and automatic restart remain untested. |
 | Made recovery-patch and approved-manifest maintenance part of every relevant future Chappy change. | A program, memory-processing or connection change must not leave the fixed launcher restoring an outdated application. | The current private work instructions now require the responsible AI to update versioned recovery patches, approved manifests and applicable relay recovery sources, then independently read back the fixed revision before reporting completion. Ordinary memory documents continue through the existing private backup mechanism. This rule was saved to the authoritative PC and independently verified; adherence by future changes has not yet been observed. |
 

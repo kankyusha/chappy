@@ -4,6 +4,8 @@
 
 This is a working personal project, not a commercial memory service or a downloadable app.
 
+[Research topics](#where-to-start-reading) · [Current design](ARCHITECTURE.md) · [Decisions](HISTORY.md) · [Experiments](CHANGELOG.md) · [Observations](experience/incidents.md)
+
 ## A Note from the Owner
 
 Chappy was built for my personal use, but I hope its development history, experiments, failures, and source code can help others working on AI memory systems.
@@ -50,12 +52,12 @@ flowchart TD
 ## What Chappy can do
 
 - **Read two current sources in one request.** The assistant applies the rules first, then the experience record. These reads can proceed during unrelated work. [Measurements](ARCHITECTURE.md#what-was-timed) show where long waits remain.
-- **Keep parts of a conversation automatically.** Ordinary chat and Work can send the previous completed reply and the new message while retrieving both required references. The [first chat check](CHANGELOG.md#limited-rollout-in-ordinary-chat) preserved three messages. A [Work check](CHANGELOG.md#work-capture-in-production) confirmed a prompted write, while three short responses without an explicit tool request had no matching capture we could verify. The final answer needs a later turn or a separate save.
-- **Continue a conversation.** Connected assistants can consult the same owner-controlled Windows PC. Short handoffs point to decisions, corrections and original records. A new chat can recover what was saved and what its history interface makes available.
+- **Keep parts of a conversation automatically.** Ordinary chat and Work (the task-oriented chat mode) can send the previous completed reply and the new message while retrieving both required references. The [first chat check](CHANGELOG.md#limited-rollout-in-ordinary-chat) preserved three messages. A [Work check](CHANGELOG.md#work-capture-in-production) confirmed a prompted write, while three short responses without an explicit tool request had no matching capture we could verify. The final answer needs a later turn or a separate save.
+- **Continue a conversation.** Connected assistants can consult the same owner-controlled Windows PC. Short handoffs point to decisions, corrections and original records. A new chat [starts with the previous conversation](ARCHITECTURE.md#starting-a-new-conversation) and looks up older originals by relevance.
 - **Find a source from a clue.** If a phrase depends on an earlier conversation, the assistant can attach the phrase and a little context to a normal read. The PC returns up to three references. A [focused change](CHANGELOG.md#a-current-comparison-lost-its-reference-during-retrieval) keeps a specific current reference in view when older passages compete for those slots. The assistant opens the relevant record and checks how the story ended. When the location is unclear, [text search can point to lines in the original](CHANGELOG.md#reading-around-a-match) so the assistant can read just the relevant passage.
 - **Tell who said what.** Search can distinguish the owner's words from the assistant's suggestions in an automatically saved exchange and show whether a match comes from an original, excerpt or summary. [How attribution works](ARCHITECTURE.md#reading-an-exchange-with-two-speakers).
 - **Learn from experience.** A shared record connects an observed mistake or success with the circumstances and an action to take next time. A later conversation provides the test of whether the assistant applied it. This learning takes place in external records. Model weights are unchanged.
-- **Save and recover work.** Saves have revision checks and are read back independently. Selected PC records synchronize to a private recovery copy. Production changes also require verified rebuild materials. The owner's PC remains the authority.
+- **Save and recover work.** [Explicit saves and important records](ARCHITECTURE.md#writing-and-restoring-memory) require an independent read. Ordinary autosave can return before storage finishes. Selected PC records synchronize to a private recovery copy. Production changes also require verified rebuild materials. The owner's PC remains the authority.
 
 ## What has actually been demonstrated
 
@@ -75,7 +77,17 @@ For [eligible component updates](ARCHITECTURE.md#approving-a-component-update), 
 
 ## Where to start reading
 
-Start with the story, then go deeper only if you want the technical details.
+### Five experiments to start with
+
+- **Long-term recall.** [A wrong episode stopped a trial](CHANGELOG.md#a-wrong-episode-in-the-fresh-chat-trial). Follow the repair through the two-question retest.
+- **Using retrieved evidence.** [Broader tests](CHANGELOG.md#where-retrieval-still-failed) scored passage coverage and first answers separately.
+- **Autonomous initiation.** [Work capture](CHANGELOG.md#work-capture-in-production) compared unprompted inquiries with a requested operation.
+- **Failure recording.** [An isolated correction trial](CHANGELOG.md#observing-the-first-action-and-experience-recording) found an unsupported claim in a verified write.
+- **Latency and reliability.** [Three checkpoint trials](CHANGELOG.md#practical-evaluation-of-automatic-saving) tracked coverage, delays and interruptions.
+
+For instruction adherence, compare the [seven intended behaviors](ARCHITECTURE.md#purpose-oriented-instructions) with [dated observations](experience/incidents.md). The [source map](ARCHITECTURE.md#source-coverage-and-dependencies) explains which parts of the design can be inspected in code.
+
+### Document guide
 
 | Document | What readers will find |
 | --- | --- |
@@ -84,7 +96,7 @@ Start with the story, then go deeper only if you want the technical details.
 | [Changelog](CHANGELOG.md) | Changes, experiments, small adjustments and rejected approaches, with reasons and observed outcomes. |
 | [Everyday experience reports](experience/README.md) | Privacy-filtered daily-use failures, recurrence, corrections, and evidence suitable for support reports. |
 
-Developers can also inspect the [source-coverage explanation](ARCHITECTURE.md#source-coverage-and-dependencies) and the linked implementation snapshot below.
+For a code walkthrough, follow one memory below.
 
 ## Follow a memory through the code
 
@@ -105,13 +117,13 @@ The owner also runs Kankyusha, where an October account describes the experiment
 
 ## Research questions and feedback welcome
 
-Chappy started with a simple assumption: if an AI could save a conversation, it would know when and how to use that memory later. Everyday use exposed a longer problem:
+Chappy started with a simple assumption. If an AI could save a conversation, it would know when and how to use that memory later. Everyday use revealed five separate steps.
 
 **Save → Recall → Judge → Act → Verify.**
 
 A memory is only useful when the assistant preserves it, finds the relevant original evidence, interprets it correctly, carries out the intended action, and checks what actually happened. **The goal across all five stages is better speed without sacrificing accuracy, completeness, or reliability.**
 
-I would especially value feedback on these connected research questions:
+Six questions guide the work.
 
 1. **Save: capturing a faithful record.** How can conversational systems reliably complete a requested save, preserve important original wording and corrections, and distinguish what was actually captured from a summary or a claimed success?
 2. **Recall: deciding to look and finding the right source.** Even when a record exists, a model may not call its memory tool. How can retrieval be triggered more consistently across models, while keeping long-term ranking effective as records grow?
@@ -120,9 +132,11 @@ I would especially value feedback on these connected research questions:
 5. **Verify: proving the outcome.** How can we distinguish retrieval success, source use, action execution, and independently confirmed results? What evidence can show which source and revision the model really used, rather than merely what the retrieval system returned?
 6. **Performance across the whole chain.** How can a small, owner-controlled system reduce search, conversation restoration, saving, and verification time **without dropping evidence or lowering answer quality**? When is selective retrieval better than loading a large history into every new chat?
 
-Chappy explores these questions with local files, indexes, explicit tool calls, and external experience records rather than another LLM running inside the memory system. Some individual fixes have passed limited real-use tests; this is not a claim that the entire chain is solved or that any one design is best.
+Chappy explores these questions with local files, indexes, explicit tool calls and external experience records. No second language model runs inside the memory system. The results cover individual changes under the conditions described.
 
-**Researchers and developers:** Critical reviews, related papers, reproducible failure cases, comparable experiments, and simpler alternative approaches are welcome. Start with the [architecture](ARCHITECTURE.md), [development history](HISTORY.md), [experiments and changes](CHANGELOG.md), or [experience reports](experience/README.md), then share feedback via [GitHub Issues](https://github.com/kankyusha/chappy/issues).
+### Citing a result
+
+Example for the original Work check — *Chappy*, kankyusha/chappy, [“Work capture in production”](https://github.com/kankyusha/chappy/blob/a79ca1c09662a687acd0e70ecaef518cbb674cf6/CHANGELOG.md#work-capture-in-production), revision `a79ca1c09662a687acd0e70ecaef518cbb674cf6`, accessed December 28, 2026. Use the exact revision and access date you consulted.
 
 ## Feedback
 

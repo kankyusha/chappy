@@ -21,7 +21,7 @@ Do not invent timestamps, model attribution, version numbers, reproduction resul
 
 ## Reports
 
-- [Everyday incidents](incidents.md): selected, evidence-backed examples from the owner's actual use, with limitations and recurrence.
+- [Everyday incidents](incidents.md) collects dated observations, including identified trials. Read the [counting notes](incidents.md#counting-and-follow-up) before comparing dates.
 - [Project changelog](../CHANGELOG.md): implementation changes, tests, reversals and development outcomes.
 
 Future entries are added when an actual success, failure, correction or recurrence is established. No continuous monitoring or automatic access to private conversations is implied. Publication does not constitute a submission to OpenAI Support.

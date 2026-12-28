@@ -42,7 +42,7 @@ On November 26 the staged migration separated inventory, reading, writing, synch
 
 The owner wanted an ordinary request to save the conversation in a predictable place, with enough surrounding dialogue to make sense later. On November 29 the PC file operations were consolidated under the main Chappy connection. In 12 new Instant chats given the same source text, none produced the required log. Two more chats failed to save short notes. The PC revision inventory confirmed no new saves from those 14 trials. Several chats did read rules. The former route's reported three successes out of twelve used a less demanding text-carryover criterion. Rescoring it for format and completeness yielded zero. Treating those two scores as a regression in the storage engine would misstate the evidence.
 
-Performance investigations showed why a single speed figure could mislead. In one November 29 Work read, 33.343 seconds elapsed across the tool call. The precise time spent reading the PC file was unavailable. A November 30 investigation of four separate rule reads found gaps between requests. A combined response could in turn be truncated. An assistant could receive an incomplete text even when the transport had returned a result.
+Performance investigations showed why a single speed figure could mislead. In one November 29 read in Work, the task-oriented chat mode,, 33.343 seconds elapsed across the tool call. The precise time spent reading the PC file was unavailable. A November 30 investigation of four separate rule reads found gaps between requests. A combined response could in turn be truncated. An assistant could receive an incomplete text even when the transport had returned a result.
 
 On December 1 the four compulsory documents were consolidated into one 18,566-byte rule entry. An early trial rolled back after an answer preceded the observed arrival of its read. The owner corrected the acceptance criterion: improve the chance that assistants read and use the rules in practice. A perfect ordering guarantee had never been a property of the older system. The consolidation was then adopted. The record contains successful ordinary log saves and independent readback, but no controlled compliance-rate comparison. One observed 45-second save included a 3.159-second create and a separate 1.497-second readback. The [measurement table](ARCHITECTURE.md#what-was-timed) gives the boundaries.
 
@@ -95,6 +95,10 @@ An earlier change had simplified a Windows dialog. The owner still had to type a
 
 The review page now records the owner's button choice. For an eligible component update the system builds the request from the verified plan, so the PC can use that decision once. A test exercised the change with temporary files and simulated service controls. The deployment and service checks succeeded. At that point a real update from the owner's phone remained to be observed.
 
+## December 12 · Keeping the recovery launcher fixed
+
+Ending the earlier installer project left recovery dependent on verified source material. Rebuilding an executable after every change would also have made it easy to fall behind. The [fixed launcher](CHANGELOG.md#recovery-launcher) separates the program that starts recovery from the approved inputs that change over time. The checks covered the inputs and their order. A complete replacement-PC recovery is still an open question.
+
 ## December 13 · One decision across a desktop handoff
 
 The owner signed a request to enroll two installed desktop components. The registration utility checked the decision against the original request and both installed versions. The change took effect without replacing either component. Automated verification and startup consumed part of the short period available for a Windows check. A successful receipt established what changed on the computer. It could not establish the number of prompts the owner saw or whether there was enough time to respond.
@@ -111,7 +115,7 @@ After the combined change, a write and an independent read succeeded in the new 
 
 ## December 14 · Did the next answer improve?
 
-An assistant could save a lesson, verify the saved text and still repeat the mistake in its next answer. The [BES guidance](ARCHITECTURE.md#evaluating-a-lesson-in-a-later-conversation) therefore asks a question that the storage receipt cannot answer. When the same situation arose again, did the owner have to intervene? An isolated trial checked how to record the answer, including cases where it remains unknown. After approval, the three edits went into the shared experience guide. An independent read confirmed the text. The next test is how the assistant handles later cases.
+An assistant could save a lesson, verify the saved text and still repeat the mistake in its next answer. The [Brain Education System (BES) guidance for evaluating a lesson](ARCHITECTURE.md#evaluating-a-lesson-in-a-later-conversation) therefore asks a question that the storage receipt cannot answer. When the same situation arose again, did the owner have to intervene? An isolated trial checked how to record the answer, including cases where it remains unknown. After approval, the three edits went into the shared experience guide. An independent read confirmed the text. The next test is how the assistant handles later cases.
 
 ## December 16, 2026 · Connecting the record to the code
 
@@ -119,15 +123,17 @@ The earlier entries describe decisions and observations made while the system wa
 
 The first snapshot reflected the system checked on December 16. The links follow the current source files. Earlier measurements, failures and reversals keep their original dates.
 
-## December 18 · Finding the right passage years later
+<a id="december-18--finding-the-right-passage-years-later"></a>
+
+## December 18 · Finding the right passage in older records
 
 An earlier evaluation had succeeded on its small set of known cases. A fresh audit asked a different question for each selected source and checked whether the proposed lines contained the evidence. The wider test uncovered gaps in older material, even when a file was still present and readable. The isolated repair kept dated excerpts together, improved handling of partial corrections, and refreshed references on permitted saves. Many passages still fell outside the first set of results.
 
-One ordinary conversation also showed why the first reply needs a separate check. The running system answered only part of a two-part question. The candidate could supply both passages offline. It has yet to be tested in the same conversational setting. [The test conditions and remaining gaps](CHANGELOG.md#december-18-2026) explain why the candidate stays in review.
+One ordinary conversation also showed why the first reply needs a separate check. The running system answered only part of a two-part question. The candidate could supply both passages offline. At the time, it had yet to be tested in the same conversational setting. [The test conditions and remaining gaps](CHANGELOG.md#december-18-2026) explain why the candidate was kept under review.
 
 A follow-up recovered 52 of the 67 missing passages in the development set. Half of those gains depended on reading the third choice. On a separate set of fresh phrasings, only 13 of 24 questions had the required evidence. The revised search also took longer on the local comparison. These results shifted the next decision toward what the assistant actually reads and uses in its first reply. The [follow-up measurements](CHANGELOG.md#december-18-2026) remain isolated results.
 
-The next experiment asked how often a reader could stop after the first reference. On the same 170 questions, 138 first choices contained the complete passage, up from 97. On the last set of new phrasings the gain was 11 to 16 out of 24. A different test explained the decision to hold the release. Three of six invented events still attracted memories that shared one detail with the question. A stricter rule also hid genuine evidence, so it was dropped. The [comparison and rejected changes](CHANGELOG.md#december-18-2026) describe the tradeoff. The candidate has yet to be tested in ordinary first replies.
+The next experiment asked how often a reader could stop after the first reference. On the same 170 questions, 138 first choices contained the complete passage, up from 97. On the last set of new phrasings the gain was 11 to 16 out of 24. A different test explained the decision to hold the release. Three of six invented events still attracted memories that shared one detail with the question. A stricter rule also hid genuine evidence, so it was dropped. The [comparison and rejected changes](CHANGELOG.md#december-18-2026) describe the tradeoff. At this stage, the candidate had yet to be tested in ordinary first replies.
 
 A follow-up paired each genuine question with an invented event on the same topic. One check lost a real answer when a transfer was described from the other person's perspective. A revision handled that example, then failed on fresh wording. In a new set of 12 short records, every avoided false match also cost the matching genuine answer. Both changes were rejected. The [paired results](CHANGELOG.md#when-an-invented-event-shares-a-real-topic) show why the earlier ranking candidate stayed in isolation.
 
@@ -143,6 +149,10 @@ In the follow-up trial, two of four first replies recalled the requested fact. A
 
 A focused replay located two missing passages before the final selection step. One query included a request for brevity. The other referred to a digression that the speaker had explicitly corrected. After a narrow ranking change, both passages came first in direct checks of the running service. The original chats exposed too little detail to reconstruct what the model had seen. [Scope and measurements](CHANGELOG.md#two-missing-passages-reached-first-place)
 
+The [two-question retest](CHANGELOG.md#two-previously-failed-instant-answers-passed-after-the-retrieval-repair) then scored both first answers correct, up from neither on these same questions. One qualifier was missing. The original stop decision stands and the two unasked controls remain untested.
+
+Improved search also prompted a separate [change to restoration](CHANGELOG.md#restoring-by-relevance). Starting with the last chat leaves room for relevant older sources. Keeping seven days as an automatic fallback would still have directed attention toward recent material.
+
 ## December 18 · Why two selectors stayed
 
 A reader comparing the relay with the Windows gateway could reasonably ask why the same phrases appear in both. Tracing an actual read explained the overlap. The PC can look inside documents and return the lines behind a reference. The relay has a narrower fallback that can point to a source when the PC returns no selection status. It never received the catalog its code was prepared to search.
@@ -155,13 +165,21 @@ A comparison question reached the right record at the first step. A later search
 
 ## December 20 · Choosing which lines to read
 
+The [earlier December 20 update](CHANGELOG.md#four-limited-repairs) protected corrections, retried certain empty searches, aligned experience reads and recovered uncertain save results. Known cases improved. [Broader tests](CHANGELOG.md#where-retrieval-still-failed) exposed a different problem. A nonempty result can still lack the decisive line, and even complete evidence can be misapplied.
+
 A relevant document could describe both an initial plan and a later decision. Reading only its opening lines sometimes hid the outcome. The Windows update gives the assistant [matching lines and a content revision](CHANGELOG.md#reading-around-a-match). In a replay, reading around the first match completed the evidence for three questions and left two others incomplete compared with reading from the top. Choosing passages across several matches recovered more of the missing facts. The assistant still has to recognize what is missing.
+
+## December 23 · Keeping the assistant's side of the exchange
+
+A summary could preserve the topic while losing whether an idea was the assistant's suggestion or the owner's decision. [Manual logs changed](CHANGELOG.md#preserving-both-speakers) to preserve available original text from both speakers. That decision set the fidelity goal for automatic capture without requiring a complete automatic archive.
 
 ## December 25 · A conversation saved during the opening request
 
 Earlier trials asked the assistant to register progress on most turns. Those requests accounted for 16 of 17 permission prompts. The owner preferred occasional useful saves with less effort. An isolated trial also showed that a test connection could ask for confirmation under settings different from the everyday connection.
 
 The limited rollout combined the two existing reference reads with a declared write action. One ordinary web conversation produced two saved batches and three exact messages. The two questions needed no app selection or save command. [The rollout record](CHANGELOG.md#limited-rollout-in-ordinary-chat) describes the timing limits and the missing final answer.
+
+The owner also noticed a longer wait on Android. [The timing review](CHANGELOG.md#why-further-latency-work-was-deferred) could not isolate the extra seconds. The project deferred another change that day. The later [Work comparison](CHANGELOG.md#checking-coordination-time-separately) measured a different path.
 
 ## December 25 · A correction and a suggestion shared one line
 
@@ -177,4 +195,4 @@ The ordinary capture path was extended to Work with its data protections unchang
 
 This history draws on the setup artifact, dated owner excerpts, archived development branches, change records, local and production test reports, and a fixed private recovery manifest. A commit dates a recorded change. A proposed design states an intention. A production receipt or documented user trial provides evidence about that operation under its recorded conditions. An owner's observation has its own value even when no comparison group or timing instrument exists.
 
-The reconstruction covers the earliest located precursor through the recorded events of December 13. Some conversations survive as excerpts or later summaries, and historical records do not enumerate every small edit. When further evidence establishes an omitted event or corrects a date, the change belongs in the continuing English record. The underlying private records stay private.
+The original reconstruction reached December 13, including the retrospective changelog through December 12. Subsequent updates and [December 28 additions](CHANGELOG.md#coverage-review) extend that record. Some conversations survive as excerpts or summaries. Neither the original reconstruction nor the continuing entries establish complete coverage. Dates describe events unless a separate reporting date is given.
