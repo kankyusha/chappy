@@ -46,6 +46,12 @@ The review matched the selected Windows files to installed file hashes and the r
 - The actual mandatory two-document read returned 14,283 + 20,121 = 34,404 UTF-8 bytes, versus 122,702 bytes previously (71.96% reduction in document payload). All 51 recorded experience headings and recurrence-count labels were retained; historical source content was preserved. This is a verified text-size reduction, not a measured speed or conversational-quality improvement.
 - The mandatory retrieval sequence, automatic saving, connection, and production code were unchanged. The current PC-side save and recovery-copy synchronization are distinct: the five recovery-copy revisions had not yet converged at the check immediately after adoption, including the previously identified experience publication baseline conflict. No forced synchronization or direct change to the recovery-copy memory was made.
 
+### Prepared synchronization baseline repair and next updater
+
+- **Observed on the live system:** four recently revised documents synchronized normally. The remaining experience-document publication was rejected because the recovery copy matched a previously authorized intermediate revision, rather than the initial binding or latest condensed PC version. Eleven pending version links and their completed receipt evidence were independently checked. Both the condensed current text and separate historical original were preserved.
+- **Isolated correction:** the ordinary publication worker can prove an exact already-mirrored intermediate using the existing signed, immutable receipt chain, then use that observed blob with the existing comparison-and-swap publication. The additional verification runs only on a conflicting remote object; normal publication is unchanged. Unknown remote changes, missing or invalid receipts, wrong baseline, creation conflicts, legacy and rule-mirror cases, and concurrent ref changes remain protected.
+- **Verification and preparation:** all 17 focused isolated cases passed with actual Git operations and synthetic receipt/finalization adapters, including the preserved incident input, subsequent incremental publication, and concurrency rejection. The previously tested healthy-process observation correction was retained in the new protected updater package for one coordinated future update. Neither candidate was launched on production; installed code, relay, and live data remain unchanged pending approval. No new permanent service or broader permission was added.
+
 ## December 28, 2026
 
 ### Coverage review
