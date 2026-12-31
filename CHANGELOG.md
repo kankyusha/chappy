@@ -10,6 +10,7 @@ The entries through December 12, 2026 are a retrospective from surviving evidenc
 
 Dates below are in December 2026, Japan time. Within a date, some outcomes appear above earlier stages. Work is the task-oriented chat mode.
 
+- **31** · [Protected differential updates and associative retrieval](#protected-differential-updates-and-associative-retrieval)
 - **28** · [Work capture](#work-capture-in-production) · [Seven instructions](#current-evidence-in-production) · [Isolated initiation and recording](#observing-the-first-action-and-experience-recording)
 - **23–25** · [Two-speaker logs](#preserving-both-speakers) · [Checkpoint trials and deferral](#practical-evaluation-of-automatic-saving) · [Limited rollout](#limited-rollout-in-ordinary-chat) · [Latency](#why-further-latency-work-was-deferred) · [Speaker attribution](#speaker-attribution-in-saved-conversations-and-clearer-process-records)
 - **19–20** · [Lost comparison](#a-current-comparison-lost-its-reference-during-retrieval) · [Four repairs](#four-limited-repairs) · [Broader tests](#where-retrieval-still-failed) · [Reading around matches](#reading-around-a-match)
@@ -22,6 +23,15 @@ Dates below are in December 2026, Japan time. Within a date, some outcomes appea
 The first [implementation snapshot](README.md#follow-a-memory-through-the-code) connects the development record to the deployed code. The [PC writer](windows/code/v1/memory-local-first.cjs) shows how edits are checked. The [gateway](windows/code/v1/gateway-adapter.js) and [relay](relay/worker.js) show how candidate references and receipts return to the caller. The date identifies the source comparison.
 
 The review matched the selected Windows files to installed file hashes and the relay module to the deployed version. Syntax checks and focused comparisons used isolated inputs. Private identifiers were replaced, and [omitted dependencies](ARCHITECTURE.md#source-coverage-and-dependencies) prevent a full service build from this snapshot. Preparing the snapshot changed no running component.
+
+## December 31, 2026
+
+### Protected differential updates and associative retrieval
+
+- **Production recovery and adoption.** An update initially failed during Windows file replacement: inherited permissions needed by the service were not preserved. A separate failure revealed that the desktop application could restart while maintenance was in progress. The original installation was recovered. Focused isolated corrections preserved permissions across replacement and restoration, coordinated the desktop and service lifecycle, and handled interrupted updates and expired unresolved records without treating them as fresh approvals.
+- **Production verification.** A subsequent authorized differential update installed six program changes without copying the whole persistent-data tree. Original permissions were verified. The new service started, but the health observer incorrectly required independent heartbeat streams to advance together within a single observation interval. A separately approved same-generation recovery corrected observation of the already-running processes; it did not replace application data or restart the retired generation. Service monitoring, recovery settings, desktop operation and authenticated relay communication were verified. The observed service interruption was approximately three minutes; request intake was closed for approximately fifteen minutes including approval and recovery. The generalized health correction was separately validated in isolation for a future update, not silently substituted into the signed package.
+- **Associative memory.** The latest candidate and its corresponding relay were adopted. An authenticated production query returned relevant original-record candidates, and a selected source passage was retrieved independently. Original two-speaker conversation saving and its recovery-copy readback matched. This demonstrates working retrieval and persistence, not universal recall or a new statistical benchmark.
+- **Synchronization and recovery.** The same-content reconciliation correction was deployed; three previously pending conversation records synchronized successfully. A remaining genuine difference between document versions was detected and preserved rather than overwritten. The adopted recovery manifest, six forward and reverse program changes, and relay reconstruction were independently checked against the deployed artifacts. The previous full reconstruction proof was retained for the unchanged base; a new complete reconstruction on a separate replacement computer was not repeated.
 
 ## December 28, 2026
 
