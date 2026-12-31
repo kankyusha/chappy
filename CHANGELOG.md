@@ -40,6 +40,12 @@ The review matched the selected Windows files to installed file hashes and the r
 - **Applied:** corrected stale current-state and historical references without deleting their original evidence. The old static catalogs were verified to be historical snapshots under the active row-based indexing design; current records remained discoverable through the live search. Accordingly, the legacy listing-regeneration instruction is proposed for revision, not performed.
 - **Synchronization:** three-way comparison found that the current authoritative memory contains all additions on the recovery-copy side. The existing publisher still rejects different baseline and current bytes; both versions were preserved and the unresolved publication state was not overwritten or forced. A narrowly reviewed resolution through the existing protected publication mechanism remains to be authorized.
 
+### Memory consolidation adopted
+
+- **Authorized and applied to the authoritative PC memory:** five documents were revised to separate active guidance from historical evidence, clarify the current update and recovery route, align maintenance instructions with row-based indexing, and remove duplicated directions. Independent readback matched all five approved candidates.
+- The actual mandatory two-document read returned 14,283 + 20,121 = 34,404 UTF-8 bytes, versus 122,702 bytes previously (71.96% reduction in document payload). All 51 recorded experience headings and recurrence-count labels were retained; historical source content was preserved. This is a verified text-size reduction, not a measured speed or conversational-quality improvement.
+- The mandatory retrieval sequence, automatic saving, connection, and production code were unchanged. The current PC-side save and recovery-copy synchronization are distinct: the five recovery-copy revisions had not yet converged at the check immediately after adoption, including the previously identified experience publication baseline conflict. No forced synchronization or direct change to the recovery-copy memory was made.
+
 ## December 28, 2026
 
 ### Coverage review
