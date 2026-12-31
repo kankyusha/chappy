@@ -26,6 +26,11 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ## December 31, 2026
 
+### In-conversation approval interface (isolated, not adopted)
+
+- An interactive read-only review preview was evaluated to see whether a protected operation could be approved directly inside a conversation. A real browser with a mobile-sized viewport and a simulated MCP host passed ten isolated checks for rendering, link activation, malformed data, expiry, duplicate interaction and ambiguous responses. This was not a test in a live ChatGPT client.
+- Tool visibility and a UI click do not by themselves provide authenticated, transaction-specific human authorization. The preview opens the existing authenticated review route; it does not approve or execute an operation. Because this adds no demonstrated reduction in owner interaction, it was not adopted. Existing authentication, approval and recovery behavior remains unchanged. Actual client support and an authenticated in-chat approval path remain unverified.
+
 ### Protected differential updates and associative retrieval
 
 - **Production recovery and adoption.** An update initially failed during Windows file replacement: inherited permissions needed by the service were not preserved. A separate failure revealed that the desktop application could restart while maintenance was in progress. The original installation was recovered. Focused isolated corrections preserved permissions across replacement and restoration, coordinated the desktop and service lifecycle, and handled interrupted updates and expired unresolved records without treating them as fresh approvals.
