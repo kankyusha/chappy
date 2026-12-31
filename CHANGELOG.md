@@ -28,6 +28,8 @@ The review matched the selected Windows files to installed file hashes and the r
 
 ### In-conversation approval interface (isolated, not adopted)
 
+- A follow-up isolated trial compared transaction-specific Apply and Cancel URLs. Eleven focused real-browser fixture checks passed, including read-only link retrieval, deliberately selected POST, expiry, duplication and cancellation. Ordinary hyperlink navigation did not supply a state-changing authenticated decision. Browser automation could emit the same navigation metadata as a simulated touch, so those headers did not establish physical user intent. The safe form still required two interactions, and the trial was not adopted. Actual mobile chat client behavior was not exercised.
+
 - An interactive read-only review preview was evaluated to see whether a protected operation could be approved directly inside a conversation. A real browser with a mobile-sized viewport and a simulated MCP host passed ten isolated checks for rendering, link activation, malformed data, expiry, duplicate interaction and ambiguous responses. This was not a test in a live ChatGPT client.
 - Tool visibility and a UI click do not by themselves provide authenticated, transaction-specific human authorization. The preview opens the existing authenticated review route; it does not approve or execute an operation. Because this adds no demonstrated reduction in owner interaction, it was not adopted. Existing authentication, approval and recovery behavior remains unchanged. Actual client support and an authenticated in-chat approval path remain unverified.
 
