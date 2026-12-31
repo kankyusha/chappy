@@ -52,6 +52,12 @@ The review matched the selected Windows files to installed file hashes and the r
 - **Isolated correction:** the ordinary publication worker can prove an exact already-mirrored intermediate using the existing signed, immutable receipt chain, then use that observed blob with the existing comparison-and-swap publication. The additional verification runs only on a conflicting remote object; normal publication is unchanged. Unknown remote changes, missing or invalid receipts, wrong baseline, creation conflicts, legacy and rule-mirror cases, and concurrent ref changes remain protected.
 - **Verification and preparation:** all 17 focused isolated cases passed with actual Git operations and synthetic receipt/finalization adapters, including the preserved incident input, subsequent incremental publication, and concurrency rejection. The previously tested healthy-process observation correction was retained in the new protected updater package for one coordinated future update. Neither candidate was launched on production; installed code, relay, and live data remain unchanged pending approval. No new permanent service or broader permission was added.
 
+### Synchronization and updater repairs adopted
+
+- The protected two-file differential update was authorized and completed with the corrected monitoring comparison. Both replacements and their original Windows access permissions were independently verified. The service restarted normally and the protected update completed without the earlier false health timeout or a separate recovery authorization. The existing relay remained unchanged; authenticated communication, monitoring and desktop recovery were confirmed.
+- The next ordinary publication completed in 27 seconds, clearing the remaining experience document conflict. The live PC and independently retrieved recovery-copy text matched exactly, with the 20,121-byte compact experience document unchanged and its pending state cleared. An ordinary conversation capture also published in the same batch. No forced synchronization, direct database edit or data rollback was used.
+- The new adopted recovery manifest and exact forward/inverse program files were verified; 990 of 992 program entries were unchanged. The prior full reconstruction proof remains the base, and a fresh complete replacement-PC installation was not repeated. The observed service interruption was approximately two to three minutes, with one ordinary owner approval and no additional cost.
+
 ## December 28, 2026
 
 ### Coverage review
