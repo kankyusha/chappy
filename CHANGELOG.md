@@ -33,6 +33,13 @@ The review matched the selected Windows files to installed file hashes and the r
 - **Associative memory.** The latest candidate and its corresponding relay were adopted. An authenticated production query returned relevant original-record candidates, and a selected source passage was retrieved independently. Original two-speaker conversation saving and its recovery-copy readback matched. This demonstrates working retrieval and persistence, not universal recall or a new statistical benchmark.
 - **Synchronization and recovery.** The same-content reconciliation correction was deployed; three previously pending conversation records synchronized successfully. A remaining genuine difference between document versions was detected and preserved rather than overwritten. The adopted recovery manifest, six forward and reverse program changes, and relay reconstruction were independently checked against the deployed artifacts. The previous full reconstruction proof was retained for the unchanged base; a new complete reconstruction on a separate replacement computer was not repeated.
 
+### Memory consolidation review and historical index clarification
+
+- **Observed:** the two mandatory documents had grown to 122,702 UTF-8 bytes, despite the intended separation of short guidance from incident evidence. Several failure categories had repeated many times after being recorded; confirmed individual successes did not establish a falling recurrence rate.
+- **Prepared, not adopted:** the reviewed compact documents measure 34,404 bytes (71.96% smaller). All 51 existing experience category headings and recurrence counts are retained, while original narratives are preserved separately. No change to the mandatory retrieval sequence, autosave or connection code. Actual client traffic, response latency and future conversational behavior have not been measured under the proposal.
+- **Applied:** corrected stale current-state and historical references without deleting their original evidence. The old static catalogs were verified to be historical snapshots under the active row-based indexing design; current records remained discoverable through the live search. Accordingly, the legacy listing-regeneration instruction is proposed for revision, not performed.
+- **Synchronization:** three-way comparison found that the current authoritative memory contains all additions on the recovery-copy side. The existing publisher still rejects different baseline and current bytes; both versions were preserved and the unresolved publication state was not overwritten or forced. A narrowly reviewed resolution through the existing protected publication mechanism remains to be authorized.
+
 ## December 28, 2026
 
 ### Coverage review
