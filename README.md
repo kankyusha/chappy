@@ -170,3 +170,6 @@ The January 1 follow-up redesign separates conversational purpose and subject fr
 ## Temporary instruction handoff readiness
 
 The existing short-identifier design was found present but not fully authorized in generation 15. A targeted permission proposal, a retirement-lifecycle fix and a separately assessed cleanup correction have been verified in isolation. Actual cross-conversation workflow and production adoption remain pending. See [the engineering results](CHANGELOG.md#january-1-2027-jst--temporary-instruction-handoff-readiness-and-cleanup-isolated-preparation).
+
+
+The narrow permission and lifecycle changes are now adopted in generation 16. A real 127,800-byte transfer was independently read back exactly before and after the update; the redundant retired copy was removed. The separate-conversation and individually authorized cleanup checks remain open. The published source snapshot has not been expanded.
