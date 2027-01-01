@@ -165,3 +165,8 @@ A January 1 isolated candidate distinguishes a genuine correction from an unrela
 ## Current shared selection redesign
 
 The January 1 follow-up redesign separates conversational purpose and subject from candidate relevance and compares conversation and document evidence with common criteria. Controlled evidence improved while previous positive suites were retained; a short-history regression was found and corrected. The candidate was adopted as generation 15 after protected execution and independent operational verification. The historical public source snapshot remains unchanged; actual first-response benefit is still unmeasured. See the [development comparison](CHANGELOG.md#january-1-2027-jst--shared-associative-relevance-selection-isolated-candidate).
+
+
+## Temporary instruction handoff readiness
+
+The existing short-identifier design was found present but not fully authorized in generation 15. A targeted permission proposal, a retirement-lifecycle fix and a separately assessed cleanup correction have been verified in isolation. Actual cross-conversation workflow and production adoption remain pending. See [the engineering results](CHANGELOG.md#january-1-2027-jst--temporary-instruction-handoff-readiness-and-cleanup-isolated-preparation).
