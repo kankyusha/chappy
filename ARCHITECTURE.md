@@ -233,3 +233,6 @@ A dedicated temporary store is distinct from ordinary conversational memory. The
 
 
 **Adoption update (generation 16):** the targeted owner-only scope change and terminal retirement path are active, with a real transfer and post-update independent equality check. The limited cleanup change has also been installed on the PC and relay. It still requires explicit target-specific authorization. Existing client sessions may retain the old tool contract even after an official refresh; no deletion or broader permission change is assumed. Separate-conversation completion is not yet established.
+
+
+The actual handoff lifecycle is established: independent authorized retrieval, exact content, revision-specific completion and reuse. The cleanup follow-up distinguishes visible original data from its storage envelope, and exact reviewed historical references from active dependencies. The candidate extends only the human completion review expiry to two hours; post-click signed authorization and exact revision binding are unchanged. These corrective changes remain isolated.
