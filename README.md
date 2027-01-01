@@ -157,3 +157,7 @@ Example for the original Work check — *Chappy*, kankyusha/chappy, [“Work cap
 Developers, researchers and other readers are welcome to bring criticism, relevant research or a comparable observation to [GitHub Issues](https://github.com/kankyusha/chappy/issues). When discussing a measurement, identifying what was timed makes comparisons much easier. The owner decides whether to respond or adopt a suggestion.
 
 The owner keeps conversations, memory contents, connection settings, deployment credentials and recovery packages private. The running system operates independently of this repository. This snapshot grants no software license.
+
+## Current research candidate: associative noise reduction
+
+A January 1 isolated candidate distinguishes a genuine correction from an unrelated next message, omitted subjects from generic cue overlap, and historical procedures from current guidance. It improved selected evidence on a controlled 16-case comparison while retaining the prior positive tests. It has **not been adopted**: the running generation and public source snapshot status above remain unchanged. See the [development result](CHANGELOG.md#january-1-2027-jst--context-sensitive-associative-noise-reduction-isolated-candidate).
