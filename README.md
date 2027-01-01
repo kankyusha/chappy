@@ -4,7 +4,7 @@
 
 This is a working personal project, not a commercial memory service or a downloadable app.
 
-**Documentation status, January 1, 2027 (JST):** the private running system has reached verified production generation 15 (relay v84; recovery v17). The public source snapshot is still the redacted **December 16, 2026** snapshot; it is historical, not the current deployable code. Later developments are described in this repository's English records without publishing personal memory, new private source, operational credentials or recovery packages. See the [latest development history](HISTORY.md#december-28january-1--a-reliable-foundation-for-continuous-improvement), [current architecture notes](ARCHITECTURE.md#production-architecture-as-of-january-1-2027), and [audit and remediation](CHANGELOG.md#january-1-2027-jst--fresh-system-audit-and-comprehensive-remediation).
+**Documentation status, January 2, 2027 (JST):** the private running system has reached verified production generation 18 (relay v86; recovery v20). The public source snapshot is still the redacted **December 16, 2026** snapshot; it is historical, not the current deployable code. Later developments are described in this repository's English records without publishing personal memory, new private source, operational credentials or recovery packages. See the [latest development history](HISTORY.md#december-28january-1--a-reliable-foundation-for-continuous-improvement), [current architecture notes](ARCHITECTURE.md#production-architecture-as-of-january-2-2027), and [audit and remediation](CHANGELOG.md#january-1-2027-jst--fresh-system-audit-and-comprehensive-remediation).
 
 [Research topics](#where-to-start-reading) · [Current design](ARCHITECTURE.md) · [Decisions](HISTORY.md) · [Experiments](CHANGELOG.md) · [Observations](experience/incidents.md)
 
@@ -179,3 +179,6 @@ The owner has now confirmed the independent cross-conversation transfer, exact d
 
 
 Generation 17 and relay 86 now include the historical-reference correction and two-hour human completion window. A subsequent cleanup was blocked by unrelated pending synchronization; the target remains intact. A narrow follow-up candidate is verified in isolation, not adopted.
+
+
+Generation 18 has now adopted the limited native cleanup correction. The actual authorized deletion, ordinary saving and synchronization, preserved historical original and reviewed references were independently confirmed. The previously verified handoff workflow and two-hour human completion window remain in place. See the [production outcome](CHANGELOG.md#january-2-2027-jst--target-scoped-cleanup-correction-adopted-and-verified). The historical public source snapshot is unchanged.
