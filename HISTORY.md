@@ -240,3 +240,6 @@ Following generation 15, the owner revisited the older instruction-transfer desi
 
 
 Later on January 1, the existing owner-only transfer route was enabled and the protected successor adopted the limited cleanup and retirement changes. A real non-sensitive long document survived the successor exactly while a redundant predecessor payload was retired. The updated client definition and its propagation are distinct from the server deployment; verification of a separate conversation and the individual cleanup operation remains open.
+
+
+The cross-conversation transfer and reusable store were then verified in practice. An individually authorized cleanup was refused because a historical record was represented internally as Markdown-wrapped original JSON rather than the raw JSON in the fixture. The historical record, target and unrelated data stayed intact. The next candidate accounts for the actual representation and exact reviewed historical references. The completion review window is also corrected from five minutes to two hours in isolation.
