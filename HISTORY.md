@@ -246,3 +246,6 @@ The cross-conversation transfer and reusable store were then verified in practic
 
 
 The historical-reference correction and two-hour review window were then adopted. The next real attempt revealed another distinction between the native targeted storage path and an inherited global creation guard: an unrelated autosave awaiting publication prevented a legitimate cleanup. The target remained unchanged. The isolated follow-up addresses that mechanism rather than replaying an unknown outcome.
+
+
+On January 2, the previously tested native-path correction was adopted as generation 18. The exact authorized operation completed through the existing workflow while ordinary saving and synchronization remained enabled. Independent checks established that the active record and mirror copy were absent, its original historical version remained recoverable and the reviewed historical references were unchanged. This closed the observed cleanup blocker without another service or a broad deletion exemption. The [production outcome](CHANGELOG.md#january-2-2027-jst--target-scoped-cleanup-correction-adopted-and-verified) is distinct from the earlier isolated evidence.
