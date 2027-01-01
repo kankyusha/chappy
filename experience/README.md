@@ -48,3 +48,5 @@ Future entries are added when an actual success, failure, correction or recurren
 ## Latest selection-error follow-up
 
 The [January 1 associative-evidence incident](incidents.md#2027-01-01-jst--irrelevant-associative-evidence-across-topic-boundaries) separates actual everyday observations, bounded replay, synthetic comparisons and unmeasured first-response quality. A reduction in irrelevant evidence is not credited when previously useful recall is lost.
+
+The selection correction was adopted as generation 14 on January 1. Operational checks verified an ordinary acknowledgement returned no unrelated memory and its original text was saved and synchronized. This is not a live positive-recall test, nor evidence of a reduced long-term incident rate.
