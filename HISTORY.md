@@ -243,3 +243,6 @@ Later on January 1, the existing owner-only transfer route was enabled and the p
 
 
 The cross-conversation transfer and reusable store were then verified in practice. An individually authorized cleanup was refused because a historical record was represented internally as Markdown-wrapped original JSON rather than the raw JSON in the fixture. The historical record, target and unrelated data stayed intact. The next candidate accounts for the actual representation and exact reviewed historical references. The completion review window is also corrected from five minutes to two hours in isolation.
+
+
+The historical-reference correction and two-hour review window were then adopted. The next real attempt revealed another distinction between the native targeted storage path and an inherited global creation guard: an unrelated autosave awaiting publication prevented a legitimate cleanup. The target remained unchanged. The isolated follow-up addresses that mechanism rather than replaying an unknown outcome.
