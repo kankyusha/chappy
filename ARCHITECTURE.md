@@ -4,9 +4,11 @@
 
 Chappy connects an assistant to memory that belongs to one person and survives the end of a conversation. The same approved records are available from different connected clients. The Windows PC holds the authoritative version of each memory document. The assistant still has to decide when to ask for it, interpret it correctly and use it in the answer.
 
-## Production architecture as of January 1, 2027
+<a id="production-architecture-as-of-january-1-2027"></a>
 
-The running system is verified production generation 15, relay v84, recovery v17. The following overview describes the now-adopted behavior at a deliberately non-operational level. The code links in the subsequent section refer to the **December 16 source snapshot**, not current production files.
+## Production architecture as of January 2, 2027
+
+The running system is verified production generation 18, relay v86, recovery v20. The following overview describes the now-adopted behavior at a deliberately non-operational level. The code links in the subsequent section refer to the **December 16 source snapshot**, not current production files.
 
 - **Authority and storage:** the Windows PC contains the authoritative original records and revisions. Private GitHub is the synchronized recovery copy. Operational records remain separated from completed historical work through existing database/history mechanisms. Recent originals no longer depend on maintenance of the old static transcript catalog. Interrupted uncommitted working files may be discarded when their lifecycle has ended and no recovery dependency exists; unresolved accepted operations remain preserved and are not silently replayed.
 - **Combined communication:** ordinary supported conversations use one combined request where eligible to deliver the previous complete response and current user message and obtain both mandatory full documents in order, with relevant initial associative evidence. Each utterance can contain up to 8,192 UTF-16 units under the independent immutable-byte and signed-envelope checks. Genuinely oversized inputs retain the exact-original fallback. Asynchronous saving does not by itself prove persistence; verified storage and independent readback are distinct.
@@ -239,3 +241,6 @@ The actual handoff lifecycle is established: independent authorized retrieval, e
 
 
 Generation 17 implements the reviewed historical-reference representation and two-hour human approval window. The existing post-confirmation signature bound is unchanged. Native cleanup is target-scoped, but the remaining global pending-creation condition can reject it when an unrelated ordinary record is awaiting publication. The proposed limited correction retains target/reference pending checks, true dependencies, active publication and unresolved transactions. It is not yet in production.
+
+
+**Adoption update (generation 18, January 2):** the native targeted cleanup now separates unrelated pending ordinary creations from genuinely relevant synchronization and dependency conditions. The legacy path retains its broader safeguards. The exact target and historical reference revisions, index and active publication conditions, unresolved transactions, snapshot consistency and authorization remain protected. A specific refusal code preserves useful diagnostics. The actual authorized cleanup completed with the original historical version and reviewed references intact; independent PC and mirror checks confirmed the active record was absent. Ordinary saving and synchronization continued. No additional service or broader permission was introduced.
