@@ -4,7 +4,7 @@
 
 This is a working personal project, not a commercial memory service or a downloadable app.
 
-**Documentation status, January 1, 2027 (JST):** the private running system has reached verified production generation 13 (relay v84; recovery v15). The public source snapshot is still the redacted **December 16, 2026** snapshot; it is historical, not the current deployable code. Later developments are described in this repository's English records without publishing personal memory, new private source, operational credentials or recovery packages. See the [latest development history](HISTORY.md#december-28january-1--a-reliable-foundation-for-continuous-improvement), [current architecture notes](ARCHITECTURE.md#production-architecture-as-of-january-1-2027), and [audit and remediation](CHANGELOG.md#january-1-2027-jst--fresh-system-audit-and-comprehensive-remediation).
+**Documentation status, January 1, 2027 (JST):** the private running system has reached verified production generation 14 (relay v84; recovery v16). The public source snapshot is still the redacted **December 16, 2026** snapshot; it is historical, not the current deployable code. Later developments are described in this repository's English records without publishing personal memory, new private source, operational credentials or recovery packages. See the [latest development history](HISTORY.md#december-28january-1--a-reliable-foundation-for-continuous-improvement), [current architecture notes](ARCHITECTURE.md#production-architecture-as-of-january-1-2027), and [audit and remediation](CHANGELOG.md#january-1-2027-jst--fresh-system-audit-and-comprehensive-remediation).
 
 [Research topics](#where-to-start-reading) · [Current design](ARCHITECTURE.md) · [Decisions](HISTORY.md) · [Experiments](CHANGELOG.md) · [Observations](experience/incidents.md)
 
@@ -158,6 +158,6 @@ Developers, researchers and other readers are welcome to bring criticism, releva
 
 The owner keeps conversations, memory contents, connection settings, deployment credentials and recovery packages private. The running system operates independently of this repository. This snapshot grants no software license.
 
-## Current research candidate: associative noise reduction
+## Current associative noise reduction
 
-A January 1 isolated candidate distinguishes a genuine correction from an unrelated next message, omitted subjects from generic cue overlap, and historical procedures from current guidance. It improved selected evidence on a controlled 16-case comparison while retaining the prior positive tests. It has **not been adopted**: the running generation and public source snapshot status above remain unchanged. See the [development result](CHANGELOG.md#january-1-2027-jst--context-sensitive-associative-noise-reduction-isolated-candidate).
+A January 1 isolated candidate distinguishes a genuine correction from an unrelated next message, omitted subjects from generic cue overlap, and historical procedures from current guidance. It improved selected evidence on a controlled 16-case comparison while retaining the prior positive tests. It was subsequently adopted as generation 14, with verified operational recovery, mandatory retrieval and original-message saving; the public source snapshot remains historical. Actual natural first-response improvement is not yet measured. See the [development result](CHANGELOG.md#january-1-2027-jst--context-sensitive-associative-noise-reduction-isolated-candidate).
