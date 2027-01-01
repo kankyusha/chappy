@@ -239,3 +239,6 @@ The existing transfer route and registered store were present, but the deployed 
 
 
 **Production follow-up:** the representation correction and two-hour window were adopted and the historical references passed the actual read-only project path. An unrelated new autosave pending publication then triggered an inherited global guard. The generic diagnostic obscured the specific guard; the target and original failed transaction were preserved, without replay. Fifteen focused signed fixture cases passed for a limited native-path correction and explicit pending-sync refusal. Production adoption of this follow-up is unverified.
+
+
+**January 2 production follow-up:** generation 18 adopted the narrowly scoped native-path correction following the fifteen isolated signed checks. Normal authenticated connectivity, supervision, original-text saving and synchronization were verified. The separately confirmed cleanup completed, the active record was independently absent on the PC and mirror, and the retained historical original matched its prior digest. Reviewed historical references remained unchanged. No prior ambiguous transaction or consumed approval was replayed. The actual success closes this observed incident; it does not establish universal recurrence prevention or a new incident-rate estimate.
