@@ -236,3 +236,6 @@ A dedicated temporary store is distinct from ordinary conversational memory. The
 
 
 The actual handoff lifecycle is established: independent authorized retrieval, exact content, revision-specific completion and reuse. The cleanup follow-up distinguishes visible original data from its storage envelope, and exact reviewed historical references from active dependencies. The candidate extends only the human completion review expiry to two hours; post-click signed authorization and exact revision binding are unchanged. These corrective changes remain isolated.
+
+
+Generation 17 implements the reviewed historical-reference representation and two-hour human approval window. The existing post-confirmation signature bound is unchanged. Native cleanup is target-scoped, but the remaining global pending-creation condition can reject it when an unrelated ordinary record is awaiting publication. The proposed limited correction retains target/reference pending checks, true dependencies, active publication and unresolved transactions. It is not yet in production.
