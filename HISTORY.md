@@ -237,3 +237,6 @@ The structural investigation was followed by a focused redesign of retrieval nec
 ### Temporary instructions as a reusable handoff
 
 Following generation 15, the owner revisited the older instruction-transfer design. Deployed extension and storage metadata matched, but the intended owner-only permission set was incomplete. An isolated test using actual modules and synthetic authorization restored the existing path instead of introducing a new service. The related cleanup review also distinguished a historical mention from an operational dependency and proposed preserving explicit, revision-specific owner authorization rather than simply removing the existing boundary. These are isolated preparation results; the real separate-conversation workflow and deployment are pending.
+
+
+Later on January 1, the existing owner-only transfer route was enabled and the protected successor adopted the limited cleanup and retirement changes. A real non-sensitive long document survived the successor exactly while a redundant predecessor payload was retired. The updated client definition and its propagation are distinct from the server deployment; verification of a separate conversation and the individual cleanup operation remains open.
