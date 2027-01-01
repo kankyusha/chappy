@@ -230,3 +230,6 @@ The shared relevance redesign was subsequently adopted through the existing prot
 ## 2027-01-01 (JST) — Intended temporary handoff refused by missing permission
 
 The existing transfer route and registered store were present, but the deployed owner permission set omitted the dedicated operations, so a read-only lookup returned a scope refusal. An isolated correction used the already-designed permission planner and actual deployed code; long-text storage, retrieval, approval-bound completion and reuse worked with synthetic authorization. A separate review confirmed that a fixed filename gate and historical mention could obstruct legitimate cleanup. A limited exact-confirmation candidate was tested rather than bypassing the existing refusal. Production functionality and recurrence outcomes are not yet verified.
+
+
+**Production follow-up:** the targeted permissions and lifecycle correction were adopted. Actual long-document storage and independent retrieval succeeded before and after an authorized update. A redundant predecessor payload was retired without changing the live copy. The official tool metadata refresh was performed, but the existing chat retained the old cleanup contract; the specific cleanup remains unexecuted. Separate-conversation completion is not yet verified.
