@@ -225,3 +225,8 @@ A shared relevance candidate was prepared after the post-adoption investigation.
 ### Production follow-up, generation 15
 
 The shared relevance redesign was subsequently adopted through the existing protected update process. Actual installed-file and permissions readback, authenticated monitoring, tray restoration, complete mandatory retrieval and exact original PC saving succeeded. An actual acknowledgement returned no optional evidence. This is a narrow operational check, not a new incident count or proof of positive recall quality in everyday conversation. The generic result projection was indeterminate; the existing protected transaction result and independent live registration confirmed adoption without repeating the update.
+
+
+## 2027-01-01 (JST) — Intended temporary handoff refused by missing permission
+
+The existing transfer route and registered store were present, but the deployed owner permission set omitted the dedicated operations, so a read-only lookup returned a scope refusal. An isolated correction used the already-designed permission planner and actual deployed code; long-text storage, retrieval, approval-bound completion and reuse worked with synthetic authorization. A separate review confirmed that a fixed filename gate and historical mention could obstruct legitimate cleanup. A limited exact-confirmation candidate was tested rather than bypassing the existing refusal. Production functionality and recurrence outcomes are not yet verified.
