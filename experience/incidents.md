@@ -233,3 +233,6 @@ The existing transfer route and registered store were present, but the deployed 
 
 
 **Production follow-up:** the targeted permissions and lifecycle correction were adopted. Actual long-document storage and independent retrieval succeeded before and after an authorized update. A redundant predecessor payload was retired without changing the live copy. The official tool metadata refresh was performed, but the existing chat retained the old cleanup contract; the specific cleanup remains unexecuted. Separate-conversation completion is not yet verified.
+
+
+**Further production observation:** the real cleanup failed because a fixture represented a transcript as raw JSON while the actual record had a Markdown envelope. The original transaction was not replayed; the target remained intact. The independent handoff lifecycle and reuse succeeded. A five-minute human review window was also discovered and corrected in isolation to two hours without extending the machine-side post-confirmation authorization. The verified candidate is awaiting adoption; the failed operation is not reported as a successful deletion.
