@@ -4,6 +4,8 @@
 
 This is a working personal project, not a commercial memory service or a downloadable app.
 
+**Documentation status, January 1, 2027 (JST):** the private running system has reached verified production generation 12 (relay v84; recovery v14). The public source snapshot is still the redacted **December 16, 2026** snapshot; it is historical, not the current deployable code. Later developments are described in this repository's English records without publishing personal memory, new private source, operational credentials or recovery packages. See the [latest development history](HISTORY.md#december-28january-1--a-reliable-foundation-for-continuous-improvement), [current architecture notes](ARCHITECTURE.md#production-architecture-as-of-january-1-2027), and [audit and remediation](CHANGELOG.md#january-1-2027-jst--fresh-system-audit-and-comprehensive-remediation).
+
 [Research topics](#where-to-start-reading) · [Current design](ARCHITECTURE.md) · [Decisions](HISTORY.md) · [Experiments](CHANGELOG.md) · [Observations](experience/incidents.md)
 
 ## A Note from the Owner
@@ -59,7 +61,17 @@ flowchart TD
 - **Learn from experience.** A shared record connects an observed mistake or success with the circumstances and an action to take next time. A later conversation provides the test of whether the assistant applied it. This learning takes place in external records. Model weights are unchanged.
 - **Save and recover work.** [Explicit saves and important records](ARCHITECTURE.md#writing-and-restoring-memory) require an independent read. Ordinary autosave can return before storage finishes. Selected PC records synchronize to a private recovery copy. Production changes also require verified rebuild materials. The owner's PC remains the authority.
 
+### Developments since the December 16 source snapshot
+
+- **Broader first-pass associative recall.** Automatic conversation originals can now be combined with relevant manually maintained notes, decisions, project documents and experience records, in a small provenance-preserving evidence budget. Selection uses corrections and source attribution; a spelling-aware candidate has been adopted. These changes have demonstrated retrieval improvements in limited isolated comparisons, not universal accurate spontaneous recall.
+- **Longer complete-original capture.** The combined operation accepts up to 8,192 UTF-16 code units per utterance, subject to unchanged independent encoded-byte limits; genuinely oversized originals still follow the verified no-truncation fallback. Existing save and synchronization semantics are preserved.
+- **Less routine work.** Required documents were consolidated from 122,702 B to 34,404 B at the measured December 31 checkpoint, retaining useful lessons and detailed historical originals separately. Repeated source reads, processing of terminal records, scratch accumulation and GUI idle overhead were reduced. Document size and isolated PC cost are not measurements of total conversational speed.
+- **Sustainable maintenance and recovery.** An authenticated limited differential updater supports much larger future updates, coherent GUI and ordinary releases, coordinated restart and independent forward/reverse recovery. The PC is authoritative; private GitHub serves as a synchronized recovery copy, not a second competing authority.
+- **Verified monthly audit access.** The existing read-only audit compares registered source metadata with the private recovery copy without retrieving raw conversation bodies. Production audit result delivery and a later ordinary update with the new GUI were verified.
+
 ## What has actually been demonstrated
+
+The January 1 production verification matched all 992 program files, checked actual authenticated service reconnection, normal monitoring and GUI restoration, automatic original-text saving and independent synchronization readback. The already completed monthly audit was retrieved rather than rerun: 1,757 authoritative local sources, 1,749 matching, four pending at its original snapshot later synchronized, four retained legacy index differences, nine remote-only records outside the PC count, no missing or unverified records. A fixed clean reconstruction with official external distributions and subsequent exact differential verification did not need the original PC's full program ZIP. Full replacement-hardware startup and credential restoration were not demonstrated.
 
 The current system can retrieve shared rules and experience in one request, follow source references, and verify version-checked saves. [Measurements](ARCHITECTURE.md#what-was-timed) record where delays remain; they do not establish universal response speed or perfect model compliance.
 

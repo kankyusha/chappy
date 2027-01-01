@@ -4,7 +4,22 @@
 
 Chappy connects an assistant to memory that belongs to one person and survives the end of a conversation. The same approved records are available from different connected clients. The Windows PC holds the authoritative version of each memory document. The assistant still has to decide when to ask for it, interpret it correctly and use it in the answer.
 
+## Production architecture as of January 1, 2027
+
+The running system is verified production generation 12, relay v84, recovery v14. The following overview describes the now-adopted behavior at a deliberately non-operational level. The code links in the subsequent section refer to the **December 16 source snapshot**, not current production files.
+
+- **Authority and storage:** the Windows PC contains the authoritative original records and revisions. Private GitHub is the synchronized recovery copy. Operational records remain separated from completed historical work through existing database/history mechanisms. Recent originals no longer depend on maintenance of the old static transcript catalog. Interrupted uncommitted working files may be discarded when their lifecycle has ended and no recovery dependency exists; unresolved accepted operations remain preserved and are not silently replayed.
+- **Combined communication:** ordinary supported conversations use one combined request where eligible to deliver the previous complete response and current user message and obtain both mandatory full documents in order, with relevant initial associative evidence. Each utterance can contain up to 8,192 UTF-16 units under the independent immutable-byte and signed-envelope checks. Genuinely oversized inputs retain the exact-original fallback. Asynchronous saving does not by itself prove persistence; verified storage and independent readback are distinct.
+- **Associative recall:** the PC selects a small amount of relevant evidence from ordinary conversation originals and eligible manual/project/experience documents using existing indexes, contextual relations, corrections, source priority, attribution and spelling variants. The usual initial budget is three references and 2 KiB, not a copy of the full archive. The assistant interprets the evidence in the present conversation and can selectively read more original context; retrieval, accurate interpretation and relevant first-answer application are separately evaluated. Current external facts cannot be inferred from old personal experience.
+- **Connection and maintenance:** the outbound relay, existing Windows service, monitoring processes and interactive tray client cooperate during normal operation and planned maintenance. Request admission pauses and accepted activity is drained where required; uncertain results are recovered by original transaction rather than replayed. Read-only diagnostics are distinguished from actual update conflicts. Authenticated readiness, independent monitoring and normal result delivery are separate from mere process presence.
+- **Protected updates:** the same authorized successor mechanism applies coherent GUI groups and ordinary component differences, preserving original access conditions, verified contents and recovery boundaries. Defaults now support 64 MiB per file, 512 MiB total and 1,024 files with validated capacity policy for future extension. These limits are independent of conversation capacity. Old data is never restored over potentially newer committed data after activation; reverse recovery uses the appropriate current generation.
+- **Recovery and audit:** fixed base and differential program materials, plus required official external distributions, permit independent clean reconstruction of the current 992-file program map without the original PC's full recovery ZIP. Exact forward/reverse verification is maintained. A metadata-only authorized inventory compares sources, revisions and hashes against the private recovery copy and returns explicit exceptional classifications. Audit output is distinct from corrective writes; a missing result in chat does not imply the original operation failed.
+
+See [the isolated and production evidence](CHANGELOG.md#january-1-2027-jst--fresh-system-audit-and-comprehensive-remediation) for measurements, rejected alternatives and limitations.
+
 ## Source coverage and dependencies
+
+The source files referenced below were selected, compared to the running system, and prepared for publication on December 16, 2026. They illustrate the earlier implementation; the later architecture described above does not imply that the newer private program, credentials, data or recovery assets are present in this repository.
 
 ### Read and recall
 
@@ -26,6 +41,8 @@ The common helpers, adapter utilities, memory adapter and local writer retain th
 The snapshot omits the passage selector, private connector package, session and signing infrastructure, most service initialization, policy and migration dependencies, recovery tools and third-party bundle code. Some imports and enclosing bindings are therefore absent. The memory adapter supports isolated ledger operations with the included helpers. Its search path also needs a migration module. The checks cover source identity, syntax and selected behavior with synthetic inputs. A complete service build requires the omitted components.
 
 ## Where the work happens
+
+The following sections preserve the earlier architectural descriptions and dated experiments. For changed mechanisms, the January 1 production overview above and corresponding changelog entries are the current references.
 
 | Part | Responsibility | What the next part receives |
 | --- | --- | --- |
@@ -146,6 +163,20 @@ A successful document read already returns directly over the shared connection. 
 Production still admits extra reads by operation type. An experiment separated callers using their existing authenticated client identity. Two grants with the same client identity both qualified, so the owner kept the existing allocation. A client label alone cannot establish which conversation is making the request.
 
 ## What was timed
+
+The following January 1 retrospective additions are deliberately **not** pooled with the earlier observations:
+
+| Change | Controlled or operational observation | Interpretation |
+| --- | --- | --- |
+| Initial recall, December 31 | On a 121-document/40-conversation synthetic fixture, median warm selection 7.08→9.00 ms; initial construction 90.66→255.08 ms; heap +0.84 MB. | Broader evidence has a small local cost; natural answer time and quality unmeasured. |
+| Local processing, December 31 | 32 paired isolated cases: median short path 14.69→9.41 ms, dependent path 16.52→11.57 ms, long path 16.85→11.59 ms. | Three redundant reads removed without changing evidence; not seconds of user-visible acceleration. |
+| Mandatory documents, December 31 | Actual content 122,702→34,404 bytes across the approved consolidation checkpoint. | Document size only; actual transferred bytes and response improvement not inferred. |
+| Operational growth, January 1 | Actual identified obsolete working files removed: 202, about 17.97 GB allocated. Active queue 120.46→13.48 MB. | No necessary committed source or unresolved receipt discarded. |
+| Expanded updater, January 1 | Isolated Windows 512 MiB fixture applied in 61.716 s, peak RSS about 878 MiB. | Capacity fixture, not production downtime. |
+| Queue inspection and GUI, January 1 | On an unchanged 13.65 MB queue, serialization 62–82 ms versus 0.39–1.06 ms state check; isolated GUI CPU time 937.5→46.875 ms, I/O count 33,680→552. | Specific laboratory observations. Production GUI installation and later ordinary update independently verified, no equivalent end-to-end benchmark. |
+| Final production projection change, January 1 | 149 seconds from reported owner approval to terminal completion. | Not a precise service-downtime measurement. |
+
+A historical eight-question timing record measured 3.19 seconds inside PC operations and 109.98 seconds between operations. The latter includes unknown contributions and cannot be attributed wholly to the model, connection or PC. The owner's observations of varying response durations motivated investigation, not an arbitrary performance target. See [response processing](CHANGELOG.md#combined-conversation-capacity-and-local-response-processing).
 
 These are historical observations on the implementations and clients named below. The fixture sizes, sample counts and measurement boundaries matter more than a single headline number.
 

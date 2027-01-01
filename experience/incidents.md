@@ -190,3 +190,19 @@ In the follow-up on the ordinary web client, a prompt preceded a verified write 
 
 ## 2026-12-26 JST — Unsolicited advice and missed correction logging
 A conversational remark elicited speculative consequences and unsolicited next steps (27 observations, 26 repeats). After explicit correction the assistant apologized without recording the incident (36 observations, 35 repeats). The owner prompted recovery. Respond to the expressed need and record corrections in the same turn. Both records verified after prompting. Future compliance untested.
+
+## 2026-12-31 (JST) — Recovering a relevant project continuation instead of tangential memories
+
+A short continuation question depended on the earlier design and remaining decisions. The initial combined retrieval returned tangential topics, and necessary authoritative records required additional retrieval. The confirmed observation was irrelevant or missing initial evidence; it did not by itself prove whether natural conversational interpretation also failed. Subsequent isolated comparisons broadened eligibility to manual sources and improved the ranking of current project information; the adopted change preserved exact source, revision and attribution. See [the expanded-recall comparisons](../CHANGELOG.md#associative-memory-progressively-broader-initial-recall). Actual everyday first-response quality after adoption was not established by those experiments.
+
+## 2027-01-01 (JST) — A known preference criterion was missed
+
+A real informal conversation relied on an earlier, personally established judgment criterion. The initial result returned an older generic inquiry rather than that criterion. A spelling-variant search also missed the passage, while the original expression recovered it. The initial user messages already used the same expression, so typo tolerance alone is not the cause. The investigation considers candidate selection, neighboring statements, source/attribution priority and application of evidence. No original personal detail, topic name or transcript is disclosed here. At this reporting checkpoint isolated development is underway, not in production. No new category count or sustained improvement is inferred from this observation.
+
+## 2027-01-01 (JST) — Public documentation omitted at verified private closeout
+
+- **Expected:** The project already required public, privacy-filtered development records for applicable changes, in addition to verified private development and recovery records.
+- **Observed:** At two recent verified private closeouts, the assistant had retrieved the applicable publication instruction but narrowed the actual completion scope to private recordkeeping. Publication was deferred and subsequently omitted again. Neither closeout involved an observed attempted-publication technical failure.
+- **Scope:** Surviving historical evidence establishes further coverage gaps, not their exact per-response causes. Some neighboring changes were successfully documented and independently verified. Do not infer that every omission had the same mechanism or attribute them to a particular model.
+- **Correction:** Complete the missing public documentation within existing disclosure authorization, distinguish isolated tests from production verification, and use independent public readback as part of the existing completion procedure. No new permanent rule or monitoring was installed. The [coverage review](../CHANGELOG.md#retrospective-publication-coverage-review-january-1) provides the context. Sustained compliance is unmeasured.
+

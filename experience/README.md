@@ -21,6 +21,12 @@ Each report should include, when verified:
 
 Do not invent timestamps, model attribution, version numbers, reproduction results, or totals. Corrections must preserve an audit trail through Git history. Report only independently supported claims, and distinguish an observed product problem from a confirmed product defect.
 
+## Current experience-system design
+
+As of the December 31 approved consolidation, the two mandatory documents together were 34,404 bytes rather than 122,702 bytes. The detailed historical originals and 51 experience categories were retained; actionable lessons were separated from repeated incident descriptions. Related original experiences can be selected through associative recall from the ordinary conversation and manual document collections. Cross-domain selection has improved in isolated cases; whether the assistant actually applies a lesson naturally in a new conversation remains a distinct question.
+
+The [January 1 coverage and accountability notes](incidents.md#2027-01-01-jst--public-documentation-omitted-at-verified-private-closeout) discuss an example of a known rule being retrieved but not applied. They do not add historical incidents to the old numeric baseline without evidence, and a documentation correction is not proof of lasting behavioral improvement.
+
 ## Reports
 
 - [Everyday incidents](incidents.md) collects dated observations, including identified trials. Read the [counting notes](incidents.md#counting-and-follow-up) before comparing dates.
