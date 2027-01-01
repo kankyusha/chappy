@@ -161,3 +161,7 @@ The owner keeps conversations, memory contents, connection settings, deployment 
 ## Current associative noise reduction
 
 A January 1 isolated candidate distinguishes a genuine correction from an unrelated next message, omitted subjects from generic cue overlap, and historical procedures from current guidance. It improved selected evidence on a controlled 16-case comparison while retaining the prior positive tests. It was subsequently adopted as generation 14, with verified operational recovery, mandatory retrieval and original-message saving; the public source snapshot remains historical. Actual natural first-response improvement is not yet measured. See the [development result](CHANGELOG.md#january-1-2027-jst--context-sensitive-associative-noise-reduction-isolated-candidate).
+
+## Current isolated selection redesign
+
+The January 1 follow-up redesign separates conversational purpose and subject from candidate relevance and compares conversation and document evidence with common criteria. Controlled evidence improved while previous positive suites were retained; a short-history regression was found and corrected. This is a verified isolated candidate, **not yet adopted**. Generation 14 and the historical public source snapshot remain unchanged. See the [development comparison](CHANGELOG.md#january-1-2027-jst--shared-associative-relevance-selection-isolated-candidate).
