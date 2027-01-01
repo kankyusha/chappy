@@ -228,3 +228,7 @@ After the personal-judgment recall adoption, normal use highlighted the cost of 
 ### Selection quality after generation 14
 
 Ordinary use revealed further false retrieval despite the previous isolated improvements. The subsequent investigation examined query initiation, context and candidate generation, ranking, final selection and a possible self-reinforcing reporting loop. The isolated traces demonstrate that a generic shared expression and a subjectless short turn can produce highly ranked yet unnecessary references, for different reasons. The recommended next step is a coherent subject-and-purpose relevance decision rather than successively excluding individual words. No production modification was made. See the [investigation](CHANGELOG.md#january-1-2027-jst--structural-false-retrieval-investigation-investigation-only).
+
+### Shared selection redesign
+
+The structural investigation was followed by a focused redesign of retrieval necessity, contextual subject, candidate relevance, source attribution and complementary evidence. A short implicit historical question exposed a regression during unseen evaluation; it was corrected by resolving a compound subject from the relevant preceding clause rather than excluding short messages. The next boundary run still showed one pre-existing manual-document miss. The [isolated comparison](CHANGELOG.md#january-1-2027-jst--shared-associative-relevance-selection-isolated-candidate) is recorded separately from production adoption. The running system remains generation 14.
