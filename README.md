@@ -173,3 +173,6 @@ The existing short-identifier design was found present but not fully authorized 
 
 
 The narrow permission and lifecycle changes are now adopted in generation 16. A real 127,800-byte transfer was independently read back exactly before and after the update; the redundant retired copy was removed. The separate-conversation and individually authorized cleanup checks remain open. The published source snapshot has not been expanded.
+
+
+The owner has now confirmed the independent cross-conversation transfer, exact digest, completion and successful reuse. A protected cleanup attempt exposed an internal historical-record representation mismatch; a verified isolated correction also aligns the handoff completion review window to two hours. That follow-up is pending adoption.
