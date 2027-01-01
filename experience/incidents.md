@@ -236,3 +236,6 @@ The existing transfer route and registered store were present, but the deployed 
 
 
 **Further production observation:** the real cleanup failed because a fixture represented a transcript as raw JSON while the actual record had a Markdown envelope. The original transaction was not replayed; the target remained intact. The independent handoff lifecycle and reuse succeeded. A five-minute human review window was also discovered and corrected in isolation to two hours without extending the machine-side post-confirmation authorization. The verified candidate is awaiting adoption; the failed operation is not reported as a successful deletion.
+
+
+**Production follow-up:** the representation correction and two-hour window were adopted and the historical references passed the actual read-only project path. An unrelated new autosave pending publication then triggered an inherited global guard. The generic diagnostic obscured the specific guard; the target and original failed transaction were preserved, without replay. Fifteen focused signed fixture cases passed for a limited native-path correction and explicit pending-sync refusal. Production adoption of this follow-up is unverified.
