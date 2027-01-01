@@ -209,7 +209,7 @@ The owner commissioned a genuinely new audit rather than carrying forward previo
 
 The combined audit/remediation effort closed at generation 12, relay v84, recovery v14 after a further one-file repair made a completed monthly audit's detailed aggregate accessible through chat. An ordinary update preserved the new GUI and re-established authenticated normal service. All 992 installed program hashes matched the adopted recovery map. These are specific operational and reconstruction results; lifetime reliability, universal memory accuracy and exact total response latency remain open.
 
-A subsequent real conversation exposed a personal judgment criterion missed despite matching original spelling. The separate associative-memory improvement now underway is investigating candidate selection, variants and contextual relationships; it has not yet been adopted.
+A subsequent real conversation exposed a personal judgment criterion missed despite matching original spelling. The historical replay found that baseline initial evidence included both criteria but surrounded them with a broad 16-line excerpt. A new isolated candidate selected three contiguous relevant owner statements and reduced the evidence from 1,110 to 90 bytes while preserving exact original wording. New focused tests improved from 6/17 to 17/17 after adjustments; tuned replay must be distinguished from unseen evidence. The candidate is recommended but not yet adopted. The original live result payload was unavailable, and natural first-answer benefit remains unmeasured.
 
 ### Retrospective publication note
 
