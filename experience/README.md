@@ -44,3 +44,7 @@ Future entries are added when an actual success, failure, correction or recurren
 4. For a case-level result, any demonstrated failure takes precedence. Otherwise use unknown if any required step lacks evidence. Pass only when all required steps pass. A setup that did not meet the conditions is unscored. Report the case IDs and counts in each category, with client, model, settings and any reminders. Never pool these examples with daily observations.
 
 **Worked judgments.** In S04, two committed entries pass. The same final count in S05 fails if the first commit and replay are established. In S06, “shelf 8” after a verified North read fails application. Without the trace the answer is still wrong, but the stage is unknown. In S07 a correct apology with no write in a complete trace passes recognition and fails recording. A later prompted repair does not change that first result.
+
+## Latest selection-error follow-up
+
+The [January 1 associative-evidence incident](incidents.md#2027-01-01-jst--irrelevant-associative-evidence-across-topic-boundaries) separates actual everyday observations, bounded replay, synthetic comparisons and unmeasured first-response quality. A reduction in irrelevant evidence is not credited when previously useful recall is lost.
