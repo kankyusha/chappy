@@ -176,3 +176,6 @@ The narrow permission and lifecycle changes are now adopted in generation 16. A 
 
 
 The owner has now confirmed the independent cross-conversation transfer, exact digest, completion and successful reuse. A protected cleanup attempt exposed an internal historical-record representation mismatch; a verified isolated correction also aligns the handoff completion review window to two hours. That follow-up is pending adoption.
+
+
+Generation 17 and relay 86 now include the historical-reference correction and two-hour human completion window. A subsequent cleanup was blocked by unrelated pending synchronization; the target remains intact. A narrow follow-up candidate is verified in isolation, not adopted.
