@@ -220,3 +220,8 @@ Ordinary use reported additional irrelevant candidates. A bounded isolated inves
 ### Follow-up isolated selection redesign, January 1
 
 A shared relevance candidate was prepared after the post-adoption investigation. It reduced the designated noise in controlled cases while preserving prior tests. One unseen short-history recall was lost in the first candidate; the compound referent from the preceding clause was then restored, and a later contextual qualifier reduced different-subject evidence. The unchanged baseline miss and the unmeasured real first-response effect remain explicit. No new incident rate, personal detail, or production success is inferred from isolation. See the [comparison](../CHANGELOG.md#january-1-2027-jst--shared-associative-relevance-selection-isolated-candidate).
+
+
+### Production follow-up, generation 15
+
+The shared relevance redesign was subsequently adopted through the existing protected update process. Actual installed-file and permissions readback, authenticated monitoring, tray restoration, complete mandatory retrieval and exact original PC saving succeeded. An actual acknowledgement returned no optional evidence. This is a narrow operational check, not a new incident count or proof of positive recall quality in everyday conversation. The generic result projection was indeterminate; the existing protected transaction result and independent live registration confirmed adoption without repeating the update.
