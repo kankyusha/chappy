@@ -249,3 +249,8 @@ The historical-reference correction and two-hour review window were then adopted
 
 
 On January 2, the previously tested native-path correction was adopted as generation 18. The exact authorized operation completed through the existing workflow while ordinary saving and synchronization remained enabled. Independent checks established that the active record and mirror copy were absent, its original historical version remained recoverable and the reviewed historical references were unchanged. This closed the observed cleanup blocker without another service or a broad deletion exemption. The [production outcome](CHANGELOG.md#january-2-2027-jst--target-scoped-cleanup-correction-adopted-and-verified) is distinct from the earlier isolated evidence.
+
+
+### January 2 — accessibility is not deletion, and access is not learning
+
+The next research separated original memory retention, relevance and temporal validity, durable conditional experience lessons, and awareness of the current time. Cognitive work on retrieval versus storage and complementary learning offered useful analogies, but a single decay curve and reinforcement on retrieval would not reliably distinguish an AI's accidental repetition from independent owner evidence. A small temporal validity filter and an existing signed timestamp projection improved controlled cases; an auxiliary lesson selector added no demonstrated benefit and was rejected. The earlier retrieval redesign was retained and actual partial noise replays still included unrelated evidence. This is an isolated research outcome, not a change to the running system or a claim that the model applies retrieved lessons correctly.
