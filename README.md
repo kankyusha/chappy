@@ -182,3 +182,8 @@ Generation 17 and relay 86 now include the historical-reference correction and t
 
 
 Generation 18 has now adopted the limited native cleanup correction. The actual authorized deletion, ordinary saving and synchronization, preserved historical original and reviewed references were independently confirmed. The previously verified handoff workflow and two-hour human completion window remain in place. See the [production outcome](CHANGELOG.md#january-2-2027-jst--target-scoped-cleanup-correction-adopted-and-verified). The historical public source snapshot is unchanged.
+
+
+## Adaptive accessibility, experience, and time research (isolated)
+
+On January 2, generation 18 was used as the unchanged baseline for three memory experiments. A narrow temporary-date validity filter improved controlled comparisons without overriding older enduring information; a broader forgetting curve and retrieval-frequency reinforcement were not adopted. The existing scoped lesson framework was retained after an optional lexical focus test missed most expected lessons. A relay-only timestamp projection used the existing signed PC completion time without an extra request. The two limited improvements are candidates, not adopted changes. Actual model application and long-term performance remain unmeasured. See [the isolated comparison](CHANGELOG.md#january-2-2027-jst--isolated-adaptive-accessibility-durable-lessons-and-clock-research).
