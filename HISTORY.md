@@ -257,3 +257,8 @@ The next research separated original memory retention, relevance and temporal va
 
 
 **Production adoption:** later on January 2, the two limited candidates were adopted (generation 19, relay v87). The protected single-component update and subsequent relay-only update succeeded; the real timestamp reached the combined response, mandatory documents were preserved, and original saving and the synchronized recovery copy were checked. The existing experience mechanism remained unchanged. This confirmed deployment and connection behavior, not a broad improvement in conversational judgment or generalized forgetting.
+
+
+### January 2 — speaker identity is not a topic
+
+A false retrieval was reproduced by using the same current query and a past original in an isolated partial corpus. A spelling variant mechanism promoted the first-person phrase itself into a high-confidence subject. The candidate instead separates pronoun use from the lexical subject, preserves explicit word-use history and contextual ownership, and improves selection in visible-context requests and prior retrieval-failure discussions. A first held-out comparison improved from 6/13 to 11/13; two subsequent attribution corrections restored 13/13. An existing explicit history regression was found and fixed; established tests and the previously observed unresolved limitation were retained. A later reported example was not reproduced in the bounded fixture. This was isolated development with no production adoption or general claim of noise elimination.
